@@ -37,6 +37,12 @@ CHAPTERS = [
      "Caso: o comitê de controle de infecção de uma maternidade pública revisa um registro de 5.000 partos.", "chapters/ch11/ch11_probabilidade_pt.ipynb"),
     ("ch13_en", "en", "Chapter 13", "Sampling and Estimation",
      "Case: a health department draws a sample of schoolchildren for an oral-health survey, from a list of 14,299 children in 48 schools.", "chapters/ch13/ch13_sampling_estimation_en.ipynb"),
+    ("ch14_en", "en", "Chapter 14", "Hypothesis Testing: Logic and the Standard Tests",
+     "Case: the quality committee of a two-hospital surgery department tests its targets on a registry of 800 operated patients.", "chapters/ch14/ch14_hypothesis_testing_en.ipynb"),
+    ("ch15_en", "en", "Chapter 15", "The Meaning of a P-Value: Intervals, Noninferiority, and Interim Analyses",
+     "Case: a hospital network's stewardship committee reads a randomized trial of 7 versus 14 days of antibiotics in 1,200 patients.", "chapters/ch15/ch15_pvalue_meaning_en.ipynb"),
+    ("ch16_en", "en", "Chapter 16", "Comparing Several Groups: Analysis of Variance",
+     "Case: a physiotherapy service compares three exercise programs for knee osteoarthritis in 180 adults.", "chapters/ch16/ch16_anova_en.ipynb"),
 ]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
          "pt": ("Parte A. O caso", "Parte B. Soluções dos exercícios", "#Parte-A.-O-caso", "#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios")}
@@ -69,10 +75,6 @@ def build(ch, lang, label, title, blurb, rel):
     body = body.replace("<body", "<body", 1)
     i = body.find(">", body.find("<body")) + 1
     body = body[:i] + bar(f"{label}. {title}", lang) + body[i:]
-    ("ch14_en", "en", "Chapter 14", "Hypothesis Testing: Logic and the Standard Tests",
-     "Case: the quality committee of a two-hospital surgery department tests its targets on a registry of 800 operated patients.", "chapters/ch14/ch14_hypothesis_testing_en.ipynb"),
-    ("ch15_en", "en", "Chapter 15", "The Meaning of a P-Value: Intervals, Noninferiority, and Interim Analyses",
-     "Case: a hospital network's stewardship committee reads a randomized trial of 7 versus 14 days of antibiotics in 1,200 patients.", "chapters/ch15/ch15_pvalue_meaning_en.ipynb"),
     (DOCS / f"{ch}.html").write_text(body, encoding="utf-8")
     print("built", ch)
 
