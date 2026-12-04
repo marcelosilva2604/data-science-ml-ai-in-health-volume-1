@@ -30,8 +30,8 @@ def tr(code):
 LOAD = '''# 1. Read the knee file: one row is one patient
 import numpy as np
 import pandas as pd
-from math import sqrt
-from scipy import stats
+from math import sqrt, ceil
+from scipy import stats, integrate, optimize
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
@@ -175,9 +175,27 @@ for i, (a, b) in enumerate(pairs):
 threshold = 2 * stats.f.ppf(0.95, 2, 177)
 print("Scheffe: t squared =", round(t_contrast ** 2, 2), "; threshold:", round(threshold, 2), "; simultaneous 95% CI", round(contrast - sqrt(threshold) * se_contrast, 2), "to", round(contrast + sqrt(threshold) * se_contrast, 2))
 
-# 5. Dunnett's test against the home program
+# 5. Dunnett's test against the home program: p-values from scipy, interval from the exact critical value
 dunnett = stats.dunnett(groups["land"], groups["water"], control=groups["home"])
-print("Dunnett p-values (land, water):", np.round(dunnett.pvalue, 5), "; intervals:", np.round(dunnett.confidence_interval().low, 2), np.round(dunnett.confidence_interval().high, 2))
+print("Dunnett p-values (land, water):", np.round(dunnett.pvalue, 5))
+lam = [sqrt(70 / (70 + 48)), sqrt(62 / (62 + 48))]
+nodes, wts = np.polynomial.hermite_e.hermegauss(80)
+def coverage(c):
+    def inner(s):
+        prob = np.ones_like(nodes)
+        for l in lam:
+            r = sqrt(1 - l * l)
+            prob = prob * (stats.norm.cdf((c * s - l * nodes) / r) - stats.norm.cdf((-c * s - l * nodes) / r))
+        return (wts * prob).sum() / sqrt(2 * np.pi) * stats.chi.pdf(s * sqrt(177), 177) * sqrt(177)
+    return integrate.quad(inner, 0.5, 1.6, epsabs=1e-10)[0]
+c_dunnett = optimize.brentq(lambda c: coverage(c) - 0.95, 1.5, 3.5, xtol=1e-8)
+diff_wh = groups["water"].mean() - groups["home"].mean()
+se_wh = sqrt(ms_within * (1 / 62 + 1 / 48))
+print("Dunnett critical value:", round(c_dunnett, 4), "; water minus home: 95% CI", round(diff_wh - c_dunnett * se_wh, 2), "to", round(diff_wh + c_dunnett * se_wh, 2))
+
+# 6. Games-Howell intervals (no pooled variance): water - land, water - home, land - home
+gh = stats.tukey_hsd(groups["water"], groups["land"], groups["home"], equal_var=False)
+print("Games-Howell lower limits:", np.round(gh.confidence_interval().low[np.triu_indices(3, 1)], 2), "; upper limits:", np.round(gh.confidence_interval().high[np.triu_indices(3, 1)], 2))
 '''
 
 C_EFFECT = '''# 1. Eta squared, omega squared, and Cohen's f
@@ -247,7 +265,17 @@ f_tg = (ss_tg / df_tg) / ((ss_error - ss_tg) / df_err)
 print("Time by program: F =", round(f_tg, 2), "; degrees of freedom", df_tg, df_err, "; p =", stats.f.sf(f_tg, df_tg, df_err))
 print(df.groupby("program")[weeks].mean().round(1))
 
-# 5. A summary measure: change from week 0 to week 12
+# 5. Mixed design: epsilon from the covariance after removing each program's mean profile
+Rmat = Y.astype(float)
+for program in programs:
+    mask = (df["program"] == program).values
+    Rmat[mask] = Y[mask] - Y[mask].mean(axis=0)
+Sy_mixed = H @ (Rmat.T @ Rmat / (N - 3)) @ H.T
+eps_mixed = np.trace(Sy_mixed) ** 2 / ((k - 1) * np.trace(Sy_mixed @ Sy_mixed))
+print("Mixed epsilon:", round(eps_mixed, 3), "; corrected degrees of freedom", round(df_tg * eps_mixed, 2), round(df_err * eps_mixed, 1), "; p =", stats.f.sf(f_tg, df_tg * eps_mixed, df_err * eps_mixed))
+print("Correlations between weeks:", np.round(np.corrcoef(Y.T)[np.triu_indices(k, 1)], 2).tolist())
+
+# 6. A summary measure: change from week 0 to week 12
 change = df["pain_w0"] - df["pain_w12"]
 print("Mean change:", round(change.mean(), 2), "; paired t =", round(stats.ttest_rel(df["pain_w0"], df["pain_w12"]).statistic, 2))
 '''
@@ -260,7 +288,8 @@ print("Noncentrality:", lam, "; power:", round(stats.ncf.sf(f_crit, 2, 177, lam)
 # 2. Total sample size for 80% power for small, medium, and large effects
 analysis = FTestAnovaPower()
 for f_effect in (0.10, 0.25, 0.40):
-    print("f =", f_effect, ": total patients", round(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.8, k_groups=3)))
+    total = ceil(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.8, k_groups=3))
+    print("f =", f_effect, ": total patients", total, "; equal groups:", 3 * ceil(total / 3))
 '''
 
 EX1 = '''# 1. The first ten patients of each program
@@ -369,7 +398,7 @@ print("Mauchly W =", round(Ww, 3), "; p =", round(stats.chi2.sf(chi_w, 5), 4), "
 EX12 = '''# 1. Power for several f with 180 patients, and total sample size for 80% and 90% power
 for f_effect in (0.15, 0.25, 0.35):
     lam_f = f_effect ** 2 * 180
-    print("f =", f_effect, ": power with 180 patients", round(stats.ncf.sf(f_crit, 2, 177, lam_f), 3), "; total for 80%:", round(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.8, k_groups=3)), "; for 90%:", round(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.9, k_groups=3)))
+    print("f =", f_effect, ": power with 180 patients", round(stats.ncf.sf(f_crit, 2, 177, lam_f), 3), "; total for 80%:", ceil(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.8, k_groups=3)), "; for 90%:", ceil(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.9, k_groups=3)))
 '''
 
 
