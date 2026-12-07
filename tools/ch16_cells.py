@@ -233,6 +233,12 @@ kd = stats.kendalltau(df["cost"], df["events"])
 pe = stats.pearsonr(df["cost"], df["events"])
 print("Spearman:", round(sp.statistic, 3), "; p =", round(sp.pvalue, 4), "; Kendall:", round(kd.statistic, 3), "; p =", round(kd.pvalue, 4), "; Pearson:", round(pe.statistic, 3), "; p =", round(pe.pvalue, 4))
 
+# 1b. Kendall's tau without the correction for ties (tau-a): concordant minus discordant pairs over all pairs; scipy reports tau-b by default
+x = df["cost"].values
+y = df["events"].values
+signs = np.sign(x[:, None] - x[None, :]) * np.sign(y[:, None] - y[None, :])
+print("Kendall tau-b (scipy):", round(kd.statistic, 3), "; tau-a:", round(signs.sum() / (len(x) * (len(x) - 1)), 3))
+
 # 2. Approximate 95% interval for Spearman's rho (Fisher transformation with standard error sqrt(1.06 / (n - 3)))
 z_r = np.arctanh(sp.statistic)
 se_r = sqrt(1.06 / (len(df) - 3))
