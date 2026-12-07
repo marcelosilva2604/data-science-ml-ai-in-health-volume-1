@@ -8223,7 +8223,7 @@ Restricted ratio: 0.66 ; 95% CI 0.56 to 0.78
 <div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Use the interval of the intention-to-treat analysis (section 10.4.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Use the interval of the intention-to-treat analysis (section 9.4.2)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Upper limit of the 95</span><span class="si">% i</span><span class="s2">nterval:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">itt_upper</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"percentage points"</span><span class="p">)</span>
 
 <span class="c1"># 2. Superiority: the whole interval lies below zero</span>
@@ -8690,7 +8690,7 @@ demonstrated effect of full adherence.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The risks, the difference, and the ratio with their intervals (as in section 10.4.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The risks, the difference, and the ratio with their intervals (as in section 9.4.2)</span>
 <span class="n">single</span> <span class="o">=</span> <span class="n">trial</span><span class="p">[</span><span class="n">trial</span><span class="p">[</span><span class="s2">"allocated"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"single pill"</span><span class="p">]</span>
 <span class="n">separate</span> <span class="o">=</span> <span class="n">trial</span><span class="p">[</span><span class="n">trial</span><span class="p">[</span><span class="s2">"allocated"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"separate tablets"</span><span class="p">]</span>
 <span class="n">a</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">single</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">single</span><span class="p">)</span>
@@ -8904,7 +8904,7 @@ does not apply to it.</p>
 <span class="n">table</span><span class="p">[</span><span class="s2">"risk (%)"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">table</span><span class="p">[</span><span class="s2">"uncontrolled"</span><span class="p">]</span> <span class="o">/</span> <span class="n">table</span><span class="p">[</span><span class="s2">"patients"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
 
-<span class="c1"># 2. The Welch interval of the equal-clinic difference (as in section 10.6.1)</span>
+<span class="c1"># 2. The Welch interval of the equal-clinic difference (as in section 9.6.1)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Difference:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d_clinic</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"; 95% CI"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d_clinic</span> <span class="o">-</span> <span class="n">cut</span> <span class="o">*</span> <span class="n">se_clinic</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d_clinic</span> <span class="o">+</span> <span class="n">cut</span> <span class="o">*</span> <span class="n">se_clinic</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9124,7 +9124,7 @@ and on a possible delay in the effect.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The stepped-wedge contrast (section 10.6.2) and the cluster comparison of months 13-18 pooled by patient</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The stepped-wedge contrast (section 9.6.2) and the cluster comparison of months 13-18 pooled by patient</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Stepped-wedge contrast:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">change_late</span> <span class="o">-</span> <span class="n">change_early</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"points"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Cluster comparison (pooled by patient):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">early_first</span> <span class="o">-</span> <span class="n">late_first</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"points"</span><span class="p">)</span>
 </pre></div>
