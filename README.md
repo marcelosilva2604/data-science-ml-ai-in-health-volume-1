@@ -28,6 +28,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 14. Hypothesis Testing: Logic and the Standard Tests | Quality committee of a two-hospital surgery department: 800 operated patients, targets for stay and readmission | `chapters/ch14/ch14_hypothesis_testing_en.ipynb` | `docs/ch14_en.html` |
 | 15. The Meaning of a P-Value: Intervals, Noninferiority, and Interim Analyses | Antimicrobial stewardship committee of a hospital network: a randomized trial of 7 versus 14 days of antibiotics in 1,200 patients | `chapters/ch15/ch15_pvalue_meaning_en.ipynb` | `docs/ch15_en.html` |
 | 16. Comparing Several Groups: Analysis of Variance | Physiotherapy service: a randomized trial of three exercise programs for knee osteoarthritis in 180 adults | `chapters/ch16/ch16_anova_en.ipynb` | `docs/ch16_en.html` |
+| 17. When Assumptions Fail: Non-Parametric Tests | Diabetes unit of a hospital network: a randomized trial of an education program in 120 adults with type 2 diabetes in three clinics | `chapters/ch17/ch17_nonparametric_en.ipynb` | `docs/ch17_en.html` |
 
 ## Layout
 

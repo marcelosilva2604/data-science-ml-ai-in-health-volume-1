@@ -43,6 +43,8 @@ CHAPTERS = [
      "Case: a hospital network's stewardship committee reads a randomized trial of 7 versus 14 days of antibiotics in 1,200 patients.", "chapters/ch15/ch15_pvalue_meaning_en.ipynb"),
     ("ch16_en", "en", "Chapter 16", "Comparing Several Groups: Analysis of Variance",
      "Case: a physiotherapy service compares three exercise programs for knee osteoarthritis in 180 adults.", "chapters/ch16/ch16_anova_en.ipynb"),
+    ("ch17_en", "en", "Chapter 17", "When Assumptions Fail: Non-Parametric Tests",
+     "Case: a hospital network's diabetes unit evaluates an education program in 120 adults with type 2 diabetes in three clinics.", "chapters/ch17/ch17_nonparametric_en.ipynb"),
 ]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
          "pt": ("Parte A. O caso", "Parte B. Soluções dos exercícios", "#Parte-A.-O-caso", "#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios")}
