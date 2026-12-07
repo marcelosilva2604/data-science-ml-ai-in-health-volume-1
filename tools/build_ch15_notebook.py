@@ -1,4 +1,4 @@
-"""Build the Chapter 15 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 14 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch15"
 FILES = {"en": "ch15_pvalue_meaning_en.ipynb", "pt": "ch15_significado_valor_p_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 15 · The Meaning of a P-Value: Intervals, Noninferiority, and Interim Analyses: companion notebook
+ "en": """# Chapter 14 · The Meaning of a P-Value: Intervals, Noninferiority, and Interim Analyses: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/trial.csv`: 1,200 rows, one per enrolled patient, and six columns: `patient_id`, `site` (S01 to S12), `month` (1 to 24), `allocated` (short or standard), `received` (short or standard), `failure_30d` (yes or no). Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 15 · O significado de um valor de p: intervalos, não inferioridade e análises interinas: caderno complementar
+ "pt": """# Capítulo 14 · O significado de um valor de p: intervalos, não inferioridade e análises interinas: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -54,7 +54,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 15.18 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 14.18 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

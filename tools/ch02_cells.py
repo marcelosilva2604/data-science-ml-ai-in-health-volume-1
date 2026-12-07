@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 2 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions. Chapter 2 is the first
+"""All code cells of the Chapter 1 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. Chapter 1 is the first
 contact with Python, so only the standard library is used (csv, random, statistics, datetime).
 The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
 through the TR table (exact substrings, longest first)."""
@@ -64,7 +64,7 @@ TR = [
  ("\"; known delays:\"", "\"; atrasos conhecidos:\""),
  ("# 4. The proportion among the known statuses and the two bounds for all selected episodes", "# 4. A proporção entre as situações conhecidas e os dois limites para todos os episódios selecionados"),
  ("Among the known statuses:", "Entre as situações conhecidas:"),
- ("# 1. The six events of one synthetic bed-vacating episode (from Figure 2.2)", "# 1. Os seis eventos de um episódio sintético de desocupação de leito (da Figura 2.2)"),
+ ("# 1. The six events of one synthetic bed-vacating episode (from Figure 1.2)", "# 1. Os seis eventos de um episódio sintético de desocupação de leito (da Figura 1.2)"),
  ("\"vacated\"", "\"leito desocupado\""),
  ("\"cleaning requested\"", "\"limpeza solicitada\""),
  ("\"cleaning started\"", "\"limpeza iniciada\""),
@@ -244,7 +244,7 @@ upper = 100 * (known_delays + missing_n) / selected_n
 print("Among all", selected_n, "selected episodes:", round(lower, 1), "% to", round(upper, 1), "%")
 '''
 
-EX9 = '''# 1. The six events of one synthetic bed-vacating episode (from Figure 2.2)
+EX9 = '''# 1. The six events of one synthetic bed-vacating episode (from Figure 1.2)
 events = [
     ("vacated", "2026-01-04T13:00"),
     ("cleaning requested", "2026-01-04T13:20"),
@@ -284,17 +284,17 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("2.1", "Introduction: the data", "Introdução: os dados")
+    sec("1.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("2.7", "Defining the event to be counted", "Definindo o evento a ser contado",
+    sec("1.7", "Defining the event to be counted", "Definindo o evento a ser contado",
         "When does a discharge count as delayed, and how many of the 120 sampled episodes were?",
         "Quando uma alta conta como atrasada, e quantos dos 120 episódios sorteados foram?")
     cell(AUDIT)
-    sec("2.9", "Sampling variation", "Variação amostral",
+    sec("1.9", "Sampling variation", "Variação amostral",
         "Would another random draw of 120 episodes give the same proportion?",
         "Outro sorteio aleatório de 120 episódios daria a mesma proporção?")
     cell(VARIATION)
-    sec("2.10", "Missing observations", "Observações faltantes",
+    sec("1.10", "Missing observations", "Observações faltantes",
         "What can the team report when the time of the formalized discharge is missing for 12 of the 120 records?",
         "O que a equipe pode relatar quando falta o horário da alta formalizada em 12 dos 120 registros?")
     cell(MISSING)

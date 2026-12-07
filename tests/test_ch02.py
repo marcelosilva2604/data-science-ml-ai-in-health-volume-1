@@ -1,4 +1,4 @@
-"""Check the key numbers quoted in the Chapter 2 text against the data. Run: python tests/test_ch02.py"""
+"""Check the key numbers quoted in the Chapter 1 text against the data. Run: python tests/test_ch02.py"""
 from pathlib import Path
 import csv
 import json

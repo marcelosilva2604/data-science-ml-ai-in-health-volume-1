@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 9 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions (the predictive values and
+"""All code cells of the Chapter 8 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the predictive values and
 the post-test probabilities are computed inline in loops). The book draws the figures; the notebook prints the same numbers. The Portuguese cell is the same
 code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
 
@@ -349,16 +349,16 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("9.3", "The two-by-two table of a test: sensitivity and specificity", "A tabela dois por dois de um teste: sensibilidade e especificidade", "How well does the rapid test detect infection and rule it out?", "Quão bem o teste rápido detecta a infecção e a descarta?")
+    sec("8.3", "The two-by-two table of a test: sensitivity and specificity", "A tabela dois por dois de um teste: sensibilidade e especificidade", "How well does the rapid test detect infection and rule it out?", "Quão bem o teste rápido detecta a infecção e a descarta?")
     cell(TABLE)
-    sec("9.4", "Predictive values and prevalence", "Valores preditivos e prevalência", "What does a positive or a negative result mean at different prevalences?", "O que significa um resultado positivo ou negativo em diferentes prevalências?")
+    sec("8.4", "Predictive values and prevalence", "Valores preditivos e prevalência", "What does a positive or a negative result mean at different prevalences?", "O que significa um resultado positivo ou negativo em diferentes prevalências?")
     cell(PRED)
-    sec("9.5", "Likelihood ratios", "Razões de verossimilhança", "How much does each result change the odds of infection?", "Quanto cada resultado muda as chances de infecção?")
+    sec("8.5", "Likelihood ratios", "Razões de verossimilhança", "How much does each result change the odds of infection?", "Quanto cada resultado muda as chances de infecção?")
     cell(LR)
-    sec("9.6", "From pre-test to post-test probability: natural frequencies and odds", "Da probabilidade pré-teste à pós-teste: frequências naturais e chances", "What is the probability of infection after the test, starting from the probability before it?", "Qual é a probabilidade de infecção depois do teste, partindo da probabilidade antes dele?")
+    sec("8.6", "From pre-test to post-test probability: natural frequencies and odds", "Da probabilidade pré-teste à pós-teste: frequências naturais e chances", "What is the probability of infection after the test, starting from the probability before it?", "Qual é a probabilidade de infecção depois do teste, partindo da probabilidade antes dele?")
     cell(POST1)
     cell(POST2)
-    sec("9.7", "Choosing a cutoff: the ROC curve and the area under it", "Escolhendo um ponto de corte: a curva ROC e a área sob ela", "How does a continuous biomarker perform across cutoffs?", "Como um biomarcador contínuo se comporta ao longo dos pontos de corte?")
+    sec("8.7", "Choosing a cutoff: the ROC curve and the area under it", "Escolhendo um ponto de corte: a curva ROC e a área sob ela", "How does a continuous biomarker perform across cutoffs?", "Como um biomarcador contínuo se comporta ao longo dos pontos de corte?")
     cell(ROC)
     exs = [(3, "", EX3), (4, "", EX4), (7, "", EX7), (8, "", EX8), (9, "", EX9), (11, "", EX11), (12, "", EX12A + "\n" + EX12B)]
     return S, [(k, title, code(block)) for k, title, block in exs]

@@ -1,4 +1,4 @@
-"""Portuguese table for the Chapter 15 notebook: every comment and every printed text, translated whole."""
+"""Portuguese table for the Chapter 14 notebook: every comment and every printed text, translated whole."""
 PT = {
  # comments
  "1. Read the trial file: one row is one enrolled patient": "1. Ler o arquivo do ensaio: cada linha é um paciente incluído",
@@ -108,7 +108,7 @@ PT = {
  "failure rate of all patients so far (standard error under the null hypothesis)": "taxa de falha de todos os pacientes até agora (erro padrão sob a hipótese nula)",
  "p = 1.0: almost the same failure rate in both arms": "p = 1,0: quase a mesma taxa de falha nos dois braços",
  "standard error with n_arm patients in each arm": "erro padrão com n_arm pacientes em cada braço",
- "the O'Brien-Fleming boundaries of Section 15.14": "os limites de O'Brien-Fleming da Seção 15.14",
+ "the O'Brien-Fleming boundaries of Section 14.14": "os limites de O'Brien-Fleming da Seção 14.14",
  "solves 0.95 * (1 - r) = 0.80 * r": "resolve 0,95 * (1 - r) = 0,80 * r",
  "2. The two hypothesized differences whose p-value is exactly 0.52: the estimate plus and minus se times the normal quantile": "2. As duas diferenças hipotetizadas cujo valor de p é exatamente 0,52: a estimativa mais e menos o erro padrão vezes o quantil normal",
  "The correlation of the statistics at looks i and j is sqrt(t_i / t_j); brentq finds the boundary that makes the probability of crossing at any look 0.025": "A correlação das estatísticas nas análises i e j é raiz(t_i / t_j); brentq acha o limite que torna 0,025 a probabilidade de cruzar em alguma análise",

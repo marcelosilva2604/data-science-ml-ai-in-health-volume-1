@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 10 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 9 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
 through the TR table (exact substrings, longest first)."""
@@ -332,9 +332,9 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("10.1", "Introduction: the data", "Introdução: os dados")
+    sec("9.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("10.2", "The comparison and the outcome risk", "A comparação e o risco do desfecho",
+    sec("9.2", "The comparison and the outcome risk", "A comparação e o risco do desfecho",
         "What exactly is compared, and what is the risk of uncontrolled pressure in the trial?",
         "O que exatamente é comparado e qual é o risco de pressão não controlada no ensaio?")
     cell(C_COMPARISON)

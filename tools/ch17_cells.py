@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 17 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 Written once in English; the Portuguese cell is the same code with every comment and printed text translated whole through
 the PT table in tools/ch17_pt.py (added with the Portuguese edition)."""
@@ -440,23 +440,23 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("17.1", "Introduction: the data", "Introdução: os dados")
+    sec("16.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
     plan = [
-     ("17.2", "What the assumptions do and how they fail", "O que os pressupostos fazem e como falham", C_ASSUME, "What do the assumptions of the t-test do, and how do they fail here?", "O que os pressupostos do teste t fazem, e como falham aqui?"),
-     ("17.3", "Checking assumptions: describing, not deciding", "Verificar pressupostos: descrever, não decidir", C_CHECK, "How should the committee look at the assumptions of the data it has?", "Como o comitê deve olhar os pressupostos dos dados que tem?"),
-     ("17.4", "Transforming the scale", "Transformar a escala", C_LOG, "Can the skewed cost be analyzed on a different scale?", "O custo assimétrico pode ser analisado em outra escala?"),
-     ("17.5", "The binomial test and the sign test", "O teste binomial e o teste do sinal", C_SIGN, "Did HbA1c fall in the education arm?", "A HbA1c caiu no braço educação?"),
-     ("17.6", "McNemar's test for paired proportions", "O teste de McNemar para proporções pareadas", C_MCNEMAR, "Did hypoglycemia fall in the education arm?", "A hipoglicemia caiu no braço educação?"),
-     ("17.7", "The Wilcoxon signed-rank test", "O teste de postos sinalizados de Wilcoxon", C_WILCOXON, "Did HbA1c fall, using the size of the changes?", "A HbA1c caiu, usando o tamanho das variações?"),
-     ("17.8", "The Mann-Whitney U test", "O teste U de Mann-Whitney", C_MW, "Do the two arms differ in hypoglycemic events?", "Os dois braços diferem nos eventos hipoglicêmicos?"),
-     ("17.9", "What the Mann-Whitney test tests: the medians myth and the choice of test", "O que o teste de Mann-Whitney testa: o mito das medianas e a escolha do teste", C_MEDIANS, "Is the Mann-Whitney test a test of medians?", "O teste de Mann-Whitney é um teste de medianas?"),
-     ("17.10", "The Kruskal-Wallis test", "O teste de Kruskal-Wallis", C_KW, "Do the clinics differ in events?", "Os centros diferem nos eventos?"),
-     ("17.11", "The Friedman test", "O teste de Friedman", C_FRIEDMAN, "Did distress fall over the three visits?", "O sofrimento caiu nas três consultas?"),
-     ("17.12", "Testing a rank correlation: Spearman and Kendall", "Testar uma correlação de postos: Spearman e Kendall", C_CORR, "Are cost and events associated?", "Custo e eventos estão associados?"),
-     ("17.13", "Permutation tests", "Testes de permutação", C_PERM, "Can an exact answer be given in a small clinic?", "Pode-se dar uma resposta exata em um centro pequeno?"),
-     ("17.14", "The bootstrap confidence interval", "O intervalo de confiança por bootstrap", C_BOOT, "What is a confidence interval for the difference in events?", "Qual é um intervalo de confiança para a diferença nos eventos?"),
-     ("17.15", "Effect sizes for rank comparisons", "Tamanhos de efeito para comparações de postos", C_EFFECT, "How large is the difference between the arms?", "Qual é o tamanho da diferença entre os braços?"),
+     ("16.2", "What the assumptions do and how they fail", "O que os pressupostos fazem e como falham", C_ASSUME, "What do the assumptions of the t-test do, and how do they fail here?", "O que os pressupostos do teste t fazem, e como falham aqui?"),
+     ("16.3", "Checking assumptions: describing, not deciding", "Verificar pressupostos: descrever, não decidir", C_CHECK, "How should the committee look at the assumptions of the data it has?", "Como o comitê deve olhar os pressupostos dos dados que tem?"),
+     ("16.4", "Transforming the scale", "Transformar a escala", C_LOG, "Can the skewed cost be analyzed on a different scale?", "O custo assimétrico pode ser analisado em outra escala?"),
+     ("16.5", "The binomial test and the sign test", "O teste binomial e o teste do sinal", C_SIGN, "Did HbA1c fall in the education arm?", "A HbA1c caiu no braço educação?"),
+     ("16.6", "McNemar's test for paired proportions", "O teste de McNemar para proporções pareadas", C_MCNEMAR, "Did hypoglycemia fall in the education arm?", "A hipoglicemia caiu no braço educação?"),
+     ("16.7", "The Wilcoxon signed-rank test", "O teste de postos sinalizados de Wilcoxon", C_WILCOXON, "Did HbA1c fall, using the size of the changes?", "A HbA1c caiu, usando o tamanho das variações?"),
+     ("16.8", "The Mann-Whitney U test", "O teste U de Mann-Whitney", C_MW, "Do the two arms differ in hypoglycemic events?", "Os dois braços diferem nos eventos hipoglicêmicos?"),
+     ("16.9", "What the Mann-Whitney test tests: the medians myth and the choice of test", "O que o teste de Mann-Whitney testa: o mito das medianas e a escolha do teste", C_MEDIANS, "Is the Mann-Whitney test a test of medians?", "O teste de Mann-Whitney é um teste de medianas?"),
+     ("16.10", "The Kruskal-Wallis test", "O teste de Kruskal-Wallis", C_KW, "Do the clinics differ in events?", "Os centros diferem nos eventos?"),
+     ("16.11", "The Friedman test", "O teste de Friedman", C_FRIEDMAN, "Did distress fall over the three visits?", "O sofrimento caiu nas três consultas?"),
+     ("16.12", "Testing a rank correlation: Spearman and Kendall", "Testar uma correlação de postos: Spearman e Kendall", C_CORR, "Are cost and events associated?", "Custo e eventos estão associados?"),
+     ("16.13", "Permutation tests", "Testes de permutação", C_PERM, "Can an exact answer be given in a small clinic?", "Pode-se dar uma resposta exata em um centro pequeno?"),
+     ("16.14", "The bootstrap confidence interval", "O intervalo de confiança por bootstrap", C_BOOT, "What is a confidence interval for the difference in events?", "Qual é um intervalo de confiança para a diferença nos eventos?"),
+     ("16.15", "Effect sizes for rank comparisons", "Tamanhos de efeito para comparações de postos", C_EFFECT, "How large is the difference between the arms?", "Qual é o tamanho da diferença entre os braços?"),
     ]
     for num, te, tp, c, qe, qp in plan:
         sec(num, te, tp, qe, qp)

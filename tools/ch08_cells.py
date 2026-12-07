@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 8 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions (the two-by-two table and the
+"""All code cells of the Chapter 7 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the two-by-two table and the
 risk ratio are computed inline each time). The book draws the figures; the notebook prints the same numbers. The Portuguese cell is the same code with the comments
 and printed text translated through the TR table (exact substrings, longest first)."""
 
@@ -264,22 +264,22 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("8.3", "The population we built", "A população que construímos", "How many operations, how many infections, and when did each hospital adopt the bundle?", "Quantas operações, quantas infecções e quando cada hospital adotou o pacote?")
+    sec("7.3", "The population we built", "A população que construímos", "How many operations, how many infections, and when did each hospital adopt the bundle?", "Quantas operações, quantas infecções e quando cada hospital adotou o pacote?")
     cell(LOAD)
-    sec("8.5", "The ecological study", "O estudo ecológico", "Do the hospitals that adopted the bundle have more or fewer infections?", "Os hospitais que adotaram o pacote têm mais ou menos infecções?")
+    sec("7.5", "The ecological study", "O estudo ecológico", "Do the hospitals that adopted the bundle have more or fewer infections?", "Os hospitais que adotaram o pacote têm mais ou menos infecções?")
     cell(ECO)
-    sec("8.6", "The cohort study", "O estudo de coorte", "Among the patients followed from the adoption of the bundle, is it associated with fewer infections?", "Entre os pacientes acompanhados desde a adoção do pacote, ele se associa a menos infecções?")
+    sec("7.6", "The cohort study", "O estudo de coorte", "Among the patients followed from the adoption of the bundle, is it associated with fewer infections?", "Entre os pacientes acompanhados desde a adoção do pacote, ele se associa a menos infecções?")
     cell(COHORT1)
     cell(COHORT2)
-    sec("8.7", "The case-control study", "O estudo de caso-controle", "What does a case-control study of the same data give, and what if the controls come from the wrong source?", "O que um estudo de caso-controle dos mesmos dados fornece, e e se os controles vierem da fonte errada?")
+    sec("7.7", "The case-control study", "O estudo de caso-controle", "What does a case-control study of the same data give, and what if the controls come from the wrong source?", "O que um estudo de caso-controle dos mesmos dados fornece, e e se os controles vierem da fonte errada?")
     cell(CC)
-    sec("8.8", "Real-world data and registries", "Dados do mundo real e registros", "What happens when the blanks of a registry are read as no treatment?", "O que acontece quando os brancos de um registro são lidos como ausência de tratamento?")
+    sec("7.8", "Real-world data and registries", "Dados do mundo real e registros", "What happens when the blanks of a registry are read as no treatment?", "O que acontece quando os brancos de um registro são lidos como ausência de tratamento?")
     cell(REG)
-    sec("8.9", "The three families of systematic error", "As três famílias de erro sistemático", "How do selection, information, and confounding change the estimate?", "Como seleção, informação e confusão mudam a estimativa?")
+    sec("7.9", "The three families of systematic error", "As três famílias de erro sistemático", "How do selection, information, and confounding change the estimate?", "Como seleção, informação e confusão mudam a estimativa?")
     cell(BIAS)
-    sec("8.11", "Agreement between raters: percent agreement and kappa", "Concordância entre avaliadores: concordância percentual e kappa", "How well do two assessors agree, and how valid is each?", "Quão bem dois avaliadores concordam, e quão válido é cada um?")
+    sec("7.11", "Agreement between raters: percent agreement and kappa", "Concordância entre avaliadores: concordância percentual e kappa", "How well do two assessors agree, and how valid is each?", "Quão bem dois avaliadores concordam, e quão válido é cada um?")
     cell(KAPPA)
-    sec("8.12", "Agreement between methods: Bland-Altman analysis", "Concordância entre métodos: análise de Bland-Altman", "Do the glucose meter and the laboratory agree?", "O glicosímetro e o laboratório concordam?")
+    sec("7.12", "Agreement between methods: Bland-Altman analysis", "Concordância entre métodos: análise de Bland-Altman", "Do the glucose meter and the laboratory agree?", "O glicosímetro e o laboratório concordam?")
     cell(BA)
     exs = [(3, "", EX3), (4, "", EX4), (5, "", EX5), (7, "", EX7), (10, "", EX10)]
     return S, [(k, title, code(block)) for k, title, block in exs]

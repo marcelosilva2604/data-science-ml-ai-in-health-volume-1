@@ -1,4 +1,4 @@
-"""Check the key numbers quoted in the Chapter 11 notebook against the data. Run: python tests/test_ch11.py"""
+"""Check the key numbers quoted in the Chapter 10 notebook against the data. Run: python tests/test_ch11.py"""
 import json
 from math import comb
 from pathlib import Path

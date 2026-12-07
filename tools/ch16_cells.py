@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 15 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 Written once in English; the Portuguese cell is the same code with every comment and printed text translated whole through
 the PT table in tools/ch16_pt.py (added with the Portuguese edition)."""
@@ -414,19 +414,19 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("16.1", "Introduction: the data", "Introdução: os dados")
+    sec("15.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
     plan = [
-     ("16.2", "Why not several t-tests", "Por que não vários testes t", C_MULTI, "Why not compare the programs two by two with three t-tests?", "Por que não comparar os programas dois a dois com três testes t?"),
-     ("16.3", "The partition of the total sum of squares", "A partição da soma de quadrados total", C_PART, "Do the programs differ in pain at week 12?", "Os programas diferem na dor na semana 12?"),
-     ("16.4", "Mean squares, degrees of freedom, and the F statistic", "Quadrados médios, graus de liberdade e a estatística F", C_F, "Is that share more than chance would produce?", "Essa parcela é mais do que o acaso produziria?"),
-     ("16.5", "The analysis of variance table on the 180 patients", "A tabela da análise de variância nos 180 pacientes", C_TABLE, "Do the programs differ in pain at week 12 in the whole trial?", "Os programas diferem na dor na semana 12 no ensaio inteiro?"),
-     ("16.6", "Assumptions: independence, normality, and equal variances", "Pressupostos: independência, normalidade e variâncias iguais", C_ASSUME, "Can the test be trusted when the home group varies more than the others?", "O teste é confiável quando o grupo domiciliar varia mais que os outros?"),
-     ("16.7", "Planned contrasts and post hoc comparisons", "Contrastes planejados e comparações post hoc", C_POSTHOC, "Which programs differ, and by how much?", "Quais programas diferem, e em quanto?"),
-     ("16.8", "Effect size: eta squared, omega squared, and Cohen's f", "Tamanho de efeito: eta quadrado, ômega quadrado e f de Cohen", C_EFFECT, "How large is the effect of the program?", "Qual é o tamanho do efeito do programa?"),
-     ("16.9", "Two-way analysis of variance and interaction", "Análise de variância de duas vias e interação", C_TWOWAY, "Does the effect of the program depend on the age group?", "O efeito do programa depende da faixa etária?"),
-     ("16.10", "Repeated-measures analysis of variance", "Análise de variância de medidas repetidas", C_REPEAT, "How does pain change over the weeks in the same patients?", "Como a dor muda ao longo das semanas nos mesmos pacientes?"),
-     ("16.11", "Sample size and power for several groups", "Tamanho da amostra e poder para vários grupos", C_POWER, "How many patients are needed to detect a medium effect?", "Quantos pacientes são necessários para detectar um efeito médio?"),
+     ("15.2", "Why not several t-tests", "Por que não vários testes t", C_MULTI, "Why not compare the programs two by two with three t-tests?", "Por que não comparar os programas dois a dois com três testes t?"),
+     ("15.3", "The partition of the total sum of squares", "A partição da soma de quadrados total", C_PART, "Do the programs differ in pain at week 12?", "Os programas diferem na dor na semana 12?"),
+     ("15.4", "Mean squares, degrees of freedom, and the F statistic", "Quadrados médios, graus de liberdade e a estatística F", C_F, "Is that share more than chance would produce?", "Essa parcela é mais do que o acaso produziria?"),
+     ("15.5", "The analysis of variance table on the 180 patients", "A tabela da análise de variância nos 180 pacientes", C_TABLE, "Do the programs differ in pain at week 12 in the whole trial?", "Os programas diferem na dor na semana 12 no ensaio inteiro?"),
+     ("15.6", "Assumptions: independence, normality, and equal variances", "Pressupostos: independência, normalidade e variâncias iguais", C_ASSUME, "Can the test be trusted when the home group varies more than the others?", "O teste é confiável quando o grupo domiciliar varia mais que os outros?"),
+     ("15.7", "Planned contrasts and post hoc comparisons", "Contrastes planejados e comparações post hoc", C_POSTHOC, "Which programs differ, and by how much?", "Quais programas diferem, e em quanto?"),
+     ("15.8", "Effect size: eta squared, omega squared, and Cohen's f", "Tamanho de efeito: eta quadrado, ômega quadrado e f de Cohen", C_EFFECT, "How large is the effect of the program?", "Qual é o tamanho do efeito do programa?"),
+     ("15.9", "Two-way analysis of variance and interaction", "Análise de variância de duas vias e interação", C_TWOWAY, "Does the effect of the program depend on the age group?", "O efeito do programa depende da faixa etária?"),
+     ("15.10", "Repeated-measures analysis of variance", "Análise de variância de medidas repetidas", C_REPEAT, "How does pain change over the weeks in the same patients?", "Como a dor muda ao longo das semanas nos mesmos pacientes?"),
+     ("15.11", "Sample size and power for several groups", "Tamanho da amostra e poder para vários grupos", C_POWER, "How many patients are needed to detect a medium effect?", "Quantos pacientes são necessários para detectar um efeito médio?"),
     ]
     for num, te, tp, c, qe, qp in plan:
         sec(num, te, tp, qe, qp)

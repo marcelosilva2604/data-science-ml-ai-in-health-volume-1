@@ -1,4 +1,4 @@
-"""Written solutions of the Chapter 12 exercises, converted from the book's solutions appendix: number -> (title, markdown text)."""
+"""Written solutions of the Chapter 11 exercises, converted from the book's solutions appendix: number -> (title, markdown text)."""
 
 SOL = {
  "en": {

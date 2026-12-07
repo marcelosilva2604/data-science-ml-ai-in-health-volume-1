@@ -1,4 +1,4 @@
-"""Build the Chapter 4 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 3 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch04"
 FILES = {"en": "ch04_describing_one_variable_en.ipynb", "pt": "ch04_descrevendo_uma_variavel_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 4 · Describing One Variable: companion notebook
+ "en": """# Chapter 3 · Describing One Variable: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -26,8 +26,8 @@ HEAD = {
 
 ## Part A. The case
 
-**Data.** `data/cohort.csv`: 300 rows, one per patient admitted in 2025, and 11 columns: `patient_id`, `admitted_on`, `sex`, `age_years`, `ward` (medicine, respiratory, geriatrics, intensive care), `severity` (low, moderate, high), `comorbidities`, `sbp_mmhg`, `spo2_pct`, `crp_mg_l`, and `los_days` (length of stay). `data/triage.csv` is a copy of the triage log of Chapter 3, used only by Exercise 17. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 4 · Descrevendo uma variável: caderno complementar
+**Data.** `data/cohort.csv`: 300 rows, one per patient admitted in 2025, and 11 columns: `patient_id`, `admitted_on`, `sex`, `age_years`, `ward` (medicine, respiratory, geriatrics, intensive care), `severity` (low, moderate, high), `comorbidities`, `sbp_mmhg`, `spo2_pct`, `crp_mg_l`, and `los_days` (length of stay). `data/triage.csv` is a copy of the triage log of Chapter 2, used only by Exercise 17. Each cell carries the number of the book section it belongs to.""",
+ "pt": """# Capítulo 3 · Descrevendo uma variável: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -36,7 +36,7 @@ A **Parte A** percorre o caso do capítulo, uma coorte de 300 adultos internados
 
 ## Parte A. O caso
 
-**Dados.** `data/cohort.csv`: 300 linhas, uma por paciente internado em 2025, e 11 colunas: `patient_id`, `admitted_on`, `sex`, `age_years`, `ward` (medicine, respiratory, geriatrics, intensive care), `severity` (low, moderate, high), `comorbidities`, `sbp_mmhg`, `spo2_pct`, `crp_mg_l` e `los_days` (permanência). `data/triage.csv` é uma cópia do registro de triagem do Capítulo 3, usada só pelo Exercício 17. Cada célula traz o número da seção do livro a que pertence."""}
+**Dados.** `data/cohort.csv`: 300 linhas, uma por paciente internado em 2025, e 11 colunas: `patient_id`, `admitted_on`, `sex`, `age_years`, `ward` (medicine, respiratory, geriatrics, intensive care), `severity` (low, moderate, high), `comorbidities`, `sbp_mmhg`, `spo2_pct`, `crp_mg_l` e `los_days` (permanência). `data/triage.csv` é uma cópia do registro de triagem do Capítulo 2, usada só pelo Exercício 17. Cada célula traz o número da seção do livro a que pertence."""}
 FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 4). Teaching values only; nothing here is an estimate for a real hospital.*",
         "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 4). Valores apenas didáticos; nada aqui é estimativa para um hospital real.*"}
 
@@ -53,7 +53,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 4.25 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 3.25 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

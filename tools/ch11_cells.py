@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 11 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 10 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings."""
 
 HELP = {"en": "", "pt": ""}
@@ -26,7 +26,7 @@ def cells(lang):
     def cell(en_code, pt_code):
         S.append(("code", T(en_code, pt_code)))
 
-    sec("11.1", "Introduction: the data", "Introdução: os dados")
+    sec("10.1", "Introduction: the data", "Introdução: os dados")
     cell("""import pandas as pd
 
 df = pd.read_csv("data/deliveries.csv")
@@ -45,7 +45,7 @@ print("O registro tem", rows, "linhas (uma por parto) e", columns, "colunas.")
 df.head()                          # as cinco primeiras linhas
 """)
 
-    sec("11.2", "Fractions in the register", "Frações no registro",
+    sec("10.2", "Fractions in the register", "Frações no registro",
         "What fraction of deliveries were cesarean, and what fraction had a hemorrhage?",
         "Que fração dos partos foi cesárea e que fração teve hemorragia?")
     cell("""# 1. Take all the rows: one row is one delivery
@@ -96,7 +96,7 @@ print("Chance de a próxima mãe admitida ter hemorragia:", round(100 * p_hemorr
     sec("11.2.2", "Why are many cases needed in a data analysis?", "Por que muitos casos são necessários em uma análise de dados?")
     S.append(("plotcell", None))
 
-    sec("11.3", "Hemorrhage or infection: count each mother once", "Hemorragia ou infecção: contar cada mãe uma vez",
+    sec("10.3", "Hemorrhage or infection: count each mother once", "Hemorragia ou infecção: contar cada mãe uma vez",
         "What is the chance that the next mother admitted has a hemorrhage or an infection?", "Qual a chance de a próxima mãe admitida ter hemorragia ou infecção?")
     cell("""# 1. Cross the two columns: each delivery falls in exactly one of four cells
 table = pd.crosstab(df["hemorrhage"], df["infection"], margins=True, margins_name="Total")
@@ -146,7 +146,7 @@ print("Contando direto:", n_either, "de", n, "mães =", round(100 * n_either / n
 print("Sem nenhuma:", n - n_either, "de", n, "mães =", round(100 * (n - n_either) / n, 2), "%")
 """)
 
-    sec("11.4", "Infection within each delivery group", "Infecção dentro de cada grupo de parto",
+    sec("10.4", "Infection within each delivery group", "Infecção dentro de cada grupo de parto",
         "Is infection more frequent after a cesarean?", "A infecção é mais frequente após cesárea?")
     cell("""# 1. Split the deliveries by type: cesarean, and vaginal (not cesarean)
 n_vaginal = (~C).sum()             # "~" means "not"
@@ -202,7 +202,7 @@ print()
 print("Probabilidade total de infecção:", round(total_probability, 4), "; contagem direta:", n_infection, "de", n, "=", round(n_infection / n, 4))
 """)
 
-    sec("11.5", "Do hemorrhage and infection occur independently?", "Hemorragia e infecção ocorrem de forma independente?",
+    sec("10.5", "Do hemorrhage and infection occur independently?", "Hemorragia e infecção ocorrem de forma independente?",
         "Does knowing that the next mother admitted had a hemorrhage change her chance of an infection?",
         "Saber que a próxima mãe admitida teve hemorragia muda a chance de ela ter infecção?")
     cell("""# 1. An identifier is only a label: is "identifier in the first half of the register" independent of hemorrhage?
@@ -245,7 +245,7 @@ print("Infecção entre as mães com hemorragia:", n_both, "de", n_hemorrhage, "
 print("Infecção entre as mães sem hemorragia:", (~H & I).sum(), "de", (~H).sum(), "=", round((~H & I).sum() / (~H).sum(), 4))
 """)
 
-    sec("11.6", "Among infections, how many followed cesareans?", "Entre as infecções, quantas ocorreram após cesáreas?",
+    sec("10.6", "Among infections, how many followed cesareans?", "Entre as infecções, quantas ocorreram após cesáreas?",
         "Among the mothers with infection, what fraction had a cesarean?", "Entre as mães com infecção, que fração teve cesárea?")
     cell("""# 1. The table: rows are the delivery type, columns are infection
 table = pd.crosstab(df["cesarean"], df["infection"], margins=True, margins_name="Total")
@@ -272,7 +272,7 @@ print("Entre as", n_infection, "infecções,", infected_cesarean, "vieram depois
 # 3. O mesmo invertendo a condição (Bayes): P(C|I) = P(I|C) P(C) / P(I)
 print("Inversão:", round(infected_cesarean / n_cesarean, 4), "x", round(n_cesarean / n, 4), "/", round(total_probability, 4), "=", round((infected_cesarean / n_cesarean) * (n_cesarean / n) / total_probability, 4))
 """)
-    sec("11.7", "Choosing charts for review", "Escolher prontuários para revisão",
+    sec("10.7", "Choosing charts for review", "Escolher prontuários para revisão",
         "In how many ways can 20 charts be chosen, and how likely is the sample to include an infection?",
         "De quantas maneiras se escolhem 20 prontuários e qual a chance de a amostra incluir uma infecção?")
     cell("""from math import comb, factorial, perm

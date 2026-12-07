@@ -1,4 +1,4 @@
-"""Build the Chapter 5 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 4 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch05"
 FILES = {"en": "ch05_measures_of_frequency_en.ipynb", "pt": "ch05_medidas_de_frequencia_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 5 · Measures of Frequency in Health: companion notebook
+ "en": """# Chapter 4 · Measures of Frequency in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/diabetes_cohort.csv`: 1,200 adults followed in primary care in 2025, one row per person (`person_id`, `entered`, `exited`, `diagnosed`, `exit_reason`). `data/mortality.csv`: population and deaths by age group (7 groups) in municipality A and in neighboring municipality B. `data/surveillance.csv`: 1,000 notified cases of an arbovirus infection (`case_id`, `month`, `age_group`, `district`, `hospitalized`, `died`), used by Exercise 13. The counts of the vaccination program and of the hospital are written in the cells. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 5 · Medidas de frequência em saúde: caderno complementar
+ "pt": """# Capítulo 4 · Medidas de frequência em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -53,7 +53,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 5.14 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 4.14 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

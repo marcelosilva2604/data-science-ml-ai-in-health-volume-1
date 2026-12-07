@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 3 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions. Only the standard
+"""All code cells of the Chapter 2 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. Only the standard
 library is used (csv, datetime). The cells are written once in English; the Portuguese cell is the same code with the comments and printed text
 translated through the TR table (exact substrings, longest first)."""
 
@@ -287,9 +287,9 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("3.1", "Introduction: the data", "Introdução: os dados")
+    sec("2.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("3.7", "The triage log and its dictionary", "O registro de triagem e seu dicionário",
+    sec("2.7", "The triage log and its dictionary", "O registro de triagem e seu dicionário",
         "What does the report's average of codes mean, and how is each variable's scale recorded so that a program can apply it?",
         "O que significa a média de códigos do relatório, e como a escala de cada variável é registrada para que um programa possa aplicá-la?")
     cell(AVG)

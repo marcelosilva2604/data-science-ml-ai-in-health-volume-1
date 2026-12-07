@@ -1,4 +1,4 @@
-"""Check the key numbers quoted in the Chapter 12 text against the data. Run: python tests/test_ch12.py"""
+"""Check the key numbers quoted in the Chapter 11 text against the data. Run: python tests/test_ch12.py"""
 from pathlib import Path
 import json
 import numpy as np
@@ -55,6 +55,6 @@ for name in ("ch12_random_variables_en.ipynb", "ch12_variaveis_aleatorias_pt.ipy
     if not path.exists():
         continue
     heads = [c["source"] if isinstance(c["source"], str) else "".join(c["source"]) for c in json.load(open(path))["cells"] if c["cell_type"] == "markdown"]
-    part_b = [h for h in heads if h.startswith("### 12.1") and ("Exercise" in h or "Exercício" in h)]
-    assert part_b and all(h.startswith("### 12.13 ") for h in part_b), (name, part_b[:2])
+    part_b = [h for h in heads if h.startswith("### 11.1") and ("Exercise" in h or "Exercício" in h)]
+    assert part_b and all(h.startswith("### 11.13 ") for h in part_b), (name, part_b[:2])
     print(name, "Part B headings carry 12.13")

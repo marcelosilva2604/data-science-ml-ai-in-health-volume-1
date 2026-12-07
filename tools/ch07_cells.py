@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 7 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions (the four cells of a table are
+"""All code cells of the Chapter 6 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the four cells of a table are
 read inline each time). The Portuguese cell is the same code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
@@ -301,29 +301,29 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("7.2", "The two-by-two table", "A tabela dois por dois", "What fraction of the patients with and without diabetes had an infection?", "Que fração dos pacientes com e sem diabetes teve infecção?")
+    sec("6.2", "The two-by-two table", "A tabela dois por dois", "What fraction of the patients with and without diabetes had an infection?", "Que fração dos pacientes com e sem diabetes teve infecção?")
     cell(TABLE)
-    sec("7.4", "Risk difference", "Diferença de riscos", "By how much does diabetes raise the risk of infection, in absolute terms?", "Em quanto o diabetes eleva o risco de infecção, em termos absolutos?")
+    sec("6.4", "Risk difference", "Diferença de riscos", "By how much does diabetes raise the risk of infection, in absolute terms?", "Em quanto o diabetes eleva o risco de infecção, em termos absolutos?")
     cell(RD)
-    sec("7.5", "Risk ratio", "Razão de riscos", "How many times higher is the risk, and what does the bundle do to it?", "Quantas vezes maior é o risco, e o que o pacote faz com ele?")
+    sec("6.5", "Risk ratio", "Razão de riscos", "How many times higher is the risk, and what does the bundle do to it?", "Quantas vezes maior é o risco, e o que o pacote faz com ele?")
     cell(RR)
-    sec("7.6", "Prevalence ratio", "Razão de prevalências", "In a cross-sectional study, how do the prevalences compare?", "Em um estudo transversal, como se comparam as prevalências?")
+    sec("6.6", "Prevalence ratio", "Razão de prevalências", "In a cross-sectional study, how do the prevalences compare?", "Em um estudo transversal, como se comparam as prevalências?")
     cell(PR)
-    sec("7.7", "Odds ratio", "Razão de chances", "How do the odds compare, and when do they differ from the risks?", "Como se comparam as chances, e quando elas diferem dos riscos?")
+    sec("6.7", "Odds ratio", "Razão de chances", "How do the odds compare, and when do they differ from the risks?", "Como se comparam as chances, e quando elas diferem dos riscos?")
     cell(OR)
-    sec("7.8", "Rate ratio", "Razão de taxas", "How do the readmission rates compare over the follow-up time?", "Como se comparam as taxas de reinternação ao longo do seguimento?")
+    sec("6.8", "Rate ratio", "Razão de taxas", "How do the readmission rates compare over the follow-up time?", "Como se comparam as taxas de reinternação ao longo do seguimento?")
     cell(RATE)
-    sec("7.9", "Number needed to treat and number needed to harm", "Número necessário para tratar e número necessário para causar dano", "How many patients must be treated to prevent one infection?", "Quantos pacientes precisam ser tratados para evitar uma infecção?")
+    sec("6.9", "Number needed to treat and number needed to harm", "Número necessário para tratar e número necessário para causar dano", "How many patients must be treated to prevent one infection?", "Quantos pacientes precisam ser tratados para evitar uma infecção?")
     cell(NNT)
-    sec("7.10", "Attributable fraction among the exposed", "Fração atribuível entre os expostos", "What fraction of the infections among the exposed is attributable to diabetes?", "Que fração das infecções entre os expostos é atribuível ao diabetes?")
+    sec("6.10", "Attributable fraction among the exposed", "Fração atribuível entre os expostos", "What fraction of the infections among the exposed is attributable to diabetes?", "Que fração das infecções entre os expostos é atribuível ao diabetes?")
     cell(AF)
-    sec("7.11", "Population attributable fraction", "Fração atribuível populacional", "What fraction of all the infections is attributable to diabetes?", "Que fração de todas as infecções é atribuível ao diabetes?")
+    sec("6.11", "Population attributable fraction", "Fração atribuível populacional", "What fraction of all the infections is attributable to diabetes?", "Que fração de todas as infecções é atribuível ao diabetes?")
     cell(PAF)
-    sec("7.12", "Stratification and confounding", "Estratificação e confusão", "How does the association of smoking and infection behave within each surgery class?", "Como a associação entre tabagismo e infecção se comporta dentro de cada classe de cirurgia?")
+    sec("6.12", "Stratification and confounding", "Estratificação e confusão", "How does the association of smoking and infection behave within each surgery class?", "Como a associação entre tabagismo e infecção se comporta dentro de cada classe de cirurgia?")
     cell(STRATA)
-    sec("7.13", "Simpson's paradox", "Paradoxo de Simpson", "Can a crude comparison reverse when the case mix is equalized?", "Uma comparação bruta pode se inverter quando a mistura de casos é igualada?")
+    sec("6.13", "Simpson's paradox", "Paradoxo de Simpson", "Can a crude comparison reverse when the case mix is equalized?", "Uma comparação bruta pode se inverter quando a mistura de casos é igualada?")
     cell(SIMPSON)
-    sec("7.14", "What a case-control study can estimate", "O que um estudo de caso-controle pode estimar", "What can a case-control study estimate?", "O que um estudo de caso-controle pode estimar?")
+    sec("6.14", "What a case-control study can estimate", "O que um estudo de caso-controle pode estimar", "What can a case-control study estimate?", "O que um estudo de caso-controle pode estimar?")
     cell(CC)
     exs = [(3, "", EX3), (7, "", EX7), (12, "", EX12), (14, "", EX14)]
     return S, [(k, title, code(block)) for k, title, block in exs]

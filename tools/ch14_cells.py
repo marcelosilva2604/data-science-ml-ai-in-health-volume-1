@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 14 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 The cells are written once in English; the Portuguese cell is the same code with every comment and every printed text
 translated whole through the PT table (a comment or a string literal is looked up as a whole; a missing translation stops the build)."""
@@ -503,44 +503,44 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("14.1", "Introduction: the data", "Introdução: os dados")
+    sec("13.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("14.2", "Null and alternative hypotheses", "Hipóteses nula e alternativa",
+    sec("13.2", "Null and alternative hypotheses", "Hipóteses nula e alternativa",
         "Does the average stay differ from the target of 5 days, and what must be stated before it can be tested?",
         "A permanência média difere da meta de 5 dias, e o que precisa ser declarado antes que isso possa ser testado?")
     cell(C_HYP)
-    sec("14.3", "The test statistic and its null distribution", "A estatística de teste e sua distribuição nula",
+    sec("13.3", "The test statistic and its null distribution", "A estatística de teste e sua distribuição nula",
         "How far from 5 days is the sample mean, measured in standard errors?", "A que distância de 5 dias está a média amostral, medida em erros padrão?")
     cell(C_STAT)
-    sec("14.4", "The p-value", "O valor de p",
+    sec("13.4", "The p-value", "O valor de p",
         "How surprising is that distance if the true mean were 5 days?", "Quão surpreendente é essa distância se a média verdadeira fosse 5 dias?")
     cell(C_PVALUE)
-    sec("14.5", "Significance level, decisions, and the two types of error", "Nível de significância, decisões e os dois tipos de erro",
+    sec("13.5", "Significance level, decisions, and the two types of error", "Nível de significância, decisões e os dois tipos de erro",
         "How often would the committee decide wrongly, and in which direction?", "Com que frequência o comitê decidiria errado, e em que direção?")
     cell(C_ERRORS)
-    sec("14.6", "Power and the sample size of a test", "Poder e tamanho da amostra de um teste",
+    sec("13.6", "Power and the sample size of a test", "Poder e tamanho da amostra de um teste",
         "How many patients are needed to detect a difference of half a day?", "Quantos pacientes são necessários para detectar uma diferença de meio dia?")
     cell(C_POWER)
-    sec("14.7", "The one-sample t test for a mean", "O teste t de uma amostra para uma média",
+    sec("13.7", "The one-sample t test for a mean", "O teste t de uma amostra para uma média",
         "Which test serves for the stay when the standard deviation must be estimated?", "Que teste serve para a permanência quando o desvio padrão precisa ser estimado?")
     cell(C_TTEST)
-    sec("14.8", "The z test for a proportion", "O teste z para uma proporção",
+    sec("13.8", "The z test for a proportion", "O teste z para uma proporção",
         "Does the readmission rate differ from the 10% target?", "A taxa de reinternação difere da meta de 10%?")
     cell(C_PROP)
-    sec("14.9", "The two-sample t test: Student and Welch", "O teste t de duas amostras: Student e Welch",
+    sec("13.9", "The two-sample t test: Student and Welch", "O teste t de duas amostras: Student e Welch",
         "Do the two hospitals differ in average stay and in how much it varies?", "Os dois hospitais diferem na permanência média e em quanto ela varia?")
     cell(C_TWO)
     cell(C_F)
-    sec("14.10", "The paired t test", "O teste t pareado",
+    sec("13.10", "The paired t test", "O teste t pareado",
         "Did pain change between day 1 and day 3?", "A dor mudou entre o primeiro e o terceiro dia?")
     cell(C_PAIRED)
-    sec("14.11", "The chi-square goodness-of-fit test", "O teste qui-quadrado de aderência",
+    sec("13.11", "The chi-square goodness-of-fit test", "O teste qui-quadrado de aderência",
         "Are admissions spread equally over the weekdays?", "As internações se distribuem igualmente pelos dias úteis?")
     cell(C_GOF)
-    sec("14.12", "The chi-square test of independence and Fisher's exact test", "O teste qui-quadrado de independência e o teste exato de Fisher",
+    sec("13.12", "The chi-square test of independence and Fisher's exact test", "O teste qui-quadrado de independência e o teste exato de Fisher",
         "Is readmission linked to the hospital?", "A reinternação está ligada ao hospital?")
     cell(C_INDEP)
-    sec("14.13", "Trend tests across ordered groups", "Testes de tendência em grupos ordenados",
+    sec("13.13", "Trend tests across ordered groups", "Testes de tendência em grupos ordenados",
         "Is readmission linked to the ASA physical status class?", "A reinternação está ligada à classe de estado físico ASA?")
     cell(C_TREND)
     exs = [("Hospital A against 5.5 days", "Hospital A contra 5,5 dias", EX1), ("One-sided and two-sided p-values", "Valores de p unilateral e bilateral", EX2),

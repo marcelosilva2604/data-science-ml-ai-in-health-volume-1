@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 5 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions. The Portuguese cell
+"""All code cells of the Chapter 4 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The Portuguese cell
 is the same code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
@@ -161,13 +161,13 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("5.4", "Incidence", "Incidência", "How often do new cases of diabetes appear in the cohort?", "Com que frequência aparecem casos novos de diabetes na coorte?")
+    sec("4.4", "Incidence", "Incidência", "How often do new cases of diabetes appear in the cohort?", "Com que frequência aparecem casos novos de diabetes na coorte?")
     cell(INC)
-    sec("5.9", "Program coverage", "Cobertura do programa", "Was DTP vaccine coverage really 104%?", "A cobertura da vacina DTP foi mesmo de 104%?")
+    sec("4.9", "Program coverage", "Cobertura do programa", "Was DTP vaccine coverage really 104%?", "A cobertura da vacina DTP foi mesmo de 104%?")
     cell(COV)
-    sec("5.10", "Crude and standardized rates", "Taxas brutas e padronizadas", "Is mortality really higher in the neighboring municipality?", "A mortalidade é mesmo maior no município vizinho?")
+    sec("4.10", "Crude and standardized rates", "Taxas brutas e padronizadas", "Is mortality really higher in the neighboring municipality?", "A mortalidade é mesmo maior no município vizinho?")
     cell(STD)
-    sec("5.11", "Hospital service indicators", "Indicadores de serviços hospitalares", "How are the beds of the 300-bed hospital used?", "Como são usados os leitos do hospital de 300 leitos?")
+    sec("4.11", "Hospital service indicators", "Indicadores de serviços hospitalares", "How are the beds of the 300-bed hospital used?", "Como são usados os leitos do hospital de 300 leitos?")
     cell(HOSP)
     exs = [(13, "", EX13), (14, "", EX14)]
     return S, [(k, title, code(block)) for k, title, block in exs]

@@ -1,4 +1,4 @@
-"""Check the key numbers quoted in the Chapter 10 text against the data. Run: python tests/test_ch10.py"""
+"""Check the key numbers quoted in the Chapter 9 text against the data. Run: python tests/test_ch10.py"""
 from pathlib import Path
 import pandas as pd
 

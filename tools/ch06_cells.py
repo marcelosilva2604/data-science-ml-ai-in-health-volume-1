@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 6 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions. The book draws the
+"""All code cells of the Chapter 5 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The book draws the
 figures; the notebook prints the same numbers. The Portuguese cell is the same code with the comments and printed text translated through the TR table
 (exact substrings, longest first)."""
 
@@ -251,24 +251,24 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("6.2", "The contingency table", "A tabela de contingência", "How does admission differ across the arrival routes?", "Como a internação difere entre as vias de chegada?")
+    sec("5.2", "The contingency table", "A tabela de contingência", "How does admission differ across the arrival routes?", "Como a internação difere entre as vias de chegada?")
     cell(CT)
-    sec("6.3", "Graphs for two qualitative variables", "Gráficos para duas variáveis qualitativas", "How can the two variables be shown together?", "Como as duas variáveis podem ser mostradas juntas?")
+    sec("5.3", "Graphs for two qualitative variables", "Gráficos para duas variáveis qualitativas", "How can the two variables be shown together?", "Como as duas variáveis podem ser mostradas juntas?")
     cell(GRAPH)
-    sec("6.5", "Phi and Cramér's V", "Phi e V de Cramér", "How strong is the association, on a scale from 0 to 1?", "Quão forte é a associação, em uma escala de 0 a 1?")
+    sec("5.5", "Phi and Cramér's V", "Phi e V de Cramér", "How strong is the association, on a scale from 0 to 1?", "Quão forte é a associação, em uma escala de 0 a 1?")
     cell(CV)
-    sec("6.6", "Perceptual maps and correspondence analysis", "Mapas perceptuais e análise de correspondência", "How can a table with many categories be drawn as a map?", "Como uma tabela com muitas categorias pode ser desenhada como um mapa?")
+    sec("5.6", "Perceptual maps and correspondence analysis", "Mapas perceptuais e análise de correspondência", "How can a table with many categories be drawn as a map?", "Como uma tabela com muitas categorias pode ser desenhada como um mapa?")
     cell(PMAP1)
     cell(PMAP2)
-    sec("6.7", "A quantitative variable described by group", "Uma variável quantitativa descrita por grupo", "How do age and heart rate differ between admitted and discharged visits?", "Como idade e frequência cardíaca diferem entre atendimentos com internação e com alta?")
+    sec("5.7", "A quantitative variable described by group", "Uma variável quantitativa descrita por grupo", "How do age and heart rate differ between admitted and discharged visits?", "Como idade e frequência cardíaca diferem entre atendimentos com internação e com alta?")
     cell(GROUP)
-    sec("6.8", "The scatter plot", "O diagrama de dispersão", "How do heart rate and temperature move together?", "Como frequência cardíaca e temperatura se movem juntas?")
+    sec("5.8", "The scatter plot", "O diagrama de dispersão", "How do heart rate and temperature move together?", "Como frequência cardíaca e temperatura se movem juntas?")
     cell(SCAT)
-    sec("6.9", "Covariance", "Covariância", "Do heart rate and temperature rise together, and by how much?", "Frequência cardíaca e temperatura sobem juntas, e quanto?")
+    sec("5.9", "Covariance", "Covariância", "Do heart rate and temperature rise together, and by how much?", "Frequência cardíaca e temperatura sobem juntas, e quanto?")
     cell(COV)
-    sec("6.10", "Pearson's correlation coefficient", "Coeficiente de correlação de Pearson", "How strong is the linear association, free of the units?", "Quão forte é a associação linear, livre das unidades?")
+    sec("5.10", "Pearson's correlation coefficient", "Coeficiente de correlação de Pearson", "How strong is the linear association, free of the units?", "Quão forte é a associação linear, livre das unidades?")
     cell(PEARSON)
-    sec("6.11", "Rank correlation for ordered variables", "Correlação de postos para variáveis ordenadas", "How are two ordered variables related?", "Como duas variáveis ordenadas se relacionam?")
+    sec("5.11", "Rank correlation for ordered variables", "Correlação de postos para variáveis ordenadas", "How are two ordered variables related?", "Como duas variáveis ordenadas se relacionam?")
     cell(RANK)
     exs = [(2, "", EX2), (4, "", EX4), (7, "", EX7), (9, "", EX9), (11, "", EX11), (13, "", EX13), (14, "", EX14)]
     return S, [(k, title, code(block)) for k, title, block in exs]

@@ -1,4 +1,4 @@
-"""Build the Chapter 11 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 10 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code, data, figure, and numeric results only. Definitions, derivations,
 and explanations stay in the book. Code blocks come from tools/ch11_blocks.json.
@@ -19,7 +19,7 @@ FILES = {"en": "ch11_probability_en.ipynb", "pt": "ch11_probabilidade_pt.ipynb"}
 BLOCKS = json.loads((Path(__file__).resolve().parent / "ch11_blocks.json").read_text())
 
 HEAD = {
- "en": """# Chapter 11 · Probability: companion notebook
+ "en": """# Chapter 10 · Probability: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only; they have no correlation with the real world.
@@ -29,7 +29,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/deliveries.csv`: 5,000 rows, one per delivery, and four columns: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (yes/no). Each cell carries the number of the book's section (11.1, 11.2, ...), so you can follow the chapter and the notebook side by side.""",
- "pt": """# Capítulo 11 · Probabilidade: caderno complementar
+ "pt": """# Capítulo 10 · Probabilidade: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática; não possuem correlação com o mundo real.
@@ -76,7 +76,7 @@ def build(lang):
     code_of = {k: block for k, (title, block) in enumerate(exs, start=1)}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 11.9 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 10.9 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

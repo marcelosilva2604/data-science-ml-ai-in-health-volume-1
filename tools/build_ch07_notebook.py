@@ -1,4 +1,4 @@
-"""Build the Chapter 7 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 6 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch07"
 FILES = {"en": "ch07_association_and_impact_en.ipynb", "pt": "ch07_associacao_e_impacto_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 7 · Measures of Association and Impact in Health: companion notebook
+ "en": """# Chapter 6 · Measures of Association and Impact in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/surgery_cohort.csv`: 2,400 rows, one per patient, and 11 columns: `patient_id`, `age_years`, `sex`, `diabetes`, `smoker`, `surgery_class` (clean or contaminated), `bundle` (preoperative decolonization bundle), `ssi_30d` (surgical-site infection within 30 days), `complication_30d`, `followup_days`, and `readmitted_90d`. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 7 · Medidas de associação e impacto em saúde: caderno complementar
+ "pt": """# Capítulo 6 · Medidas de associação e impacto em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -54,9 +54,9 @@ def build(lang):
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
         if title.lower().startswith(("technical note", "nota técnica")):
-            md(f"### 7.17 {title}")
+            md(f"### 6.17 {title}")
         else:
-            md(f"### 7.17 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+            md(f"### 6.17 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

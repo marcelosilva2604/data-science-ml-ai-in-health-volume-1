@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chapter 12. Random Variables and Distributions</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Chapter 11. Random Variables and Distributions</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 1</b></a><span>Chapter 12. Random Variables and Distributions</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 1</b></a><span>Chapter 11. Random Variables and Distributions</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15adcb9e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Chapter-12-%C2%B7-Random-Variables-and-Distributions:-companion-notebook">Chapter 12 · Random Variables and Distributions: companion notebook<a class="anchor-link" href="#Chapter-12-%C2%B7-Random-Variables-and-Distributions:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 1</em></p>
+<h1 id="Chapter-11-%C2%B7-Random-Variables-and-Distributions:-companion-notebook">Chapter 11 · Random Variables and Distributions: companion notebook<a class="anchor-link" href="#Chapter-11-%C2%B7-Random-Variables-and-Distributions:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 1</em></p>
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>, and the values are for teaching purposes only.</p>
 </blockquote>
@@ -7825,7 +7825,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.1-Introduction:-the-data">12.1 Introduction: the data<a class="anchor-link" href="#12.1-Introduction:-the-data">¶</a></h3>
+<h3 id="11.1-Introduction:-the-data">11.1 Introduction: the data<a class="anchor-link" href="#11.1-Introduction:-the-data">¶</a></h3>
 </div>
 </div>
 </div>
@@ -7954,7 +7954,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.2-Calls-in-the-evening-hour">12.2 Calls in the evening hour<a class="anchor-link" href="#12.2-Calls-in-the-evening-hour">¶</a></h3><p><em>How many calls arrive between 18:00 and 18:59, and how much does that number vary from day to day?</em></p>
+<h3 id="11.2-Calls-in-the-evening-hour">11.2 Calls in the evening hour<a class="anchor-link" href="#11.2-Calls-in-the-evening-hour">¶</a></h3><p><em>How many calls arrive between 18:00 and 18:59, and how much does that number vary from day to day?</em></p>
 </div>
 </div>
 </div>
@@ -8100,7 +8100,7 @@ Days with 5 to 10 calls: 62 ; days with more than 13 calls: 2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.3-A-model-for-counts-in-an-hour:-the-Poisson-distribution">12.3 A model for counts in an hour: the Poisson distribution<a class="anchor-link" href="#12.3-A-model-for-counts-in-an-hour:-the-Poisson-distribution">¶</a></h3><p><em>How likely is a rush of 14 or more calls in that hour?</em></p>
+<h3 id="11.3-A-model-for-counts-in-an-hour:-the-Poisson-distribution">11.3 A model for counts in an hour: the Poisson distribution<a class="anchor-link" href="#11.3-A-model-for-counts-in-an-hour:-the-Poisson-distribution">¶</a></h3><p><em>How likely is a rush of 14 or more calls in that hour?</em></p>
 </div>
 </div>
 </div>
@@ -8161,7 +8161,7 @@ P(X &gt;= 30): 5.238861299148829e-10 ; about one in 1.9 billion
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.4-Ambulance-or-not:-the-Bernoulli-and-binomial-distributions">12.4 Ambulance or not: the Bernoulli and binomial distributions<a class="anchor-link" href="#12.4-Ambulance-or-not:-the-Bernoulli-and-binomial-distributions">¶</a></h3><p><em>Of the next 12 calls, how many will need an ambulance?</em></p>
+<h3 id="11.4-Ambulance-or-not:-the-Bernoulli-and-binomial-distributions">11.4 Ambulance or not: the Bernoulli and binomial distributions<a class="anchor-link" href="#11.4-Ambulance-or-not:-the-Bernoulli-and-binomial-distributions">¶</a></h3><p><em>Of the next 12 calls, how many will need an ambulance?</em></p>
 </div>
 </div>
 </div>
@@ -8219,7 +8219,7 @@ Blocks: 1039 ; with 5 or more: 41 = 3.9 %; the model expects about 49 ( 4.7 %)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.5-Recordings-drawn-without-replacement:-the-hypergeometric-distribution">12.5 Recordings drawn without replacement: the hypergeometric distribution<a class="anchor-link" href="#12.5-Recordings-drawn-without-replacement:-the-hypergeometric-distribution">¶</a></h3><p><em>Suppose a supervisor listened to 10 recordings drawn at random from the 142 calls of day 1. In how many of these 10 was it necessary to send an ambulance?</em></p>
+<h3 id="11.5-Recordings-drawn-without-replacement:-the-hypergeometric-distribution">11.5 Recordings drawn without replacement: the hypergeometric distribution<a class="anchor-link" href="#11.5-Recordings-drawn-without-replacement:-the-hypergeometric-distribution">¶</a></h3><p><em>Suppose a supervisor listened to 10 recordings drawn at random from the 142 calls of day 1. In how many of these 10 was it necessary to send an ambulance?</em></p>
 </div>
 </div>
 </div>
@@ -8411,7 +8411,7 @@ x = 5 ; share of audits: 0.014 ; formula: 0.013
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.6-Waiting-for-the-next-ambulance-call:-the-geometric-and-negative-binomial-distributions">12.6 Waiting for the next ambulance call: the geometric and negative binomial distributions<a class="anchor-link" href="#12.6-Waiting-for-the-next-ambulance-call:-the-geometric-and-negative-binomial-distributions">¶</a></h3><p><em>How many calls will pass until the next ambulance call, and until the third?</em></p>
+<h3 id="11.6-Waiting-for-the-next-ambulance-call:-the-geometric-and-negative-binomial-distributions">11.6 Waiting for the next ambulance call: the geometric and negative binomial distributions<a class="anchor-link" href="#11.6-Waiting-for-the-next-ambulance-call:-the-geometric-and-negative-binomial-distributions">¶</a></h3><p><em>How many calls will pass until the next ambulance call, and until the third?</em></p>
 </div>
 </div>
 </div>
@@ -8465,7 +8465,7 @@ P(X &lt;= 10): 0.259 ; record: 0.259 ; P(X &gt; 25): 0.151 ; record: 0.158
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.7-When-calls-arrive:-the-uniform,-exponential,-and-gamma-distributions">12.7 When calls arrive: the uniform, exponential, and gamma distributions<a class="anchor-link" href="#12.7-When-calls-arrive:-the-uniform,-exponential,-and-gamma-distributions">¶</a></h3><p><em>At what second of the hour does a call arrive, how long until the next call, and how long until the third?</em></p>
+<h3 id="11.7-When-calls-arrive:-the-uniform,-exponential,-and-gamma-distributions">11.7 When calls arrive: the uniform, exponential, and gamma distributions<a class="anchor-link" href="#11.7-When-calls-arrive:-the-uniform,-exponential,-and-gamma-distributions">¶</a></h3><p><em>At what second of the hour does a call arrive, how long until the next call, and how long until the third?</em></p>
 </div>
 </div>
 </div>
@@ -8531,7 +8531,7 @@ Mean gap at the hourly rate: 478.6 s; three gaps: 1435.7 s; standard deviation o
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.8-The-wait:-a-measurement-that-is-not-a-count">12.8 The wait: a measurement that is not a count<a class="anchor-link" href="#12.8-The-wait:-a-measurement-that-is-not-a-count">¶</a></h3><p><em>How long does a caller wait for an operator?</em></p>
+<h3 id="11.8-The-wait:-a-measurement-that-is-not-a-count">11.8 The wait: a measurement that is not a count<a class="anchor-link" href="#11.8-The-wait:-a-measurement-that-is-not-a-count">¶</a></h3><p><em>How long does a caller wait for an operator?</em></p>
 </div>
 </div>
 </div>
@@ -8583,7 +8583,7 @@ More than 240 s: 611 of 12472 = 4.9 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.9-The-normal-distribution">12.9 The normal distribution<a class="anchor-link" href="#12.9-The-normal-distribution">¶</a></h3><p><em>Which model gives the chance of a wait of more than four minutes?</em></p>
+<h3 id="11.9-The-normal-distribution">11.9 The normal distribution<a class="anchor-link" href="#11.9-The-normal-distribution">¶</a></h3><p><em>Which model gives the chance of a wait of more than four minutes?</em></p>
 </div>
 </div>
 </div>
@@ -8638,7 +8638,7 @@ Blocks of 200: 62 ; with 45 or more: 2 ; mean: 35.7 ; standard deviation: 5.2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.10-Skewed-durations:-the-lognormal-distribution">12.10 Skewed durations: the lognormal distribution<a class="anchor-link" href="#12.10-Skewed-durations:-the-lognormal-distribution">¶</a></h3><p><em>Within what wait does the model estimate that nine callers in ten, or 19 in 20, are answered?</em></p>
+<h3 id="11.10-Skewed-durations:-the-lognormal-distribution">11.10 Skewed durations: the lognormal distribution<a class="anchor-link" href="#11.10-Skewed-durations:-the-lognormal-distribution">¶</a></h3><p><em>Within what wait does the model estimate that nine callers in ten, or 19 in 20, are answered?</em></p>
 </div>
 </div>
 </div>
@@ -8693,7 +8693,7 @@ Within 1 standard deviation: 68.4 %; within 2: 95.3 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.11-Three-distributions-that-the-tests-will-need">12.11 Three distributions that the tests will need<a class="anchor-link" href="#12.11-Three-distributions-that-the-tests-will-need">¶</a></h3><p><em>Which distributions will the later chapters use to compare days or shifts?</em></p>
+<h3 id="11.11-Three-distributions-that-the-tests-will-need">11.11 Three distributions that the tests will need<a class="anchor-link" href="#11.11-Three-distributions-that-the-tests-will-need">¶</a></h3><p><em>Which distributions will the later chapters use to compare days or shifts?</em></p>
 </div>
 </div>
 </div>
@@ -8764,7 +8764,7 @@ Student t, 9 df, 97.5%: 2.262 ; chi-square, 9 df, 95%: 16.92 ; F, 9 and 9 df, 95
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-1.-Calls-from-12:00-to-12:59">12.13 Exercise 1. Calls from 12:00 to 12:59<a class="anchor-link" href="#12.13-Exercise-1.-Calls-from-12:00-to-12:59">¶</a></h3>
+<h3 id="11.13-Exercise-1.-Calls-from-12:00-to-12:59">11.13 Exercise 1. Calls from 12:00 to 12:59<a class="anchor-link" href="#11.13-Exercise-1.-Calls-from-12:00-to-12:59">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8817,7 +8817,7 @@ Student t, 9 df, 97.5%: 2.262 ; chi-square, 9 df, 95%: 16.92 ; F, 9 and 9 df, 95
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-2.-A-distribution-from-a-table">12.13 Exercise 2. A distribution from a table<a class="anchor-link" href="#12.13-Exercise-2.-A-distribution-from-a-table">¶</a></h3>
+<h3 id="11.13-Exercise-2.-A-distribution-from-a-table">11.13 Exercise 2. A distribution from a table<a class="anchor-link" href="#11.13-Exercise-2.-A-distribution-from-a-table">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8839,7 +8839,7 @@ Student t, 9 df, 97.5%: 2.262 ; chi-square, 9 df, 95%: 16.92 ; F, 9 and 9 df, 95
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-3.-The-Poisson-model-for-18:00-to-18:59">12.13 Exercise 3. The Poisson model for 18:00 to 18:59<a class="anchor-link" href="#12.13-Exercise-3.-The-Poisson-model-for-18:00-to-18:59">¶</a></h3>
+<h3 id="11.13-Exercise-3.-The-Poisson-model-for-18:00-to-18:59">11.13 Exercise 3. The Poisson model for 18:00 to 18:59<a class="anchor-link" href="#11.13-Exercise-3.-The-Poisson-model-for-18:00-to-18:59">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8891,7 +8891,7 @@ Days with 10 or more calls: 21 of 90 = 23.3 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-4.-Calls-from-03:00-to-03:59">12.13 Exercise 4. Calls from 03:00 to 03:59<a class="anchor-link" href="#12.13-Exercise-4.-Calls-from-03:00-to-03:59">¶</a></h3>
+<h3 id="11.13-Exercise-4.-Calls-from-03:00-to-03:59">11.13 Exercise 4. Calls from 03:00 to 03:59<a class="anchor-link" href="#11.13-Exercise-4.-Calls-from-03:00-to-03:59">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8949,7 +8949,7 @@ Days with no call: 18 = 20.0 %; days with 5 or more: 5 = 5.6 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-5.-Ambulances-among-12-calls">12.13 Exercise 5. Ambulances among 12 calls<a class="anchor-link" href="#12.13-Exercise-5.-Ambulances-among-12-calls">¶</a></h3>
+<h3 id="11.13-Exercise-5.-Ambulances-among-12-calls">11.13 Exercise 5. Ambulances among 12 calls<a class="anchor-link" href="#11.13-Exercise-5.-Ambulances-among-12-calls">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9003,7 +9003,7 @@ Blocks with 3 or more: 389 of 1039 = 37.4 %; the model expects about 379
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-6.-Drawing-without-replacement">12.13 Exercise 6. Drawing without replacement<a class="anchor-link" href="#12.13-Exercise-6.-Drawing-without-replacement">¶</a></h3>
+<h3 id="11.13-Exercise-6.-Drawing-without-replacement">11.13 Exercise 6. Drawing without replacement<a class="anchor-link" href="#11.13-Exercise-6.-Drawing-without-replacement">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9053,7 +9053,7 @@ Blocks with 3 or more: 389 of 1039 = 37.4 %; the model expects about 379
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-7.-Calls-until-the-first-ambulance-call">12.13 Exercise 7. Calls until the first ambulance call<a class="anchor-link" href="#12.13-Exercise-7.-Calls-until-the-first-ambulance-call">¶</a></h3>
+<h3 id="11.13-Exercise-7.-Calls-until-the-first-ambulance-call">11.13 Exercise 7. Calls until the first ambulance call<a class="anchor-link" href="#11.13-Exercise-7.-Calls-until-the-first-ambulance-call">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9103,7 +9103,7 @@ Blocks with 3 or more: 389 of 1039 = 37.4 %; the model expects about 379
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-8.-Calls-until-the-second-ambulance-call">12.13 Exercise 8. Calls until the second ambulance call<a class="anchor-link" href="#12.13-Exercise-8.-Calls-until-the-second-ambulance-call">¶</a></h3>
+<h3 id="11.13-Exercise-8.-Calls-until-the-second-ambulance-call">11.13 Exercise 8. Calls until the second ambulance call<a class="anchor-link" href="#11.13-Exercise-8.-Calls-until-the-second-ambulance-call">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9154,7 +9154,7 @@ Blocks with 3 or more: 389 of 1039 = 37.4 %; the model expects about 379
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-9.-The-second-of-arrival">12.13 Exercise 9. The second of arrival<a class="anchor-link" href="#12.13-Exercise-9.-The-second-of-arrival">¶</a></h3>
+<h3 id="11.13-Exercise-9.-The-second-of-arrival">11.13 Exercise 9. The second of arrival<a class="anchor-link" href="#11.13-Exercise-9.-The-second-of-arrival">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9204,7 +9204,7 @@ Blocks with 3 or more: 389 of 1039 = 37.4 %; the model expects about 379
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-10.-Time-between-calls">12.13 Exercise 10. Time between calls<a class="anchor-link" href="#12.13-Exercise-10.-Time-between-calls">¶</a></h3>
+<h3 id="11.13-Exercise-10.-Time-between-calls">11.13 Exercise 10. Time between calls<a class="anchor-link" href="#11.13-Exercise-10.-Time-between-calls">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9254,7 +9254,7 @@ Blocks with 3 or more: 389 of 1039 = 37.4 %; the model expects about 379
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-11.-Fractions-of-the-waits">12.13 Exercise 11. Fractions of the waits<a class="anchor-link" href="#12.13-Exercise-11.-Fractions-of-the-waits">¶</a></h3>
+<h3 id="11.13-Exercise-11.-Fractions-of-the-waits">11.13 Exercise 11. Fractions of the waits<a class="anchor-link" href="#11.13-Exercise-11.-Fractions-of-the-waits">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9306,7 +9306,7 @@ Lognormal: 60 s or less 25.1 %; 120 s or less 68.7 %; more than 300 s 2.2 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-12.-The-normal-model-for-the-wait">12.13 Exercise 12. The normal model for the wait<a class="anchor-link" href="#12.13-Exercise-12.-The-normal-model-for-the-wait">¶</a></h3>
+<h3 id="11.13-Exercise-12.-The-normal-model-for-the-wait">11.13 Exercise 12. The normal model for the wait<a class="anchor-link" href="#11.13-Exercise-12.-The-normal-model-for-the-wait">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9356,7 +9356,7 @@ Lognormal: 60 s or less 25.1 %; 120 s or less 68.7 %; more than 300 s 2.2 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-13.-The-lognormal-model">12.13 Exercise 13. The lognormal model<a class="anchor-link" href="#12.13-Exercise-13.-The-lognormal-model">¶</a></h3>
+<h3 id="11.13-Exercise-13.-The-lognormal-model">11.13 Exercise 13. The lognormal model<a class="anchor-link" href="#11.13-Exercise-13.-The-lognormal-model">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9409,7 +9409,7 @@ Lognormal: 60 s or less 25.1 %; 120 s or less 68.7 %; more than 300 s 2.2 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-14.-The-normal-approximation-for-200-calls">12.13 Exercise 14. The normal approximation for 200 calls<a class="anchor-link" href="#12.13-Exercise-14.-The-normal-approximation-for-200-calls">¶</a></h3>
+<h3 id="11.13-Exercise-14.-The-normal-approximation-for-200-calls">11.13 Exercise 14. The normal approximation for 200 calls<a class="anchor-link" href="#11.13-Exercise-14.-The-normal-approximation-for-200-calls">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9459,7 +9459,7 @@ Lognormal: 60 s or less 25.1 %; 120 s or less 68.7 %; more than 300 s 2.2 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.13-Exercise-15.-Standardized-means-of-samples-of-10">12.13 Exercise 15. Standardized means of samples of 10<a class="anchor-link" href="#12.13-Exercise-15.-Standardized-means-of-samples-of-10">¶</a></h3>
+<h3 id="11.13-Exercise-15.-Standardized-means-of-samples-of-10">11.13 Exercise 15. Standardized means of samples of 10<a class="anchor-link" href="#11.13-Exercise-15.-Standardized-means-of-samples-of-10">¶</a></h3>
 </div>
 </div>
 </div>

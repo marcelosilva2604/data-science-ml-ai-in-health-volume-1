@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 11 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
 through the TR table (exact substrings, longest first)."""
@@ -19,7 +19,7 @@ TR = [
  ("# 2. Count rows and columns", "# 2. Contar linhas e colunas"),
  ("The record has", "O registro tem"), ("rows (one per call) and", "linhas (uma por ligação) e"), ("columns.", "colunas."),
  ("# The first five rows", "# As cinco primeiras linhas"),
- # 12.2
+ # 11.2
  ("# 1. Calls between 18:00 and 18:59 on each of the 90 days (a day without a call counts as 0)", "# 1. Ligações entre 18:00 e 18:59 em cada um dos 90 dias (um dia sem ligação conta como 0)"),
  ("# 2. How many days had each count", "# 2. Quantos dias tiveram cada contagem"),
  ('"days"', '"dias"'),
@@ -29,7 +29,7 @@ TR = [
  ("Range:", "Variação:"), ("; range:", "; variação:"), ('"to"', '"a"'),
  ("# 4. The hour 19:00-19:59 and the sum of the two means", "# 4. A hora de 19:00 a 19:59 e a soma das duas médias"),
  ("Mean of 19:00-19:59:", "Média de 19:00 a 19:59:"), ("; sum of the two means:", "; soma das duas médias:"), ("; mean of the daily totals:", "; média dos totais diários:"),
- # 12.3
+ # 11.3
  ("# 1. Poisson probability of exactly 7 calls, with the mean of the 90 days", "# 1. Probabilidade de Poisson de exatamente 7 ligações, com a média dos 90 dias"),
  ("; expected days:", "; dias esperados:"), ("; observed days:", "; dias observados:"),
  ("# 2. Cumulative distribution function and the rush of 14 or more calls", "# 2. Função de distribuição acumulada e o pico de 14 ou mais ligações"),
@@ -37,7 +37,7 @@ TR = [
  ("Days with 14 or more calls: expected", "Dias com 14 ou mais ligações: esperados"), ("; observed", "; observados"),
  ("# 4. Is the variance close to the mean? Ratio and dispersion test (chi-square, 89 degrees of freedom)", "# 4. A variância é próxima da média? Razão e teste de dispersão (qui-quadrado, 89 graus de liberdade)"),
  ("Variance / mean:", "Variância / média:"), ("; statistic:", "; estatística:"),
- # 12.4
+ # 11.4
  ("# 1. Fraction of calls with an ambulance", "# 1. Fração de ligações com ambulância"),
  ("Ambulance sent for", "Ambulância enviada para"), ('"of", len(df), "calls ="', '"de", len(df), "ligações ="'),
  ('"of", len(w), "="', '"de", len(w), "="'), ('"of 90 ="', '"de 90 ="'), ('"of", len(blocks), "="', '"de", len(blocks), "="'),
@@ -45,7 +45,7 @@ TR = [
  ("# 3. Four ambulances free: more than four ambulance calls among 12", "# 3. Quatro ambulâncias livres: mais de quatro ligações com ambulância entre 12"),
  ("# 4. Check with blocks of 12 consecutive calls", "# 4. Conferência com blocos de 12 ligações consecutivas"),
  ("Blocks:", "Blocos:"), ("; with 5 or more:", "; com 5 ou mais:"), ("; the model expects about", "; o modelo espera cerca de"),
- # 12.5
+ # 11.5
  ("# 1. Day 1: calls and ambulance calls", "# 1. Dia 1: ligações e ligações com ambulância"),
  ("Day 1:", "Dia 1:"), ("calls,", "ligações,"), ("with an ambulance", "com ambulância"),
  ("# 2. One audit in detail: 10 recordings drawn at random, without replacement", "# 2. Uma auditoria em detalhe: 10 gravações sorteadas, sem reposição"),
@@ -58,14 +58,14 @@ TR = [
  ("Binomial P(X = 0):", "Binomial P(X = 0):"), ("Variance: hypergeometric", "Variância: hipergeométrica"), ("; binomial", "; binomial"),
  ("# 6. Ten thousand audits: share of audits with each count, against the formula", "# 6. Dez mil auditorias: fração de auditorias com cada contagem, contra a fórmula"),
  ("x =", "x ="), ("; share of audits:", "; fração das auditorias:"), ("; formula:", "; fórmula:"),
- # 12.6
+ # 11.6
  ("# 1. Summary of the waits", "# 1. Resumo das esperas"),
  ("; median:", "; mediana:"), ("; longest:", "; maior:"),
  ("# 2. Fractions of calls answered within 60, 120, and 240 seconds", "# 2. Frações de ligações atendidas em até 60, 120 e 240 segundos"),
  ("Waited 60 s or less:", "Esperaram 60 s ou menos:"), ("; 120 s or less:", "; 120 s ou menos:"), ("; 240 s or less:", "; 240 s ou menos:"),
  ("# 3. Waits of more than 240 seconds", "# 3. Esperas de mais de 240 segundos"),
  ("More than 240 s:", "Mais de 240 s:"),
- # 12.7
+ # 11.7
  ("# 1. Normal model on the raw seconds", "# 1. Modelo normal sobre os segundos brutos"),
  ("Normal model: P(X < 0) =", "Modelo normal: P(X < 0) ="), ("; P(X > 240) =", "; P(X > 240) ="),
  ("# 2. The logarithm of the wait", "# 2. O logaritmo da espera"),
@@ -75,7 +75,7 @@ TR = [
  ("; P(Y > 240) =", "; P(Y > 240) ="),
  ("# 4. Fraction of logarithms within 1 and 2 standard deviations of the mean", "# 4. Fração dos logaritmos a menos de 1 e de 2 desvios padrão da média"),
  ("Within 1 standard deviation:", "A menos de 1 desvio padrão:"), ("; within 2:", "; a menos de 2:"),
- # 12.8
+ # 11.8
  ("# 1. Draw 10,000 samples of 10 logarithms, with replacement (seed 12)", "# 1. Sortear 10.000 amostras de 10 logaritmos, com reposição (semente 12)"),
  ("# 2. Mean and standard deviation of each sample, and the standardized mean with sigma and with s", "# 2. Média e desvio padrão de cada amostra, e a média padronizada com sigma e com s"),
  ("# 3. Share of samples beyond the limits", "# 3. Fração das amostras além dos limites"),
@@ -443,39 +443,39 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("12.1", "Introduction: the data", "Introdução: os dados")
+    sec("11.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("12.2", "Calls in the evening hour", "As ligações da hora da noite",
+    sec("11.2", "Calls in the evening hour", "As ligações da hora da noite",
         "How many calls arrive between 18:00 and 18:59, and how much does that number vary from day to day?",
         "Quantas ligações chegam entre 18:00 e 18:59, e quanto esse número varia de um dia para outro?")
     cell(C_COUNTS)
-    sec("12.3", "A model for counts in an hour: the Poisson distribution", "Um modelo para contagens em uma hora: a distribuição de Poisson",
+    sec("11.3", "A model for counts in an hour: the Poisson distribution", "Um modelo para contagens em uma hora: a distribuição de Poisson",
         "How likely is a rush of 14 or more calls in that hour?", "Qual a chance de um pico de 14 ou mais ligações nessa hora?")
     cell(C_POISSON)
-    sec("12.4", "Ambulance or not: the Bernoulli and binomial distributions", "Ambulância ou não: as distribuições de Bernoulli e binomial",
+    sec("11.4", "Ambulance or not: the Bernoulli and binomial distributions", "Ambulância ou não: as distribuições de Bernoulli e binomial",
         "Of the next 12 calls, how many will need an ambulance?", "Das próximas 12 ligações, quantas precisarão de ambulância?")
     cell(C_BINOMIAL)
-    sec("12.5", "Recordings drawn without replacement: the hypergeometric distribution", "Gravações sorteadas sem reposição: a distribuição hipergeométrica",
+    sec("11.5", "Recordings drawn without replacement: the hypergeometric distribution", "Gravações sorteadas sem reposição: a distribuição hipergeométrica",
         "Suppose a supervisor listened to 10 recordings drawn at random from the 142 calls of day 1. In how many of these 10 was it necessary to send an ambulance?",
         "Suponha que um supervisor ouviu 10 gravações sorteadas entre as 142 ligações do dia 1. Em quantas dessas 10 foi preciso enviar ambulância?")
     cell(C_HYPER)
-    sec("12.6", "Waiting for the next ambulance call: the geometric and negative binomial distributions", "À espera da próxima ligação com ambulância: as distribuições geométrica e binomial negativa",
+    sec("11.6", "Waiting for the next ambulance call: the geometric and negative binomial distributions", "À espera da próxima ligação com ambulância: as distribuições geométrica e binomial negativa",
         "How many calls will pass until the next ambulance call, and until the third?", "Quantas ligações passarão até a próxima ligação com ambulância, e até a terceira?")
     cell(C_GEOM)
-    sec("12.7", "When calls arrive: the uniform, exponential, and gamma distributions", "Quando as ligações chegam: as distribuições uniforme, exponencial e gama",
+    sec("11.7", "When calls arrive: the uniform, exponential, and gamma distributions", "Quando as ligações chegam: as distribuições uniforme, exponencial e gama",
         "At what second of the hour does a call arrive, how long until the next call, and how long until the third?",
         "Em que segundo da hora uma ligação chega, quanto tempo até a próxima ligação e quanto tempo até a terceira?")
     cell(C_ARRIVALS)
-    sec("12.8", "The wait: a measurement that is not a count", "A espera: uma medida que não é uma contagem",
+    sec("11.8", "The wait: a measurement that is not a count", "A espera: uma medida que não é uma contagem",
         "How long does a caller wait for an operator?", "Quanto tempo quem liga espera por um atendente?")
     cell(C_WAIT)
-    sec("12.9", "The normal distribution", "A distribuição normal",
+    sec("11.9", "The normal distribution", "A distribuição normal",
         "Which model gives the chance of a wait of more than four minutes?", "Qual modelo dá a chance de uma espera de mais de quatro minutos?")
     cell(C_NORMAL)
-    sec("12.10", "Skewed durations: the lognormal distribution", "Durações assimétricas: a distribuição lognormal",
+    sec("11.10", "Skewed durations: the lognormal distribution", "Durações assimétricas: a distribuição lognormal",
         "Within what wait does the model estimate that nine callers in ten, or 19 in 20, are answered?", "Em que tempo o modelo estima que nove de cada dez pessoas, ou 19 de cada 20, são atendidas?")
     cell(C_LOGN)
-    sec("12.11", "Three distributions that the tests will need", "Três distribuições de que os testes precisarão",
+    sec("11.11", "Three distributions that the tests will need", "Três distribuições de que os testes precisarão",
         "Which distributions will the later chapters use to compare days or shifts?", "Quais distribuições os capítulos seguintes usarão para comparar dias ou turnos?")
     cell(C_TESTS)
     exs = [("Calls from 12:00 to 12:59", "Ligações de 12:00 a 12:59", EX1), ("The Poisson model for 18:00 to 18:59", "O modelo de Poisson para 18:00 a 18:59", EX3),

@@ -1,4 +1,4 @@
-"""Build the Chapter 10 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 9 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch10"
 FILES = {"en": "ch10_experimental_designs_en.ipynb", "pt": "ch10_delineamentos_experimentais_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 10 · Experimental and Quasi-Experimental Designs in Health: companion notebook
+ "en": """# Chapter 9 · Experimental and Quasi-Experimental Designs in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only; they have no correlation with the real world.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/clinic_patients.csv`: 6,744 rows, one per adult starting treatment over 24 months, and ten columns: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w`. Each cell carries the number of the book's section (10.1, 10.2, ...), so you can follow the chapter and the notebook side by side.""",
- "pt": """# Capítulo 10 · Delineamentos experimentais e quase-experimentais em saúde: caderno complementar
+ "pt": """# Capítulo 9 · Delineamentos experimentais e quase-experimentais em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática; não possuem correlação com o mundo real.
@@ -53,7 +53,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 10.10 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 9.10 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

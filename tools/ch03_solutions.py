@@ -1,4 +1,4 @@
-"""Written solutions of the Chapter 3 exercises (all thirteen), converted from the book's solutions appendix: number -> (title, markdown text)."""
+"""Written solutions of the Chapter 2 exercises (all thirteen), converted from the book's solutions appendix: number -> (title, markdown text)."""
 
 SOL = {
  "en": {

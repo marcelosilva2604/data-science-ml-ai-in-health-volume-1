@@ -1,4 +1,4 @@
-"""Build the Chapter 8 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 7 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch08"
 FILES = {"en": "ch08_observational_designs_en.ipynb", "pt": "ch08_delineamentos_observacionais_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 8 · Observational Study Design in Health: companion notebook
+ "en": """# Chapter 7 · Observational Study Design in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/population.csv`: 24,000 rows, one per operation, with the hospital, the month, the patient's diabetes and smoking (true and reported), the surgery class, the bundle (true and as recorded in the registry), the infection within 30 days (true and as classified by two assessors), and whether follow-up was complete. `data/hospitals.csv`: the 12 hospitals, with the share of contaminated operations and the month of adoption of the bundle (empty when never adopted). `data/glucose_pairs.csv`: paired glucose readings from a meter and a laboratory. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 8 · Delineamento de estudos observacionais em saúde: caderno complementar
+ "pt": """# Capítulo 7 · Delineamento de estudos observacionais em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -54,9 +54,9 @@ def build(lang):
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
         if title.lower().startswith(("technical note", "nota técnica")):
-            md(f"### 8.16 {title}")
+            md(f"### 7.16 {title}")
         else:
-            md(f"### 8.16 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+            md(f"### 7.16 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

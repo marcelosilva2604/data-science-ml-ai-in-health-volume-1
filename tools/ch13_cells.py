@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
 through the TR table (exact substrings, longest first)."""
@@ -8,18 +8,18 @@ TR = [
  ("# 2. Count rows and columns", "# 2. Contar linhas e colunas"),
  ("The list has", "A lista tem"), ("rows (one per child) and", "linhas (uma por criança) e"), ("columns.", "colunas."),
  ("# The first five rows", "# As cinco primeiras linhas"),
- # 13.2
+ # 12.2
  ("# 1. The whole list: population mean, standard deviation, and share free of decay", "# 1. A lista inteira: média populacional, desvio padrão e parcela livre de cárie"),
  ("Population: mean", "População: média"), ("; standard deviation", "; desvio padrão"), ("; free of decay:", "; livres de cárie:"), ('"%;", N, "children")', '"%;", N, "crianças")'),
  ("# 2. By type of school", "# 2. Por tipo de escola"),
  ("# 3. A convenience sample: the first 600 children of the list", "# 3. Uma amostra de conveniência: as primeiras 600 crianças da lista"),
  ("Convenience sample: mean", "Amostra de conveniência: média"), ("; schools:", "; escolas:"),
- # 13.3
+ # 12.3
  ("# 1. One simple random sample of 600 children (seed 13)", "# 1. Uma amostra aleatória simples de 600 crianças (semente 13)"),
  ("Simple random sample: mean", "Amostra aleatória simples: média"), ("; schools:", "; escolas:"), ("; private:", "; particulares:"),
  ("# 2. Systematic sample: every 24th child from a random start, repeated 5,000 times", "# 2. Amostra sistemática: uma criança a cada 24 a partir de um início sorteado, repetida 5.000 vezes"),
  ("Systematic: standard deviation of the means", "Sistemática: desvio padrão das médias"), ("; simple random sample standard error", "; erro padrão da amostra aleatória simples"),
- # 13.4
+ # 12.4
  ("# 1. 2,000 simple random samples of 600 children: the sampling distribution of the mean", "# 1. 2.000 amostras aleatórias simples de 600 crianças: a distribuição amostral da média"),
  ("# 2. Standard error by the formula, without and with the finite population correction", "# 2. Erro padrão pela fórmula, sem e com a correção para população finita"),
  ("Means: mean", "Médias: média"), ("; standard deviation of the means", "; desvio padrão das médias"),
@@ -30,10 +30,10 @@ TR = [
  ("# 5. Half-width of the population mean plus and minus 1.96 standard errors", "# 5. Meia-largura da média populacional mais e menos 1,96 erros padrão"),
  ("Number of children:", "Número de crianças:"), ("; the 20 means range from", "; as 20 médias vão de"), ("up to", "até"),
  ("; band half-width (1.96 standard errors):", "; meia-largura da faixa (1,96 erros padrão):"),
- # 13.5
+ # 12.5
  ("# 1. Sample means for samples of 5, 30, and 600 children (2,000 samples each)", "# 1. Médias amostrais para amostras de 5, 30 e 600 crianças (2.000 amostras cada)"),
  ("Samples of", "Amostras de"), ("skewness of the means", "assimetria das médias"), ("; standard deviation", "; desvio padrão"),
- # 13.6
+ # 12.6
  ("# 1. The sample of 600: mean, standard deviation, and standard error", "# 1. A amostra de 600: média, desvio padrão e erro padrão"),
  ("# 2. 95% confidence interval for the mean with the t multiple", "# 2. Intervalo de confiança de 95% para a média com o múltiplo t"),
  ("Sample: mean", "Amostra: média"), ("; standard error", "; erro padrão"),
@@ -42,7 +42,7 @@ TR = [
  ("Coverage with 600 children:", "Cobertura com 600 crianças:"),
  ("# 4. Samples of 15 children: intervals with 1.96 and with the t multiple, 5,000 samples", "# 4. Amostras de 15 crianças: intervalos com 1,96 e com o múltiplo t, 5.000 amostras"),
  ("Coverage with 15 children: 1.96", "Cobertura com 15 crianças: 1,96"), ("; t multiple", "; múltiplo t"),
- # 13.7
+ # 12.7
  ("# 1. Shares in the sample of 600: free of decay and dmft of 8 or more", "# 1. Parcelas na amostra de 600: livres de cárie e dmft de 8 ou mais"),
  ("Free of decay:", "Livres de cárie:"), ("; share", "; parcela"), ("; standard error", "; erro padrão"),
  ("Severe (dmft 8 or more):", "Graves (dmft 8 ou mais):"),
@@ -50,14 +50,14 @@ TR = [
  ('count, "of", n', 'count, "de", n'), ("Wald:", "Wald:"), ("; Wilson:", "; Wilson:"),
  ("# 3. Exact coverage of both intervals for samples of 100 children drawn without replacement (hypergeometric) when the true share is that of severe decay", "# 3. Cobertura exata dos dois intervalos para amostras de 100 crianças sorteadas sem reposição (hipergeométrica) quando a parcela verdadeira é a de cárie grave"),
  ("True share:", "Parcela verdadeira:"), ("; coverage Wald:", "; cobertura Wald:"), ("; Wilson:", "; Wilson:"),
- # 13.8
+ # 12.8
  ("# 1. The two strata: sizes, weights, means, and standard deviations", "# 1. Os dois estratos: tamanhos, pesos, médias e desvios padrão"),
  ("# 3. The proportional allocation by the formula: 600 times the weight of each stratum", "# 3. A alocação proporcional pela fórmula: 600 vezes o peso de cada estrato"),
  ("Proportional allocation by the formula: public", "Alocação proporcional pela fórmula: públicas"), ("and private", "e particulares"),
  ("# 2. Standard error of the municipality mean and of each stratum mean for three allocations", "# 2. Erro padrão da média do município e da média de cada estrato para três alocações"),
  ("Proportional", "Proporcional"), ("Optimal", "Ótima"), ("Equal", "Igual"), ('"allocation", allocation', '"alocação", allocation'), ("Public:", "Públicas:"), ("Private:", "Particulares:"), ("children; mean", "crianças; média"),
  ("; SE overall", "; EP total"), ("; SE public", "; EP públicas"), ("; SE private", "; EP particulares"),
- # 13.9
+ # 12.9
  ("# 1. 10,000 samples of 20 schools (equal probability) with 30 children each", "# 1. 10.000 amostras de 20 escolas (mesma probabilidade) com 30 crianças cada"),
  ("Schools: standard deviation of the means", "Escolas: desvio padrão das médias"), ("; mean of the means", "; média das médias"), ("; design effect", "; efeito de delineamento"), ("; effective sample size", "; tamanho efetivo da amostra"),
  ("# 2. Intracluster correlation (analysis of variance) and the rule of thumb for 30 children per school", "# 2. Correlação intraconglomerado (análise de variância) e a regra prática para 30 crianças por escola"),
@@ -65,10 +65,10 @@ TR = [
  ("# 3. Schools chosen with probability proportional to size (10,000 samples)", "# 3. Escolas sorteadas com probabilidade proporcional ao tamanho (10.000 amostras)"),
  ("Mean of the 48 school means:", "Média das 48 médias escolares:"), ("; population child mean:", "; média populacional das crianças:"),
  ("Proportional to size: mean of the means", "Proporcional ao tamanho: média das médias"),
- # 13.10
+ # 12.10
  ("# 1. Quota sample: the first 150 private and the first 450 public children of the list", "# 1. Amostra por cotas: as primeiras 150 crianças particulares e as primeiras 450 públicas da lista"),
  ("Quota sample: mean", "Amostra por cotas: média"),
- # 13.11
+ # 12.11
  ("# 1. Sample size for the mean (margin 0.15), without and with the finite population correction", "# 1. Tamanho da amostra para a média (margem 0,15), sem e com a correção para população finita"),
  ("Mean:", "Média:"), ("; with the correction", "; com a correção"),
  ("# 2. Sample size for the share free of decay (margin 0.03) and for p = 0.5", "# 2. Tamanho da amostra para a parcela livre de cárie (margem 0,03) e para p = 0,5"),
@@ -419,39 +419,39 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("13.1", "Introduction: the data", "Introdução: os dados")
+    sec("12.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("13.2", "Whom does the survey describe?", "Quem o levantamento descreve?",
+    sec("12.2", "Whom does the survey describe?", "Quem o levantamento descreve?",
         "Whom does the survey describe, and does the way the children are chosen change what the result means?",
         "Quem o levantamento descreve, e o modo de escolher as crianças muda o significado do resultado?")
     cell(C_FRAME)
-    sec("13.3", "Drawing the children at random", "Sorteando as crianças",
+    sec("12.3", "Drawing the children at random", "Sorteando as crianças",
         "How are 600 children drawn at random, and by what other rules can a probability sample be drawn?",
         "Como sortear 600 crianças ao acaso, e com que outras regras se pode tirar uma amostra probabilística?")
     cell(C_SRS)
-    sec("13.4", "How much does the average change from sample to sample?", "Quanto a média muda de amostra para amostra?",
+    sec("12.4", "How much does the average change from sample to sample?", "Quanto a média muda de amostra para amostra?",
         "How much would the average dmft change from one sample to another?", "Quanto o dmft médio mudaria de uma amostra para outra?")
     cell(C_SE)
-    sec("13.5", "What shape does the variation of the average take?", "Qual é o formato da variação da média?",
+    sec("12.5", "What shape does the variation of the average take?", "Qual é o formato da variação da média?",
         "Do the averages of the samples spread in a bell shape, even though the dmft of the children does not have that shape?", "As médias das amostras se espalham em forma de sino, mesmo que o dmft das crianças não tenha esse formato?")
     cell(C_CLT)
-    sec("13.6", "The average dmft and a confidence interval", "O dmft médio e um intervalo de confiança",
+    sec("12.6", "The average dmft and a confidence interval", "O dmft médio e um intervalo de confiança",
         "What is the average dmft in the municipality, and how sure are we?", "Qual é o dmft médio no município, e quão seguros estamos?")
     cell(C_CIMEAN)
-    sec("13.7", "Shares of children and the Wald and Wilson intervals", "Parcelas de crianças e os intervalos de Wald e de Wilson",
+    sec("12.7", "Shares of children and the Wald and Wilson intervals", "Parcelas de crianças e os intervalos de Wald e de Wilson",
         "What share of the children is free of decay, or has severe decay, and how sure are we?",
         "Que parcela das crianças está livre de cárie, ou tem cárie grave, e quão seguros estamos?")
     cell(C_CIPROP)
-    sec("13.8", "Stratifying by type of school", "Estratificando pelo tipo de escola",
+    sec("12.8", "Stratifying by type of school", "Estratificando pelo tipo de escola",
         "Should private and public schools be sampled separately?", "As escolas particulares e públicas devem ser amostradas separadamente?")
     cell(C_STRATA)
-    sec("13.9", "Sampling schools instead of children", "Sorteando escolas em vez de crianças",
+    sec("12.9", "Sampling schools instead of children", "Sorteando escolas em vez de crianças",
         "Can the survey visit only some of the schools?", "O levantamento pode visitar só algumas das escolas?")
     cell(C_CLUSTER)
-    sec("13.10", "When there is no list of children", "Quando não há lista de crianças",
+    sec("12.10", "When there is no list of children", "Quando não há lista de crianças",
         "When there is no list of children, what can be done?", "Quando não há lista de crianças, o que se pode fazer?")
     cell(C_QUOTA)
-    sec("13.11", "How many children must be examined?", "Quantas crianças precisam ser examinadas?",
+    sec("12.11", "How many children must be examined?", "Quantas crianças precisam ser examinadas?",
         "How many children must be examined?", "Quantas crianças precisam ser examinadas?")
     cell(C_SIZE)
     exs = [("The first 600 children", "As primeiras 600 crianças", EX1), ("One simple random sample", "Uma amostra aleatória simples", EX2),

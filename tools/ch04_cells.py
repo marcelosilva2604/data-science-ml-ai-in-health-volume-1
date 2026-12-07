@@ -1,5 +1,5 @@
-"""All code cells of the Chapter 4 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 10 to 17: print with commas, round(), no f-strings, no helper functions. The chapter
+"""All code cells of the Chapter 3 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The chapter
 teaches pandas, so pandas is used; the book draws the figures and the notebook prints the same numbers. The Portuguese cell is the same code with the
 comments and printed text translated through the TR table (exact substrings, longest first)."""
 
@@ -80,7 +80,7 @@ TR = [
  ("Upper fence:", "Cerca superior:"),
  ("\"; upper fence:\"", "\"; cerca superior:\""),
  ("\"mg/L; values beyond it:\"", "\"mg/L; valores além dela:\""),
- ("# 1. Waiting times of the triage log of Chapter 3 (a copy of the file is in data/triage.csv), in minutes; visits with no time seen are left out", "# 1. Tempos de espera do registro de triagem do Capítulo 3 (há uma cópia do arquivo em data/triage.csv), em minutos; atendimentos sem horário de atendimento ficam de fora"),
+ ("# 1. Waiting times of the triage log of Chapter 2 (a copy of the file is in data/triage.csv), in minutes; visits with no time seen are left out", "# 1. Tempos de espera do registro de triagem do Capítulo 2 (há uma cópia do arquivo em data/triage.csv), em minutos; atendimentos sem horário de atendimento ficam de fora"),
  ("Known waiting times:", "Tempos de espera conhecidos:"),
  ("\"minutes; median:\"", "\"minutos; mediana:\""),
  ("\"; mean:\"", "\"; média:\""),
@@ -273,7 +273,7 @@ upper = q3 + 1.5 * (q3 - q1)
 print("Upper fence:", upper, "mg/L; values beyond it:", (crp > upper).sum())
 '''
 
-EX17 = '''# 1. Waiting times of the triage log of Chapter 3 (a copy of the file is in data/triage.csv), in minutes; visits with no time seen are left out
+EX17 = '''# 1. Waiting times of the triage log of Chapter 2 (a copy of the file is in data/triage.csv), in minutes; visits with no time seen are left out
 log = pd.read_csv("data/triage.csv", parse_dates=["arrived_at", "seen_at"])
 wait = ((log["seen_at"] - log["arrived_at"]).dt.total_seconds() / 60).dropna()
 print("Known waiting times:", len(wait), "; mean:", round(wait.mean(), 1), "minutes; median:", wait.median(), "minutes")
@@ -305,40 +305,40 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("4.2", "A first look at the data with pandas", "Um primeiro olhar sobre os dados com o pandas",
+    sec("3.2", "A first look at the data with pandas", "Um primeiro olhar sobre os dados com o pandas",
         "How can the cohort file be read and inspected, and what does the library assume about each column?",
         "Como o arquivo da coorte pode ser lido e inspecionado, e o que a biblioteca supõe sobre cada coluna?")
     cell(LOAD1)
     cell(LOAD2)
-    sec("4.4", "Frequency distribution", "Distribuição de frequências", "How often does each value occur?", "Com que frequência cada valor ocorre?")
+    sec("3.4", "Frequency distribution", "Distribuição de frequências", "How often does each value occur?", "Com que frequência cada valor ocorre?")
     cell(FREQ)
-    sec("4.5", "Drawing with matplotlib", "Desenhando com o matplotlib", "How is a variable drawn in Python?", "Como uma variável é desenhada em Python?")
+    sec("3.5", "Drawing with matplotlib", "Desenhando com o matplotlib", "How is a variable drawn in Python?", "Como uma variável é desenhada em Python?")
     cell(DRAW)
-    sec("4.6", "Bar chart", "Gráfico de barras", "How should the categories be shown in a bar chart?", "Como as categorias devem ser mostradas em um gráfico de barras?")
+    sec("3.6", "Bar chart", "Gráfico de barras", "How should the categories be shown in a bar chart?", "Como as categorias devem ser mostradas em um gráfico de barras?")
     cell(BAR)
-    sec("4.7", "Pareto chart", "Gráfico de Pareto", "Which reasons account for most of the delays?", "Quais motivos respondem pela maior parte dos atrasos?")
+    sec("3.7", "Pareto chart", "Gráfico de Pareto", "Which reasons account for most of the delays?", "Quais motivos respondem pela maior parte dos atrasos?")
     cell(PARETO)
-    sec("4.8", "Histogram", "Histograma", "What shape does length of stay take?", "Que forma a permanência toma?")
+    sec("3.8", "Histogram", "Histograma", "What shape does length of stay take?", "Que forma a permanência toma?")
     cell(HIST)
-    sec("4.9", "Stem-and-leaf display", "Diagrama de ramo e folhas", "Can the values themselves be shown while keeping the shape?", "Os próprios valores podem ser mostrados mantendo a forma?")
+    sec("3.9", "Stem-and-leaf display", "Diagrama de ramo e folhas", "Can the values themselves be shown while keeping the shape?", "Os próprios valores podem ser mostrados mantendo a forma?")
     cell(STEM)
-    sec("4.10", "Arithmetic mean", "Média aritmética", "What is the center of the stays, measured by the arithmetic mean?", "Qual é o centro das permanências, medido pela média aritmética?")
+    sec("3.10", "Arithmetic mean", "Média aritmética", "What is the center of the stays, measured by the arithmetic mean?", "Qual é o centro das permanências, medido pela média aritmética?")
     cell(MEAN)
-    sec("4.11", "Median", "Mediana", "What is the median stay, and does it resist unusual values?", "Qual é a mediana da permanência, e ela resiste a valores incomuns?")
+    sec("3.11", "Median", "Mediana", "What is the median stay, and does it resist unusual values?", "Qual é a mediana da permanência, e ela resiste a valores incomuns?")
     cell(MEDIAN)
-    sec("4.12", "Line chart", "Gráfico de linhas", "How did admissions vary over the twelve months?", "Como as internações variaram ao longo dos doze meses?")
+    sec("3.12", "Line chart", "Gráfico de linhas", "How did admissions vary over the twelve months?", "Como as internações variaram ao longo dos doze meses?")
     cell(LINE)
-    sec("4.13", "Mode", "Moda", "Which value occurs most often?", "Qual valor ocorre com mais frequência?")
+    sec("3.13", "Mode", "Moda", "Which value occurs most often?", "Qual valor ocorre com mais frequência?")
     cell(MODE)
-    sec("4.14", "Quantiles: quartiles, deciles, and percentiles", "Quantis: quartis, decis e percentis", "Which values split the stays into quarters and tenths?", "Quais valores dividem as permanências em quartos e décimos?")
+    sec("3.14", "Quantiles: quartiles, deciles, and percentiles", "Quantis: quartis, decis e percentis", "Which values split the stays into quarters and tenths?", "Quais valores dividem as permanências em quartos e décimos?")
     cell(QUANT)
-    sec("4.15", "Boxplot and outliers", "Boxplot e outliers", "Which stays are outliers?", "Quais permanências são outliers?")
+    sec("3.15", "Boxplot and outliers", "Boxplot e outliers", "Which stays are outliers?", "Quais permanências são outliers?")
     cell(BOX)
-    sec("4.21", "Skewness", "Assimetria", "Is the distribution symmetric?", "A distribuição é simétrica?")
+    sec("3.21", "Skewness", "Assimetria", "Is the distribution symmetric?", "A distribuição é simétrica?")
     cell(SKEW)
-    sec("4.22", "Kurtosis", "Curtose", "How heavy are the tails?", "Quão pesadas são as caudas?")
+    sec("3.22", "Kurtosis", "Curtose", "How heavy are the tails?", "Quão pesadas são as caudas?")
     cell(KURT)
-    sec("4.23", "Table 1: describing the sample", "Tabela 1: descrevendo a amostra",
+    sec("3.23", "Table 1: describing the sample", "Tabela 1: descrevendo a amostra",
         "How is the whole cohort described in the first table of the manuscript?", "Como a coorte inteira é descrita na primeira tabela do manuscrito?")
     cell(TABLE1)
     exs = [(16, "", EX16), (17, "", EX17), (19, "", EX19)]

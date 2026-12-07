@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 15 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 14 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 Written once in English; the Portuguese cell is the same code with every comment and printed text translated whole through
 the PT table in tools/ch15_pt.py (added with the Portuguese edition)."""
@@ -295,7 +295,7 @@ print("Conditional power:", round(norm.cdf((z_look / sqrt(t_look) - c_final) / s
 
 C_BIAS = '''# 1. 10,000 simulated trials, 200 patients per arm per look, O'Brien-Fleming boundaries; true loss 2 points
 rng = np.random.default_rng(15)
-bounds = [obf_c * sqrt(3 / k) for k in (1, 2, 3)]                 # the O'Brien-Fleming boundaries of Section 15.14
+bounds = [obf_c * sqrt(3 / k) for k in (1, 2, 3)]                 # the O'Brien-Fleming boundaries of Section 14.14
 p_standard = 0.095
 true_loss = 0.02
 stopped = {1: [], 2: [], 3: []}
@@ -436,38 +436,38 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("15.1", "Introduction: the data", "Introdução: os dados")
+    sec("14.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
     plan = [
-     ("15.2", "Noninferiority: the margin and the test", "Não inferioridade: a margem e o teste", C_NI,
+     ("14.2", "Noninferiority: the margin and the test", "Não inferioridade: a margem e o teste", C_NI,
       "Is the 7-day course not worse than the 14-day course by more than 5 points?", "O curso de 7 dias não é pior que o de 14 dias por mais de 5 pontos?"),
-     ("15.3", "Intention to treat and per protocol", "Intenção de tratar e por protocolo", C_ITT,
+     ("14.3", "Intention to treat and per protocol", "Intenção de tratar e por protocolo", C_ITT,
       "Does the answer hold for the patients who received the course they were assigned?", "A resposta vale para os pacientes que receberam o curso designado?"),
-     ("15.4", "Equivalence and two one-sided tests", "Equivalência e dois testes unilaterais", C_TOST,
+     ("14.4", "Equivalence and two one-sided tests", "Equivalência e dois testes unilaterais", C_TOST,
       "Would the answer change if the aim were to show that the two courses are equivalent?", "A resposta mudaria se o objetivo fosse mostrar que os dois cursos são equivalentes?"),
-     ("15.5", "Sample size and power of a noninferiority trial", "Tamanho da amostra e poder de um ensaio de não inferioridade", C_SIZE,
+     ("14.5", "Sample size and power of a noninferiority trial", "Tamanho da amostra e poder de um ensaio de não inferioridade", C_SIZE,
       "How many patients did the trial need?", "De quantos pacientes o ensaio precisava?"),
-     ("15.6", "Confidence intervals and tests are one calculation", "Intervalos de confiança e testes são um só cálculo", C_DUAL,
+     ("14.6", "Confidence intervals and tests are one calculation", "Intervalos de confiança e testes são um só cálculo", C_DUAL,
       "Do the confidence interval and the test say the same thing?", "O intervalo de confiança e o teste dizem a mesma coisa?"),
-     ("15.7", "The p-value function", "A função valor de p", C_PFUN,
+     ("14.7", "The p-value function", "A função valor de p", C_PFUN,
       "Which differences between the courses are compatible with the data?", "Quais diferenças entre os cursos são compatíveis com os dados?"),
-     ("15.8", "What a p-value means", "O que um valor de p significa", C_SVAL,
+     ("14.8", "What a p-value means", "O que um valor de p significa", C_SVAL,
       "What does a p-value of 0.52 for no difference tell the committee, and what does it not?", "O que um valor de p de 0,52 para nenhuma diferença diz ao comitê, e o que não diz?"),
-     ("15.9", "What a p-value does not mean", "O que um valor de p não significa", C_MISREAD,
+     ("14.9", "What a p-value does not mean", "O que um valor de p não significa", C_MISREAD,
       "What would the committee be wrong to conclude from the p-values of this trial?", "O que o comitê erraria ao concluir dos valores de p deste ensaio?"),
-     ("15.10", "Significant versus important", "Significativo versus importante", C_IMPORTANT,
+     ("14.10", "Significant versus important", "Significativo versus importante", C_IMPORTANT,
       "If a larger trial had made the difference of 1.2 points significant, would that change what the committee should do?", "Se um ensaio maior tornasse a diferença de 1,2 ponto significativa, isso mudaria o que o comitê deve fazer?"),
-     ("15.11", "How many significant results are false", "Quantos resultados significativos são falsos", C_FALSE,
+     ("14.11", "How many significant results are false", "Quantos resultados significativos são falsos", C_FALSE,
       "How many of the significant results of such trials are false?", "Quantos dos resultados significativos de tais ensaios são falsos?"),
-     ("15.12", "Many tests: multiplicity and the Bonferroni correction", "Muitos testes: multiplicidade e a correção de Bonferroni", C_MULTI,
+     ("14.12", "Many tests: multiplicity and the Bonferroni correction", "Muitos testes: multiplicidade e a correção de Bonferroni", C_MULTI,
       "One site shows a benefit of the short course: is it real?", "Um centro mostra benefício do curso curto: é real?"),
-     ("15.13", "Looking at the data again and again", "Olhar os dados repetidamente", C_PEEK,
+     ("14.13", "Looking at the data again and again", "Olhar os dados repetidamente", C_PEEK,
       "Could the committee have looked at the data before the trial ended, and stopped?", "O comitê poderia ter olhado os dados antes do fim do ensaio, e parado?"),
-     ("15.14", "Group-sequential boundaries and alpha spending", "Limites sequenciais em grupo e gasto de alfa", C_SEQ,
+     ("14.14", "Group-sequential boundaries and alpha spending", "Limites sequenciais em grupo e gasto de alfa", C_SEQ,
       "How should the committee have set its boundaries for three looks, at 400, 800, and 1,200 patients?", "Como o comitê deveria ter definido seus limites para três análises, com 400, 800 e 1.200 pacientes?"),
-     ("15.15", "Stopping early: benefit, futility, harm, and the monitoring committee", "Parar cedo: benefício, futilidade, dano e o comitê de monitoramento", C_STOP,
+     ("14.15", "Stopping early: benefit, futility, harm, and the monitoring committee", "Parar cedo: benefício, futilidade, dano e o comitê de monitoramento", C_STOP,
       "For what reasons would the trial have been stopped, and who decides?", "Por que razões o ensaio teria sido interrompido, e quem decide?"),
-     ("15.16", "The estimate after early stopping", "A estimativa depois da parada precoce", C_BIAS,
+     ("14.16", "The estimate after early stopping", "A estimativa depois da parada precoce", C_BIAS,
       "If the trial had stopped early, would its estimate be reliable?", "Se o ensaio tivesse parado cedo, sua estimativa seria confiável?"),
     ]
     for num, te, tp, c, qe, qp in plan:

@@ -1,4 +1,4 @@
-"""Portuguese table for the Chapter 16 notebook: every comment and every printed text, translated whole."""
+"""Portuguese table for the Chapter 15 notebook: every comment and every printed text, translated whole."""
 PT = {
  # comments
  "1. Read the knee file: one row is one patient": "1. Ler o arquivo do joelho: cada linha é um paciente",

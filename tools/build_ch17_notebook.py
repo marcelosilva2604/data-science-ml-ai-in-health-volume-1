@@ -1,4 +1,4 @@
-"""Build the Chapter 17 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 16 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -16,7 +16,7 @@ BASE = ROOT / "chapters" / "ch17"
 FILES = {"en": "ch17_nonparametric_en.ipynb", "pt": "ch17_nao_parametricos_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 17 · When Assumptions Fail: Non-Parametric Tests: companion notebook
+ "en": """# Chapter 16 · When Assumptions Fail: Non-Parametric Tests: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -26,7 +26,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/diabetes.csv`: 120 rows, one per patient, and twelve columns: `patient_id`, `clinic` (A, B, C), `group` (education or usual), `hba1c_0`, `hba1c_6`, `events`, `cost`, `hypo_before`, `hypo_after`, `distress_0`, `distress_3`, `distress_6`. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 17 · Quando os pressupostos falham: testes não paramétricos: caderno complementar
+ "pt": """# Capítulo 16 · Quando os pressupostos falham: testes não paramétricos: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -50,7 +50,7 @@ def build(lang):
         (md if kind == "md" else code)(text)
     md("## Part B. Exercise solutions" if lang == "en" else "## Parte B. Soluções dos exercícios")
     for k, title, block in exs:
-        md(f"### 17.17 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 16.17 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         code(block)
     md(FOOT[lang])
     nb = nbf.v4.new_notebook()

@@ -1,4 +1,4 @@
-"""Build the Chapter 9 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 8 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch09"
 FILES = {"en": "ch09_diagnostic_tests_en.ipynb", "pt": "ch09_testes_diagnosticos_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 9 · Evaluating Diagnostic Tests and Screening: companion notebook
+ "en": """# Chapter 8 · Evaluating Diagnostic Tests and Screening: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/accuracy_cohort.csv`: 1,200 consecutive 30-day follow-up visits, with the wound biomarker (`marker_ng_ml`), the rapid test (`rapid_test`), the true infection (`ssi`, the reference standard), and other fields. `data/two_gate.csv`: 100 deep infections and 100 healthy volunteers. `data/screening_cohort.csv`: 10,000 women followed for 20 years, with the times of preclinical onset, clinical diagnosis, and death. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 9 · Avaliação de testes diagnósticos e rastreamento: caderno complementar
+ "pt": """# Capítulo 8 · Avaliação de testes diagnósticos e rastreamento: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -54,9 +54,9 @@ def build(lang):
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
         if title.lower().startswith(("technical note", "nota técnica")):
-            md(f"### 9.15 {title}")
+            md(f"### 8.15 {title}")
         else:
-            md(f"### 9.15 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+            md(f"### 8.15 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

@@ -1,4 +1,4 @@
-"""Build the Chapter 13 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 12 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -17,7 +17,7 @@ BASE = ROOT / "chapters" / "ch13"
 FILES = {"en": "ch13_sampling_estimation_en.ipynb", "pt": "ch13_amostragem_estimacao_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 13 · Sampling and Estimation: companion notebook
+ "en": """# Chapter 12 · Sampling and Estimation: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
@@ -27,7 +27,7 @@ HEAD = {
 ## Part A. The case
 
 **Data.** `data/schoolchildren.csv`: 14,299 rows, one per enrolled child, and four columns: `child_id`, `school` (S01 to S48), `school_type` (`private` or `public`), which the education office's list holds, and `dmft`, which in real life is known only after the examination and is included here for every child so that each method can be checked against the truth. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 13 · Amostragem e estimação: caderno complementar
+ "pt": """# Capítulo 12 · Amostragem e estimação: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
@@ -53,7 +53,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 13.12 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 12.12 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])
