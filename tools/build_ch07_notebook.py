@@ -22,7 +22,7 @@ HEAD = {
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
 
-**Part A** follows the chapter's case, a register of 2,400 elective-surgery patients behind the draft of an abstract, through the research fellow's questions; only the sections with a calculation appear (7.2 and 7.4 to 7.14). **Part B** gives the written solution of every chapter exercise (1 to 16; statements are in the book) and, for the exercises whose solution needs a calculation (3, 7, 12, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
+**Part A** follows the chapter's case, a register of 2,400 elective-surgery patients behind the draft of an abstract, through the research fellow's questions; only the sections with a calculation appear (6.2 and 6.4 to 6.14). **Part B** gives the written solution of every chapter exercise (1 to 16; statements are in the book) and, for the exercises whose solution needs a calculation (3, 7, 12, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
 
 ## Part A. The case
 
@@ -32,7 +32,7 @@ HEAD = {
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
 
-A **Parte A** percorre o caso do capítulo, um registro de 2.400 pacientes de cirurgia eletiva por trás do rascunho de um resumo, pelas perguntas do pesquisador; aparecem só as seções com cálculo (7.2 e 7.4 a 7.14). A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 16; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 7, 12 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, um registro de 2.400 pacientes de cirurgia eletiva por trás do rascunho de um resumo, pelas perguntas do pesquisador; aparecem só as seções com cálculo (6.2 e 6.4 a 6.14). A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 16; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 7, 12 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
 
 ## Parte A. O caso
 

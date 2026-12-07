@@ -26,7 +26,7 @@ HEAD = {
 
 ## Part A. The case
 
-**Data.** `data/clinic_patients.csv`: 6,744 rows, one per adult starting treatment over 24 months, and ten columns: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w`. Each cell carries the number of the book's section (10.1, 10.2, ...), so you can follow the chapter and the notebook side by side.""",
+**Data.** `data/clinic_patients.csv`: 6,744 rows, one per adult starting treatment over 24 months, and ten columns: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w`. Each cell carries the number of the book's section (9.1, 9.2, ...), so you can follow the chapter and the notebook side by side.""",
  "pt": """# Capítulo 9 · Delineamentos experimentais e quase-experimentais em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
@@ -36,7 +36,7 @@ A **Parte A** percorre o caso do capítulo, o registro de um serviço de hiperte
 
 ## Parte A. O caso
 
-**Dados.** `data/clinic_patients.csv`: 6.744 linhas, uma por adulto que iniciou o tratamento ao longo de 24 meses, e dez colunas: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w` (sim/não escritos `yes`/`no`). Cada célula leva o número da seção do livro (10.1, 10.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
+**Dados.** `data/clinic_patients.csv`: 6.744 linhas, uma por adulto que iniciou o tratamento ao longo de 24 meses, e dez colunas: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w` (sim/não escritos `yes`/`no`). Cada célula leva o número da seção do livro (9.1, 9.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
 FOOT = {"en": "---\n*Synthetic data (seed 33, `generate_data.py`). Teaching values only; nothing here is a clinical recommendation or an estimate for a real service.*",
         "pt": "---\n*Dados sintéticos (semente 33, `generate_data.py`). Valores apenas didáticos; nada aqui é recomendação clínica nem estimativa para um serviço real.*"}
 

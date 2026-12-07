@@ -22,7 +22,7 @@ HEAD = {
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
 
-**Part A** follows the chapter's case, one month of the triage log of an emergency department, through the director's questions; only the sections with a calculation appear (6.2, 6.3, and 6.5 to 6.11). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 14, and the technical note on the coordinates of the perceptual maps; statements are in the book) and, for the exercises whose solution needs a calculation (2, 4, 7, 9, 11, 13, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
+**Part A** follows the chapter's case, one month of the triage log of an emergency department, through the director's questions; only the sections with a calculation appear (5.2, 5.3, and 5.5 to 5.11). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 14, and the technical note on the coordinates of the perceptual maps; statements are in the book) and, for the exercises whose solution needs a calculation (2, 4, 7, 9, 11, 13, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
 
 ## Part A. The case
 
@@ -32,7 +32,7 @@ HEAD = {
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
 
-A **Parte A** percorre o caso do capítulo, um mês do registro de triagem de um pronto-socorro, pelas perguntas da diretoria; aparecem só as seções com cálculo (6.2, 6.3 e 6.5 a 6.11). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 14, e a nota técnica sobre as coordenadas dos mapas perceptuais; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (2, 4, 7, 9, 11, 13 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, um mês do registro de triagem de um pronto-socorro, pelas perguntas da diretoria; aparecem só as seções com cálculo (5.2, 5.3 e 5.5 a 5.11). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 14, e a nota técnica sobre as coordenadas dos mapas perceptuais; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (2, 4, 7, 9, 11, 13 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
 
 ## Parte A. O caso
 

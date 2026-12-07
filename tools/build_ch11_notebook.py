@@ -28,7 +28,7 @@ HEAD = {
 
 ## Part A. The case
 
-**Data.** `data/deliveries.csv`: 5,000 rows, one per delivery, and four columns: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (yes/no). Each cell carries the number of the book's section (11.1, 11.2, ...), so you can follow the chapter and the notebook side by side.""",
+**Data.** `data/deliveries.csv`: 5,000 rows, one per delivery, and four columns: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (yes/no). Each cell carries the number of the book's section (10.1, 10.2, ...), so you can follow the chapter and the notebook side by side.""",
  "pt": """# Capítulo 10 · Probabilidade: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
@@ -38,7 +38,7 @@ A **Parte A** percorre o caso do capítulo, o registro de partos de uma maternid
 
 ## Parte A. O caso
 
-**Dados.** `data/deliveries.csv`: 5.000 linhas, uma por parto, e quatro colunas: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (sim/não, escritos `yes`/`no`). Cada célula leva o número da seção do livro (11.1, 11.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
+**Dados.** `data/deliveries.csv`: 5.000 linhas, uma por parto, e quatro colunas: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (sim/não, escritos `yes`/`no`). Cada célula leva o número da seção do livro (10.1, 10.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
 Q = {
  "en": ["Q1. What fraction of deliveries were cesarean, and what fraction had a hemorrhage?",
         "Q2. How many mothers had a hemorrhage or an infection?",

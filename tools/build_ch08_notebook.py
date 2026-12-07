@@ -22,7 +22,7 @@ HEAD = {
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
 
-**Part A** follows the chapter's case, a population of 24,000 operations in 12 hospitals that adopted an infection-prevention bundle at different times, through the quality directorate's questions; only the sections with a calculation appear (8.3, 8.5 to 8.9, 8.11, and 8.12). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 12; statements are in the book) and, for the exercises whose solution needs a calculation (3, 4, 5, 7, and 10), its code and result. The code is Python 3 with pandas. Run the cells in order.
+**Part A** follows the chapter's case, a population of 24,000 operations in 12 hospitals that adopted an infection-prevention bundle at different times, through the quality directorate's questions; only the sections with a calculation appear (7.3, 7.5 to 7.9, 7.11, and 7.12). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 12; statements are in the book) and, for the exercises whose solution needs a calculation (3, 4, 5, 7, and 10), its code and result. The code is Python 3 with pandas. Run the cells in order.
 
 ## Part A. The case
 
@@ -32,7 +32,7 @@ HEAD = {
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
 
-A **Parte A** percorre o caso do capítulo, uma população de 24.000 operações em 12 hospitais que adotaram um pacote de prevenção de infecção em momentos diferentes, pelas perguntas da diretoria de qualidade; aparecem só as seções com cálculo (8.3, 8.5 a 8.9, 8.11 e 8.12). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 12; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 4, 5, 7 e 10), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, uma população de 24.000 operações em 12 hospitais que adotaram um pacote de prevenção de infecção em momentos diferentes, pelas perguntas da diretoria de qualidade; aparecem só as seções com cálculo (7.3, 7.5 a 7.9, 7.11 e 7.12). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 12; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 4, 5, 7 e 10), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
 
 ## Parte A. O caso
 
