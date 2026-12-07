@@ -1,4 +1,4 @@
-"""Check the key numbers quoted in the Chapter 12 text against the data. Run: python tests/test_ch13.py"""
+"""Check the key numbers quoted in the Chapter 13 text against the data. Run: python tests/test_ch13.py"""
 from pathlib import Path
 import json
 import numpy as np
@@ -6,27 +6,30 @@ import pandas as pd
 from math import sqrt
 from scipy import stats
 
-d = pd.read_csv(Path(__file__).resolve().parents[1] / "chapters/ch13/data/schoolchildren.csv")
-y = d.dmft.values; N = len(y); mu = y.mean(); sigma = y.std(ddof=0)
-srs = d.sample(n=600, random_state=13); x = srs.dmft.values
-pri = d.school_type.eq("private").values
+d = pd.read_csv(Path(__file__).resolve().parents[1] / "chapters/ch13/data/surgery.csv")
+x = d.los_days.values; n = len(x); m = x.mean(); s = x.std(ddof=1)
+a = d[d.hospital == "A"].los_days.values; b = d[d.hospital == "B"].los_days.values
+t1 = stats.ttest_1samp(x, 5); w = stats.ttest_ind(b, a, equal_var=False); st = stats.ttest_ind(b, a)
+k = int((d.readmitted == "yes").sum())
+tab = pd.crosstab(d.hospital, d.readmitted); ch = stats.chi2_contingency(tab, correction=False)
 checks = {
-    "rows": (N, 14299), "schools": (d.school.nunique(), 48),
-    "mean sd": ((round(mu, 3), round(sigma, 3)), (1.870, 2.389)), "free": ((int((y == 0).sum()), round(100 * (y == 0).mean(), 1)), (5109, 35.7)),
-    "types": ((int(pri.sum()), int((~pri).sum()), round(y[pri].mean(), 2), round(y[~pri].mean(), 2)), (3448, 10851, 1.0, 2.15)),
-    "convenience": ((round(y[:600].mean(), 3), round(100 * (y[:600] == 0).mean(), 1)), (1.295, 44.0)),
-    "srs": ((round(x.mean(), 3), round(x.std(ddof=1), 3), round(x.std(ddof=1) / sqrt(600), 4)), (1.847, 2.373, 0.0969)),
-    "t interval": ((round(x.mean() - stats.t.ppf(.975, 599) * x.std(ddof=1) / sqrt(600), 3), round(x.mean() + stats.t.ppf(.975, 599) * x.std(ddof=1) / sqrt(600), 3)), (1.656, 2.037)),
-    "shares": ((int((x == 0).sum()), int((x >= 8).sum())), (229, 27)),
-    "fpc": (round(sqrt((N - 600) / (N - 1)), 3), 0.979),
-    "sample size": ((round((1.959964 * sigma / .15) ** 2, 1),), (974.0,)),
+    "rows": (n, 800), "mean sd": ((round(m, 3), round(s, 3)), (5.344, 2.690)),
+    "t one-sample": ((round(t1.statistic, 2), round(t1.pvalue, 5)), (3.61, 0.00032)),
+    "readmitted": ((k, round(100 * k / n, 2)), (95, 11.88)),
+    "z proportion": (round((k / n - .10) / sqrt(.09 / n), 2), 1.77),
+    "hospital means": ((len(a), round(a.mean(), 2), round(a.std(ddof=1), 2), len(b), round(b.mean(), 2), round(b.std(ddof=1), 2)), (467, 5.05, 2.13, 333, 5.75, 3.28)),
+    "student welch": ((round(st.statistic, 3), round(w.statistic, 3), round(w.pvalue, 5)), (3.668, 3.427, 0.00066)),
+    "F": (round(b.var(ddof=1) / a.var(ddof=1), 2), 2.37),
+    "paired pilot": (round(stats.ttest_rel(d.pain_day3[:30], d.pain_day1[:30]).pvalue, 3), 0.524),
+    "chi2 hospital": ((round(ch[0], 3), round(ch[1], 3)), (2.049, 0.152)),
+    "n for 0.5 day": (int(np.ceil((stats.norm.ppf(.975) + stats.norm.ppf(.8)) ** 2 * s ** 2 / .25)), 228),
 }
-bad = {k: v for k, v in checks.items() if v[0] != v[1]}
+bad = {k_: v for k_, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["1.847", "0.0969", "1.656", "2.037", "229", "0.0934", "0.0912", "0.1123", "974.0", "527.7", "1.295", "1.718", "2.12", "0.84", "2.63", "1.72", "2.04", "1.82", "1.95", "0.19", "0.08", "455.3", "144.7", "0.0934", "87.5", "97.3", "975", "933", "892", "876", "838", "0.145"]
-for name in ("ch13_sampling_estimation_en.ipynb", "ch13_amostragem_estimacao_pt.ipynb"):
+expected = ["3.61", "0.00032", "0.0003", "5.55", "22.25", "227.2", "228", "46.0", "480.7", "315.8", "230", "3.668", "3.427", "0.00066", "2.367", "56.9", "0.524", "-0.645", "-0.73", "-0.53", "66.7", "19.9", "2.049", "0.269", "1.48", "0.032", "5.91", "34.9", "42.2", "77.8", "80.4", "-1.2", "8.1", "22.9", "12.4", "1.768"]
+for name in ("ch13_hypothesis_testing_en.ipynb", "ch13_testes_hipoteses_pt.ipynb"):
     path = Path(__file__).resolve().parents[1] / "chapters/ch13" / name
     if not path.exists():
         continue

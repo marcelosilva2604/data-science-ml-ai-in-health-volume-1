@@ -1,4 +1,4 @@
-"""Build the Chapter 6 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 7 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -14,31 +14,31 @@ from ch07_solutions import SOL
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "chapters" / "ch07"
-FILES = {"en": "ch07_association_and_impact_en.ipynb", "pt": "ch07_associacao_e_impacto_pt.ipynb"}
+FILES = {"en": "ch07_observational_designs_en.ipynb", "pt": "ch07_delineamentos_observacionais_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 6 · Measures of Association and Impact in Health: companion notebook
+ "en": """# Chapter 7 · Observational Study Design in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
 
-**Part A** follows the chapter's case, a register of 2,400 elective-surgery patients behind the draft of an abstract, through the research fellow's questions; only the sections with a calculation appear (6.2 and 6.4 to 6.14). **Part B** gives the written solution of every chapter exercise (1 to 16; statements are in the book) and, for the exercises whose solution needs a calculation (3, 7, 12, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
+**Part A** follows the chapter's case, a population of 24,000 operations in 12 hospitals that adopted an infection-prevention bundle at different times, through the quality directorate's questions; only the sections with a calculation appear (7.3, 7.5 to 7.9, 7.11, and 7.12). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 12; statements are in the book) and, for the exercises whose solution needs a calculation (3, 4, 5, 7, and 10), its code and result. The code is Python 3 with pandas. Run the cells in order.
 
 ## Part A. The case
 
-**Data.** `data/surgery_cohort.csv`: 2,400 rows, one per patient, and 11 columns: `patient_id`, `age_years`, `sex`, `diabetes`, `smoker`, `surgery_class` (clean or contaminated), `bundle` (preoperative decolonization bundle), `ssi_30d` (surgical-site infection within 30 days), `complication_30d`, `followup_days`, and `readmitted_90d`. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 6 · Medidas de associação e impacto em saúde: caderno complementar
+**Data.** `data/population.csv`: 24,000 rows, one per operation, with the hospital, the month, the patient's diabetes and smoking (true and reported), the surgery class, the bundle (true and as recorded in the registry), the infection within 30 days (true and as classified by two assessors), and whether follow-up was complete. `data/hospitals.csv`: the 12 hospitals, with the share of contaminated operations and the month of adoption of the bundle (empty when never adopted). `data/glucose_pairs.csv`: paired glucose readings from a meter and a laboratory. Each cell carries the number of the book section it belongs to.""",
+ "pt": """# Capítulo 7 · Delineamento de estudos observacionais em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
 
-A **Parte A** percorre o caso do capítulo, um registro de 2.400 pacientes de cirurgia eletiva por trás do rascunho de um resumo, pelas perguntas do pesquisador; aparecem só as seções com cálculo (6.2 e 6.4 a 6.14). A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 16; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 7, 12 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, uma população de 24.000 operações em 12 hospitais que adotaram um pacote de prevenção de infecção em momentos diferentes, pelas perguntas da diretoria de qualidade; aparecem só as seções com cálculo (7.3, 7.5 a 7.9, 7.11 e 7.12). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 12; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 4, 5, 7 e 10), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
 
 ## Parte A. O caso
 
-**Dados.** `data/surgery_cohort.csv`: 2.400 linhas, uma por paciente, e 11 colunas: `patient_id`, `age_years`, `sex`, `diabetes`, `smoker`, `surgery_class` (limpa ou contaminada), `bundle` (pacote de descolonização pré-operatório), `ssi_30d` (infecção de sítio cirúrgico em 30 dias), `complication_30d`, `followup_days` e `readmitted_90d`. Cada célula traz o número da seção do livro a que pertence."""}
-FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 7). Teaching values only; nothing here is an estimate for a real hospital.*",
-        "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 7). Valores apenas didáticos; nada aqui é estimativa para um hospital real.*"}
+**Dados.** `data/population.csv`: 24.000 linhas, uma por operação, com o hospital, o mês, o diabetes e o tabagismo do paciente (verdadeiro e relatado), a classe da cirurgia, o pacote (verdadeiro e como registrado), a infecção em 30 dias (verdadeira e como classificada por dois avaliadores) e se o seguimento foi completo. `data/hospitals.csv`: os 12 hospitais, com a proporção de operações contaminadas e o mês de adoção do pacote (vazio quando nunca adotado). `data/glucose_pairs.csv`: leituras pareadas de glicose de um glicosímetro e de um laboratório. Cada célula traz o número da seção do livro a que pertence."""}
+FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 8). Teaching values only; nothing here is an estimate for a real hospital network.*",
+        "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 8). Valores apenas didáticos; nada aqui é estimativa para uma rede hospitalar real.*"}
 
 
 def build(lang):
@@ -54,9 +54,9 @@ def build(lang):
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
         if title.lower().startswith(("technical note", "nota técnica")):
-            md(f"### 6.17 {title}")
+            md(f"### 7.16 {title}")
         else:
-            md(f"### 6.17 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+            md(f"### 7.16 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

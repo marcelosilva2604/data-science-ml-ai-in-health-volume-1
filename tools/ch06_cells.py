@@ -1,67 +1,80 @@
-"""All code cells of the Chapter 5 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The book draws the
-figures; the notebook prints the same numbers. The Portuguese cell is the same code with the comments and printed text translated through the TR table
-(exact substrings, longest first)."""
+"""All code cells of the Chapter 6 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the four cells of a table are
+read inline each time). The Portuguese cell is the same code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
- ("# 1. Read the March triage log: one row per visit", "# 1. Ler o registro de triagem de março: uma linha por atendimento"),
- ("# 2. The contingency table of arrival route and admission, with the totals (margins)", "# 2. A tabela de contingência de via de chegada e internação, com os totais (margens)"),
- ("# 3. Row profiles: the percentage of each row (arrival route) that falls in each column", "# 3. Perfis das linhas: a porcentagem de cada linha (via de chegada) que cai em cada coluna"),
- ("# 1. Counts of each arrival route by admission, admitted visits first (the book draws the grouped bars)", "# 1. Contagens de cada via de chegada por internação, internados primeiro (o livro desenha as barras agrupadas)"),
- ("# 2. Row profiles in %, which scale every stacked bar to 100 (the book draws the stacked bars)", "# 2. Perfis das linhas em %, que levam cada barra empilhada a 100 (o livro desenha as barras empilhadas)"),
- ("# 1. Expected counts if arrival route and admission were independent, and the chi-square statistic (no continuity correction)", "# 1. Contagens esperadas se via de chegada e internação fossem independentes, e a estatística qui-quadrado (sem correção de continuidade)"),
- ("Expected counts (columns: discharged, admitted):", "Contagens esperadas (colunas: alta, internado):"),
- ("# 2. Chi-square and Cramer's V for arrival route", "# 2. Qui-quadrado e V de Cramér para a via de chegada"),
- ("Arrival route: chi-square", "Via de chegada: qui-quadrado"),
- ("; Cramer's V", "; V de Cramér"),
- ("# 3. The same for triage level and admission", "# 3. O mesmo para o nível de triagem e a internação"),
- ("Triage level: chi-square", "Nível de triagem: qui-quadrado"),
- ("# 1. Row profiles of arrival route by triage level, and the share of each triage level in the whole log", "# 1. Perfis das linhas da via de chegada por nível de triagem e a participação de cada nível de triagem no registro inteiro"),
- ("# 2. Chi-square distance between the profiles of walk-in (1) and ambulance (2) visits, and the total inertia (chi-square divided by n)", "# 2. Distância qui-quadrado entre os perfis dos atendimentos de demanda espontânea (1) e de ambulância (2) e a inércia total (qui-quadrado dividido por n)"),
- ("Distance between the walk-in and ambulance profiles:", "Distância entre os perfis de demanda espontânea e ambulância:"),
- ("; total inertia:", "; inércia total:"),
- ("# 3. Correspondence analysis by hand: standardized residuals and their singular value decomposition", "# 3. Análise de correspondência à mão: resíduos padronizados e sua decomposição em valores singulares"),
- ("# 4. The share of the inertia carried by each axis, and the distance between walk-in and ambulance on the map", "# 4. A parte da inércia carregada por cada eixo e a distância entre demanda espontânea e ambulância no mapa"),
- ("Inertia carried by the first and second axes (%):", "Inércia carregada pelo primeiro e pelo segundo eixo (%):"),
- ("Distance between walk-in and ambulance on the map:", "Distância entre demanda espontânea e ambulância no mapa:"),
- ("# 1. Age by admission status: count, mean, standard deviation, and median (the book draws the boxplots)", "# 1. Idade por situação de internação: contagem, média, desvio padrão e mediana (o livro desenha os boxplots)"),
- ("# 2. Heart rate: the three quartiles in each group", "# 2. Frequência cardíaca: os três quartis em cada grupo"),
- ("# 1. Heart rate and temperature in classes (the book draws the scatter plot): the count of each combination", "# 1. Frequência cardíaca e temperatura em classes (o livro desenha o diagrama de dispersão): a contagem de cada combinação"),
- ("Counts by heart-rate class (rows) and temperature class (columns):", "Contagens por classe de frequência cardíaca (linhas) e de temperatura (colunas):"),
- ("# 1. Sample covariance of heart rate and temperature: the first eight visits (hand calculation) and the full month", "# 1. Covariância amostral de frequência cardíaca e temperatura: os oito primeiros atendimentos (cálculo manual) e o mês inteiro"),
- ("Covariance, first eight visits:", "Covariância, oito primeiros atendimentos:"),
- ("Covariance, full month:", "Covariância, mês inteiro:"),
- ("# 1. Pearson correlation of heart rate and temperature: the first eight visits and the full month", "# 1. Correlação de Pearson de frequência cardíaca e temperatura: os oito primeiros atendimentos e o mês inteiro"),
- ("Correlation, first eight visits:", "Correlação, oito primeiros atendimentos:"),
- ("Correlation, full month:", "Correlação, mês inteiro:"),
- ("# 2. The correlation matrix of age, heart rate, and temperature", "# 2. A matriz de correlações de idade, frequência cardíaca e temperatura"),
- ("# 1. Pain categories as codes in the order of the scale (only to rank them; the steps are not claimed to be equal)", "# 1. Categorias de dor como códigos na ordem da escala (só para ordená-las; não se afirma que os degraus sejam iguais)"),
- ("# 2. Spearman correlation of triage level with pain: the first eight visits and the full month", "# 2. Correlação de Spearman do nível de triagem com a dor: os oito primeiros atendimentos e o mês inteiro"),
- ("Spearman, triage level and pain, first eight visits:", "Spearman, nível de triagem e dor, oito primeiros atendimentos:"),
- ("Spearman, triage level and pain, full month:", "Spearman, nível de triagem e dor, mês inteiro:"),
- ("# 3. Spearman correlation of triage level with heart rate", "# 3. Correlação de Spearman do nível de triagem com a frequência cardíaca"),
- ("Spearman, triage level and heart rate:", "Spearman, nível de triagem e frequência cardíaca:"),
- ("# 1. Row profiles (%) of admission by pain, in the order of the scale", "# 1. Perfis das linhas (%) da internação por dor, na ordem da escala"),
- ("# 1. Chi-square and Cramer's V of pain and of triage level against admission", "# 1. Qui-quadrado e V de Cramér da dor e do nível de triagem contra a internação"),
- ("col + \": chi-square\"", "col + \": qui-quadrado\""),
- ("# 1. Temperature by admission status: mean and standard deviation", "# 1. Temperatura por situação de internação: média e desvio padrão"),
- ("# 2. Pain by admission status: counts and percentages of each column", "# 2. Dor por situação de internação: contagens e porcentagens de cada coluna"),
- ("\"Pain\"", "\"Dor\""),
- ("\"%); discharged\"", "\"%); alta\""),
- ("\": admitted\"", "\": internados\""),
- ("# 1. Waiting time in minutes, and the correlation matrix of age, heart rate, temperature, and waiting time", "# 1. Tempo de espera em minutos e a matriz de correlações de idade, frequência cardíaca, temperatura e tempo de espera"),
- ("# 2. Spearman correlation of triage level with waiting time", "# 2. Correlação de Spearman do nível de triagem com o tempo de espera"),
- ("Spearman, triage level and waiting time:", "Spearman, nível de triagem e tempo de espera:"),
- ("# 1. Temperature in Fahrenheit, and the covariance and correlation of heart rate with each unit", "# 1. Temperatura em Fahrenheit e a covariância e a correlação da frequência cardíaca com cada unidade"),
- ("Covariance, Celsius:", "Covariância, Celsius:"),
- ("; Fahrenheit:", "; Fahrenheit:"),
- ("Correlation, Celsius:", "Correlação, Celsius:"),
- ("# 1. Distance between the profiles of transfer (3) and walk-in (1) visits by triage level", "# 1. Distância entre os perfis dos atendimentos de transferência (3) e de demanda espontânea (1) por nível de triagem"),
- ("Distance between the transfer and walk-in profiles:", "Distância entre os perfis de transferência e demanda espontânea:"),
- ("# 1. Joint classes of heart rate and temperature", "# 1. Classes conjuntas de frequência cardíaca e temperatura"),
- ("Counts:", "Contagens:"),
- ("# 2. The share of each heart-rate class with a temperature of 38 or more (%)", "# 2. A parte de cada classe de frequência cardíaca com temperatura de 38 ou mais (%)"),
- ("Share with temperature of 38 or more, by heart-rate class (%):", "Parte com temperatura de 38 ou mais, por classe de frequência cardíaca (%):"),
+ ("# 1. Read the surgery register: one row per patient", "# 1. Ler o registro cirúrgico: uma linha por paciente"),
+ ("# 2. The two-by-two table of diabetes (rows) and infection within 30 days (columns), \"yes\" first", "# 2. A tabela dois por dois de diabetes (linhas) e infecção em 30 dias (colunas), \"yes\" primeiro"),
+ ("# 3. The risk of infection in each row: the infections divided by the patients of the row", "# 3. O risco de infecção em cada linha: as infecções divididas pelos pacientes da linha"),
+ ("Risk with diabetes:", "Risco com diabetes:"),
+ ("; without diabetes:", "; sem diabetes:"),
+ ("# 1. The risk difference as a proportion, in percentage points, and per 1,000 patients", "# 1. A diferença de riscos como proporção, em pontos percentuais e por 1.000 pacientes"),
+ ("Risk difference:", "Diferença de riscos:"),
+ ("\"percentage points =\"", "\"pontos percentuais =\""),
+ ("\"per 1,000 patients\"", "\"por 1.000 pacientes\""),
+ ("# 1. The risk ratio of diabetes and the relative increase in %", "# 1. A razão de riscos do diabetes e o aumento relativo em %"),
+ ("Risk ratio of diabetes:", "Razão de riscos do diabetes:"),
+ ("; relative increase:", "; aumento relativo:"),
+ ("# 2. The decolonization bundle: the four cells (infected and not infected, with and without the bundle)", "# 2. O pacote de descolonização: as quatro células (infectados e não infectados, com e sem o pacote)"),
+ ("Cells a, b, c, d:", "Células a, b, c, d:"),
+ ("# 3. The risk ratio of the bundle and the relative reduction in %", "# 3. A razão de riscos do pacote e a redução relativa em %"),
+ ("Risk ratio of the bundle:", "Razão de riscos do pacote:"),
+ ("; relative reduction:", "; redução relativa:"),
+ ("# 1. Prevalence in each shift of a cross-sectional snapshot, and the prevalence ratio", "# 1. Prevalência em cada turno de um retrato transversal e a razão de prevalências"),
+ ("Prevalence ratio, night against day:", "Razão de prevalências, noite contra dia:"),
+ ("# 1. Risk ratio and odds ratio of diabetes for two outcomes: infection and any complication within 30 days", "# 1. Razão de riscos e razão de chances do diabetes para dois desfechos: infecção e qualquer complicação em 30 dias"),
+ (": risk ratio\"", ": razão de riscos\""),
+ ("; odds ratio", "; razão de chances"),
+ ("# 1. First readmissions and follow-up days in each group, and the rate per 1,000 patient-days", "# 1. Primeiras reinternações e dias de seguimento em cada grupo, e a taxa por 1.000 pacientes-dia"),
+ ("\"Diabetes\"", "\"Diabetes\""),
+ ("\"readmissions in\"", "\"reinternações em\""),
+ ("\"patient-days =\"", "\"pacientes-dia =\""),
+ ("\"per 1,000 patient-days\"", "\"por 1.000 pacientes-dia\""),
+ ("# 2. The rate ratio", "# 2. A razão de taxas"),
+ ("Rate ratio:", "Razão de taxas:"),
+ ("# 1. The bundle: the absolute risk reduction and the number needed to treat (the reciprocal, rounded up)", "# 1. O pacote: a redução absoluta de risco e o número necessário para tratar (o inverso, arredondado para cima)"),
+ ("Absolute risk reduction:", "Redução absoluta de risco:"),
+ ("; number needed to treat:", "; número necessário para tratar:"),
+ ("# 2. A lower-risk scenario: baseline risk of 2%, with the risk ratio of the bundle", "# 2. Um cenário de menor risco: risco basal de 2%, com a razão de riscos do pacote"),
+ ("Number needed to treat at a baseline risk of 2%:", "Número necessário para tratar com risco basal de 2%:"),
+ ("# 3. The harm example: 20 against 10 events per 1,000, and the number needed to harm", "# 3. O exemplo de dano: 20 contra 10 eventos por 1.000 e o número necessário para causar dano"),
+ ("Number needed to harm:", "Número necessário para causar dano:"),
+ ("# 1. Infections expected among the 600 patients with diabetes at the risk of those without, and the excess", "# 1. Infecções esperadas entre os 600 pacientes com diabetes ao risco dos sem diabetes e o excesso"),
+ ("Expected infections:", "Infecções esperadas:"),
+ ("; excess infections:", "; infecções em excesso:"),
+ ("# 2. The attributable fraction among the exposed", "# 2. A fração atribuível entre os expostos"),
+ ("Attributable fraction among the exposed:", "Fração atribuível entre os expostos:"),
+ ("# 1. The population attributable fraction by the direct comparison and by the formula with the exposure prevalence", "# 1. A fração atribuível populacional pela comparação direta e pela fórmula com a prevalência da exposição"),
+ ("Population attributable fraction, direct:", "Fração atribuível populacional, direta:"),
+ ("\"%; by the formula:\"", "\"%; pela fórmula:\""),
+ ("# 1. Smoking and infection within each surgery class: the four cells and the risk ratio of the class", "# 1. Tabagismo e infecção dentro de cada classe de cirurgia: as quatro células e a razão de riscos da classe"),
+ ("\"Class\"", "\"Classe\""),
+ (": cells", ": células"),
+ ("; risk ratio", "; razão de riscos"),
+ ("# 1. Two hospitals: crude mortality and mortality with a common case mix (half severe, half mild)", "# 1. Dois hospitais: mortalidade bruta e mortalidade com uma mistura de casos comum (metade graves, metade leves)"),
+ ("\"Hospital\"", "\"Hospital\""),
+ (": crude mortality", ": mortalidade bruta"),
+ ("\"%; with a common case mix\"", "\"%; com mistura de casos comum\""),
+ ("# 1. All the cases of infection and four controls per case drawn at random from the patients without infection (seed 7)", "# 1. Todos os casos de infecção e quatro controles por caso sorteados entre os pacientes sem infecção (semente 7)"),
+ ("# 2. The table of diabetes and case status in the case-control sample", "# 2. A tabela de diabetes e situação de caso na amostra de caso-controle"),
+ ("# 3. The odds ratio, and the row fractions (which are not population risks)", "# 3. A razão de chances e as frações das linhas (que não são riscos populacionais)"),
+ ("Odds ratio:", "Razão de chances:"),
+ ("Row fractions with diabetes and without:", "Frações das linhas com diabetes e sem diabetes:"),
+ ("# 1. Infection risk by sex, in %: men and women", "# 1. Risco de infecção por sexo, em %: homens e mulheres"),
+ ("Risk in men and in women (%):", "Risco em homens e em mulheres (%):"),
+ ("# 2. The risk difference between men and women, in percentage points", "# 2. A diferença de riscos entre homens e mulheres, em pontos percentuais"),
+ ("Risk difference, men minus women:", "Diferença de riscos, homens menos mulheres:"),
+ ("# 1. First readmissions and follow-up days with and without the bundle", "# 1. Primeiras reinternações e dias de seguimento com e sem o pacote"),
+ ("\"Bundle\"", "\"Pacote\""),
+ ("# 2. The rate ratio of the bundle", "# 2. A razão de taxas do pacote"),
+ ("Rate ratio of the bundle:", "Razão de taxas do pacote:"),
+ ("# 1. The risk ratio of diabetes within each surgery class", "# 1. A razão de riscos do diabetes dentro de cada classe de cirurgia"),
+ (": risk ratio of diabetes", ": razão de riscos do diabetes"),
+ ("# 2. The percentage of clean operations among patients with and without diabetes", "# 2. A porcentagem de operações limpas entre pacientes com e sem diabetes"),
+ (": clean operations", ": operações limpas"),
+ ("# 1. All the cases and two controls per case, drawn at random from the patients without infection (seed 7)", "# 1. Todos os casos e dois controles por caso, sorteados entre os pacientes sem infecção (semente 7)"),
+ ("# 2. The table of diabetes and case status", "# 2. A tabela de diabetes e situação de caso"),
+ ("# 3. The odds ratio and the row fractions", "# 3. A razão de chances e as frações das linhas"),
 ]
 
 
@@ -71,171 +84,208 @@ def tr(code):
     return code
 
 
-CT = '''# 1. Read the March triage log: one row per visit
+TABLE = '''# 1. Read the surgery register: one row per patient
 import pandas as pd
 
-df = pd.read_csv("data/triage_month.csv")
+df = pd.read_csv("data/surgery_cohort.csv")
 
-# 2. The contingency table of arrival route and admission, with the totals (margins)
-table = pd.crosstab(df["arrival_route"], df["admitted"], margins=True)
+# 2. The two-by-two table of diabetes (rows) and infection within 30 days (columns), "yes" first
+table = pd.crosstab(df["diabetes"], df["ssi_30d"])
+table = table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
 print(table)
 
-# 3. Row profiles: the percentage of each row (arrival route) that falls in each column
-rows = pd.crosstab(df["arrival_route"], df["admitted"], normalize="index")
-print((100 * rows).round(1))
+# 3. The risk of infection in each row: the infections divided by the patients of the row
+p1 = table.loc["yes", "yes"] / table.loc["yes"].sum()
+p0 = table.loc["no", "yes"] / table.loc["no"].sum()
+print("Risk with diabetes:", round(p1, 4), "; without diabetes:", round(p0, 4))
 '''
 
-GRAPH = '''# 1. Counts of each arrival route by admission, admitted visits first (the book draws the grouped bars)
-counts = pd.crosstab(df["arrival_route"], df["admitted"]).reindex(columns=["yes", "no"])
-print(counts)
-
-# 2. Row profiles in %, which scale every stacked bar to 100 (the book draws the stacked bars)
-profiles = 100 * pd.crosstab(df["arrival_route"], df["admitted"], normalize="index")
-print(profiles.reindex(columns=["yes", "no"]).round(1))
+RD = '''# 1. The risk difference as a proportion, in percentage points, and per 1,000 patients
+rd = p1 - p0
+print("Risk difference:", round(rd, 4), "=", round(100 * rd, 2), "percentage points =", round(1000 * rd, 1), "per 1,000 patients")
 '''
 
-CV = '''# 1. Expected counts if arrival route and admission were independent, and the chi-square statistic (no continuity correction)
-from scipy.stats import chi2_contingency
+RR = '''# 1. The risk ratio of diabetes and the relative increase in %
+rr = p1 / p0
+print("Risk ratio of diabetes:", round(rr, 3), "; relative increase:", round(100 * (rr - 1), 1), "%")
 
-observed = pd.crosstab(df["arrival_route"], df["admitted"])
-chi2, _, _, expected = chi2_contingency(observed, correction=False)
-print("Expected counts (columns: discharged, admitted):")
-print(expected.round(1))
+# 2. The decolonization bundle: the four cells (infected and not infected, with and without the bundle)
+bundle_table = pd.crosstab(df["bundle"], df["ssi_30d"])
+bundle_table = bundle_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
+a = int(bundle_table.at["yes", "yes"])
+b = int(bundle_table.at["yes", "no"])
+c = int(bundle_table.at["no", "yes"])
+d = int(bundle_table.at["no", "no"])
+print("Cells a, b, c, d:", a, b, c, d)
 
-# 2. Chi-square and Cramer's V for arrival route
-n = len(df)
-print("Arrival route: chi-square", round(chi2, 2), "; Cramer's V", round((chi2 / n) ** 0.5, 3))
-
-# 3. The same for triage level and admission
-levels = pd.crosstab(df["triage_level"], df["admitted"])
-chi2_levels = chi2_contingency(levels, correction=False)[0]
-print("Triage level: chi-square", round(chi2_levels, 1), "; Cramer's V", round((chi2_levels / n) ** 0.5, 3))
+# 3. The risk ratio of the bundle and the relative reduction in %
+bundle_p1 = a / (a + b)
+bundle_p0 = c / (c + d)
+bundle_rr = bundle_p1 / bundle_p0
+print("Risk ratio of the bundle:", round(bundle_rr, 3), "; relative reduction:", round(100 * (1 - bundle_rr), 1), "%")
 '''
 
-PMAP1 = '''# 1. Row profiles of arrival route by triage level, and the share of each triage level in the whole log
-route_level = pd.crosstab(df["arrival_route"], df["triage_level"])
-row_profiles = route_level.div(route_level.sum(axis=1), axis=0)
-column_share = route_level.sum(axis=0) / len(df)
-
-# 2. Chi-square distance between the profiles of walk-in (1) and ambulance (2) visits, and the total inertia (chi-square divided by n)
-difference = row_profiles.loc[1] - row_profiles.loc[2]
-distance = ((difference ** 2 / column_share).sum()) ** 0.5
-chi2_map = chi2_contingency(route_level, correction=False)[0]
-print("Distance between the walk-in and ambulance profiles:", round(distance, 3), "; total inertia:", round(chi2_map / len(df), 5))
+PR = '''# 1. Prevalence in each shift of a cross-sectional snapshot, and the prevalence ratio
+night_prevalence = 80 / 400
+day_prevalence = 40 / 400
+print("Prevalence ratio, night against day:", night_prevalence / day_prevalence)
 '''
 
-PMAP2 = '''# 3. Correspondence analysis by hand: standardized residuals and their singular value decomposition
-import numpy as np
-
-p = route_level.to_numpy(dtype=float) / len(df)
-r = p.sum(axis=1)
-c = p.sum(axis=0)
-expected_share = r[:, None] * c[None, :]
-s = (p - expected_share) / np.sqrt(expected_share)
-u, singular, vt = np.linalg.svd(s, full_matrices=False)
-row_xy = u[:, :2] * singular[:2] / np.sqrt(r[:, None])
-column_xy = vt.T[:, :2] * singular[:2] / np.sqrt(c[:, None])
-
-# 4. The share of the inertia carried by each axis, and the distance between walk-in and ambulance on the map
-axis_share = 100 * singular[:2] ** 2 / (singular ** 2).sum()
-print("Inertia carried by the first and second axes (%):", axis_share.round(1).tolist())
-print("Distance between walk-in and ambulance on the map:", round(np.sqrt(((row_xy[0] - row_xy[1]) ** 2).sum()), 3))
+OR = '''# 1. Risk ratio and odds ratio of diabetes for two outcomes: infection and any complication within 30 days
+for outcome in ["ssi_30d", "complication_30d"]:
+    outcome_table = pd.crosstab(df["diabetes"], df[outcome])
+    outcome_table = outcome_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
+    a = int(outcome_table.at["yes", "yes"])
+    b = int(outcome_table.at["yes", "no"])
+    c = int(outcome_table.at["no", "yes"])
+    d = int(outcome_table.at["no", "no"])
+    exposed_risk = a / (a + b)
+    comparison_risk = c / (c + d)
+    risk_ratio = exposed_risk / comparison_risk
+    odds_ratio = (a * d) / (b * c)
+    print(outcome + ": risk ratio", round(risk_ratio, 3), "; odds ratio", round(odds_ratio, 3))
 '''
 
-GROUP = '''# 1. Age by admission status: count, mean, standard deviation, and median (the book draws the boxplots)
-by_group = df.groupby("admitted")
-print(by_group["age_years"].agg(["count", "mean", "std", "median"]).round(1))
+RATE = '''# 1. First readmissions and follow-up days in each group, and the rate per 1,000 patient-days
+rates = {}
+for group in ["yes", "no"]:
+    part = df.loc[df["diabetes"] == group]
+    events = int(part["readmitted_90d"].eq("yes").sum())
+    days = int(part["followup_days"].sum())
+    rates[group] = events / days
+    print("Diabetes", group + ":", events, "readmissions in", days, "patient-days =", round(1000 * rates[group], 2), "per 1,000 patient-days")
 
-# 2. Heart rate: the three quartiles in each group
-print(by_group["heart_rate"].quantile([0.25, 0.5, 0.75]).round(1))
+# 2. The rate ratio
+print("Rate ratio:", round(rates["yes"] / rates["no"], 3))
 '''
 
-SCAT = '''# 1. Heart rate and temperature in classes (the book draws the scatter plot): the count of each combination
-hr_class = pd.cut(df["heart_rate"], [-np.inf, 80, 100, 120, np.inf], right=False)
-temp_class = pd.cut(df["temp_c"], [-np.inf, 37, 38, 39, np.inf], right=False)
-joint = pd.crosstab(hr_class, temp_class)
-print("Counts by heart-rate class (rows) and temperature class (columns):", joint.to_numpy().tolist())
+NNT = '''# 1. The bundle: the absolute risk reduction and the number needed to treat (the reciprocal, rounded up)
+import math
+
+bundle_arr = bundle_p0 - bundle_p1
+print("Absolute risk reduction:", round(bundle_arr, 4), "; number needed to treat:", math.ceil(1 / bundle_arr))
+
+# 2. A lower-risk scenario: baseline risk of 2%, with the risk ratio of the bundle
+scenario_arr = 0.02 * (1 - bundle_rr)
+print("Number needed to treat at a baseline risk of 2%:", math.ceil(1 / scenario_arr))
+
+# 3. The harm example: 20 against 10 events per 1,000, and the number needed to harm
+harm_increase = 20 / 1000 - 10 / 1000
+print("Number needed to harm:", math.ceil(1 / harm_increase))
 '''
 
-COV = '''# 1. Sample covariance of heart rate and temperature: the first eight visits (hand calculation) and the full month
-first = df.head(8)
-print("Covariance, first eight visits:", round(first["heart_rate"].cov(first["temp_c"]), 2))
-print("Covariance, full month:", round(df["heart_rate"].cov(df["temp_c"]), 2))
+AF = '''# 1. Infections expected among the 600 patients with diabetes at the risk of those without, and the excess
+expected_exposed = 600 * p0
+excess_exposed = 81 - expected_exposed
+print("Expected infections:", round(expected_exposed), "; excess infections:", round(excess_exposed))
+
+# 2. The attributable fraction among the exposed
+af_exposed = (p1 - p0) / p1
+print("Attributable fraction among the exposed:", round(100 * af_exposed, 1), "%")
 '''
 
-PEARSON = '''# 1. Pearson correlation of heart rate and temperature: the first eight visits and the full month
-print("Correlation, first eight visits:", round(first["heart_rate"].corr(first["temp_c"]), 2))
-print("Correlation, full month:", round(df["heart_rate"].corr(df["temp_c"]), 3))
-
-# 2. The correlation matrix of age, heart rate, and temperature
-print(df[["age_years", "heart_rate", "temp_c"]].corr().round(2))
+PAF = '''# 1. The population attributable fraction by the direct comparison and by the formula with the exposure prevalence
+population_risk = 192 / 2400
+exposure_prevalence = 600 / 2400
+paf_direct = (population_risk - p0) / population_risk
+paf_formula = exposure_prevalence * (rr - 1) / (1 + exposure_prevalence * (rr - 1))
+print("Population attributable fraction, direct:", round(100 * paf_direct, 1), "%; by the formula:", round(100 * paf_formula, 1), "%")
 '''
 
-RANK = '''# 1. Pain categories as codes in the order of the scale (only to rank them; the steps are not claimed to be equal)
-pain_code = df["pain"].map({"none": 0, "mild": 1, "moderate": 2, "severe": 3})
-
-# 2. Spearman correlation of triage level with pain: the first eight visits and the full month
-print("Spearman, triage level and pain, first eight visits:", round(first["triage_level"].corr(pain_code.head(8), method="spearman"), 2))
-print("Spearman, triage level and pain, full month:", round(df["triage_level"].corr(pain_code, method="spearman"), 2))
-
-# 3. Spearman correlation of triage level with heart rate
-print("Spearman, triage level and heart rate:", round(df["triage_level"].corr(df["heart_rate"], method="spearman"), 2))
+STRATA = '''# 1. Smoking and infection within each surgery class: the four cells and the risk ratio of the class
+for surgery_class, part in df.groupby("surgery_class", sort=True):
+    class_table = pd.crosstab(part["smoker"], part["ssi_30d"])
+    class_table = class_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
+    a = int(class_table.at["yes", "yes"])
+    b = int(class_table.at["yes", "no"])
+    c = int(class_table.at["no", "yes"])
+    d = int(class_table.at["no", "no"])
+    stratum_rr = (a / (a + b)) / (c / (c + d))
+    print("Class", surgery_class + ": cells", a, b, c, d, "; risk ratio", round(stratum_rr, 2))
 '''
 
-EX2 = '''# 1. Row profiles (%) of admission by pain, in the order of the scale
-order = ["none", "mild", "moderate", "severe"]
-pain = pd.Categorical(df["pain"], categories=order, ordered=True)
-print((100 * pd.crosstab(pain, df["admitted"], normalize="index")).round(1))
+SIMPSON = '''# 1. Two hospitals: crude mortality and mortality with a common case mix (half severe, half mild)
+for name, severe_n, severe_deaths, mild_n, mild_deaths in [
+    ("A", 200, 40, 800, 16),
+    ("B", 800, 120, 200, 2),
+]:
+    crude = (severe_deaths + mild_deaths) / (severe_n + mild_n)
+    common_mix = 0.5 * severe_deaths / severe_n + 0.5 * mild_deaths / mild_n
+    print("Hospital", name + ": crude mortality", round(100 * crude, 1), "%; with a common case mix", round(100 * common_mix, 1), "%")
 '''
 
-EX4 = '''# 1. Chi-square and Cramer's V of pain and of triage level against admission
-n = len(df)
-for col in ["pain", "triage_level"]:
-    chi2 = chi2_contingency(pd.crosstab(df[col], df["admitted"]), correction=False)[0]
-    print(col + ": chi-square", round(chi2, 1), "; Cramer's V", round((chi2 / n) ** 0.5, 3))
+CC = '''# 1. All the cases of infection and four controls per case drawn at random from the patients without infection (seed 7)
+cases = df.loc[df["ssi_30d"] == "yes"]
+noncases = df.loc[df["ssi_30d"] == "no"]
+controls = noncases.sample(n=4 * len(cases), random_state=7)
+case_control = pd.concat([cases, controls], ignore_index=True)
+
+# 2. The table of diabetes and case status in the case-control sample
+cc_table = pd.crosstab(case_control["diabetes"], case_control["ssi_30d"])
+cc_table = cc_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
+a = int(cc_table.at["yes", "yes"])
+b = int(cc_table.at["yes", "no"])
+c = int(cc_table.at["no", "yes"])
+d = int(cc_table.at["no", "no"])
+print("Cells a, b, c, d:", a, b, c, d)
+
+# 3. The odds ratio, and the row fractions (which are not population risks)
+print("Odds ratio:", round(a * d / (b * c), 3))
+print("Row fractions with diabetes and without:", round(a / (a + b), 3), round(c / (c + d), 3))
 '''
 
-EX7 = '''# 1. Temperature by admission status: mean and standard deviation
-temp = df.groupby("admitted")["temp_c"].agg(["mean", "std"]).round(2)
-print(temp)
+EX3 = '''# 1. Infection risk by sex, in %: men and women
+sex_table = pd.crosstab(df["sex"], df["ssi_30d"])
+sex_table = sex_table.reindex(index=["M", "F"], columns=["yes", "no"])
+sex_risks = sex_table["yes"] / sex_table.sum(axis=1)
+print("Risk in men and in women (%):", (100 * sex_risks).round(2).tolist())
 
-# 2. Pain by admission status: counts and percentages of each column
-counts = pd.crosstab(pain, df["admitted"])
-share = (100 * pd.crosstab(pain, df["admitted"], normalize="columns")).round(1)
-for level in order:
-    print("Pain", level + ": admitted", counts.loc[level, "yes"], "(" + str(share.loc[level, "yes"]) + "%); discharged", counts.loc[level, "no"], "(" + str(share.loc[level, "no"]) + "%)")
+# 2. The risk difference between men and women, in percentage points
+print("Risk difference, men minus women:", round(100 * (sex_risks["M"] - sex_risks["F"]), 3), "percentage points")
 '''
 
-EX9 = '''# 1. Waiting time in minutes, and the correlation matrix of age, heart rate, temperature, and waiting time
-df["wait"] = (pd.to_datetime(df["seen_at"]) - pd.to_datetime(df["arrived_at"])).dt.total_seconds() / 60
-print(df[["age_years", "heart_rate", "temp_c", "wait"]].corr().round(2))
+EX7 = '''# 1. First readmissions and follow-up days with and without the bundle
+bundle_rates = {}
+for group in ["yes", "no"]:
+    part = df.loc[df["bundle"] == group]
+    events = int(part["readmitted_90d"].eq("yes").sum())
+    days = int(part["followup_days"].sum())
+    bundle_rates[group] = events / days
+    print("Bundle", group + ":", events, "readmissions in", days, "patient-days")
 
-# 2. Spearman correlation of triage level with waiting time
-print("Spearman, triage level and waiting time:", round(df["triage_level"].corr(df["wait"], method="spearman"), 2))
+# 2. The rate ratio of the bundle
+print("Rate ratio of the bundle:", round(bundle_rates["yes"] / bundle_rates["no"], 3))
 '''
 
-EX11 = '''# 1. Temperature in Fahrenheit, and the covariance and correlation of heart rate with each unit
-temp_f = 1.8 * df["temp_c"] + 32
-print("Covariance, Celsius:", round(df["heart_rate"].cov(df["temp_c"]), 2), "; Fahrenheit:", round(df["heart_rate"].cov(temp_f), 2))
-print("Correlation, Celsius:", round(df["heart_rate"].corr(df["temp_c"]), 3), "; Fahrenheit:", round(df["heart_rate"].corr(temp_f), 3))
+EX12 = '''# 1. The risk ratio of diabetes within each surgery class
+for surgery_class, part in df.groupby("surgery_class", sort=True):
+    tab = pd.crosstab(part["diabetes"], part["ssi_30d"])
+    risks = tab["yes"] / tab.sum(axis=1)
+    print("Class", surgery_class + ": risk ratio of diabetes", round(risks["yes"] / risks["no"], 3))
+
+# 2. The percentage of clean operations among patients with and without diabetes
+for group in ["yes", "no"]:
+    part = df.loc[df["diabetes"] == group]
+    print("Diabetes", group + ": clean operations", round(100 * part["surgery_class"].eq("clean").mean(), 1), "%")
 '''
 
-EX13 = '''# 1. Distance between the profiles of transfer (3) and walk-in (1) visits by triage level
-route_level = pd.crosstab(df["arrival_route"], df["triage_level"])
-profiles = route_level.div(route_level.sum(axis=1), axis=0)
-column_share = route_level.sum(axis=0) / len(df)
-difference = profiles.loc[3] - profiles.loc[1]
-print("Distance between the transfer and walk-in profiles:", round(((difference ** 2 / column_share).sum()) ** 0.5, 3))
-'''
+EX14 = '''# 1. All the cases and two controls per case, drawn at random from the patients without infection (seed 7)
+cases = df.loc[df["ssi_30d"] == "yes"]
+noncases = df.loc[df["ssi_30d"] == "no"]
+controls = noncases.sample(n=2 * len(cases), random_state=7)
+selected = pd.concat([cases, controls], ignore_index=True)
 
-EX14 = '''# 1. Joint classes of heart rate and temperature
-hr_class = pd.cut(df["heart_rate"], [-np.inf, 80, 100, 120, np.inf], right=False)
-temp_class = pd.cut(df["temp_c"], [-np.inf, 37, 38, 39, np.inf], right=False)
-joint = pd.crosstab(hr_class, temp_class)
-print("Counts:", joint.to_numpy().tolist())
+# 2. The table of diabetes and case status
+tab = pd.crosstab(selected["diabetes"], selected["ssi_30d"])
+a = int(tab.at["yes", "yes"])
+b = int(tab.at["yes", "no"])
+c = int(tab.at["no", "yes"])
+d = int(tab.at["no", "no"])
+print("Cells a, b, c, d:", a, b, c, d)
 
-# 2. The share of each heart-rate class with a temperature of 38 or more (%)
-print("Share with temperature of 38 or more, by heart-rate class (%):", (100 * joint.iloc[:, 2:].sum(axis=1) / joint.sum(axis=1)).round(1).tolist())
+# 3. The odds ratio and the row fractions
+print("Odds ratio:", round(a * d / (b * c), 3))
+print("Row fractions with diabetes and without:", round(a / (a + b), 3), round(c / (c + d), 3))
 '''
 
 
@@ -251,24 +301,29 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("5.2", "The contingency table", "A tabela de contingência", "How does admission differ across the arrival routes?", "Como a internação difere entre as vias de chegada?")
-    cell(CT)
-    sec("5.3", "Graphs for two qualitative variables", "Gráficos para duas variáveis qualitativas", "How can the two variables be shown together?", "Como as duas variáveis podem ser mostradas juntas?")
-    cell(GRAPH)
-    sec("5.5", "Phi and Cramér's V", "Phi e V de Cramér", "How strong is the association, on a scale from 0 to 1?", "Quão forte é a associação, em uma escala de 0 a 1?")
-    cell(CV)
-    sec("5.6", "Perceptual maps and correspondence analysis", "Mapas perceptuais e análise de correspondência", "How can a table with many categories be drawn as a map?", "Como uma tabela com muitas categorias pode ser desenhada como um mapa?")
-    cell(PMAP1)
-    cell(PMAP2)
-    sec("5.7", "A quantitative variable described by group", "Uma variável quantitativa descrita por grupo", "How do age and heart rate differ between admitted and discharged visits?", "Como idade e frequência cardíaca diferem entre atendimentos com internação e com alta?")
-    cell(GROUP)
-    sec("5.8", "The scatter plot", "O diagrama de dispersão", "How do heart rate and temperature move together?", "Como frequência cardíaca e temperatura se movem juntas?")
-    cell(SCAT)
-    sec("5.9", "Covariance", "Covariância", "Do heart rate and temperature rise together, and by how much?", "Frequência cardíaca e temperatura sobem juntas, e quanto?")
-    cell(COV)
-    sec("5.10", "Pearson's correlation coefficient", "Coeficiente de correlação de Pearson", "How strong is the linear association, free of the units?", "Quão forte é a associação linear, livre das unidades?")
-    cell(PEARSON)
-    sec("5.11", "Rank correlation for ordered variables", "Correlação de postos para variáveis ordenadas", "How are two ordered variables related?", "Como duas variáveis ordenadas se relacionam?")
-    cell(RANK)
-    exs = [(2, "", EX2), (4, "", EX4), (7, "", EX7), (9, "", EX9), (11, "", EX11), (13, "", EX13), (14, "", EX14)]
+    sec("6.2", "The two-by-two table", "A tabela dois por dois", "What fraction of the patients with and without diabetes had an infection?", "Que fração dos pacientes com e sem diabetes teve infecção?")
+    cell(TABLE)
+    sec("6.4", "Risk difference", "Diferença de riscos", "By how much does diabetes raise the risk of infection, in absolute terms?", "Em quanto o diabetes eleva o risco de infecção, em termos absolutos?")
+    cell(RD)
+    sec("6.5", "Risk ratio", "Razão de riscos", "How many times higher is the risk, and what does the bundle do to it?", "Quantas vezes maior é o risco, e o que o pacote faz com ele?")
+    cell(RR)
+    sec("6.6", "Prevalence ratio", "Razão de prevalências", "In a cross-sectional study, how do the prevalences compare?", "Em um estudo transversal, como se comparam as prevalências?")
+    cell(PR)
+    sec("6.7", "Odds ratio", "Razão de chances", "How do the odds compare, and when do they differ from the risks?", "Como se comparam as chances, e quando elas diferem dos riscos?")
+    cell(OR)
+    sec("6.8", "Rate ratio", "Razão de taxas", "How do the readmission rates compare over the follow-up time?", "Como se comparam as taxas de reinternação ao longo do seguimento?")
+    cell(RATE)
+    sec("6.9", "Number needed to treat and number needed to harm", "Número necessário para tratar e número necessário para causar dano", "How many patients must be treated to prevent one infection?", "Quantos pacientes precisam ser tratados para evitar uma infecção?")
+    cell(NNT)
+    sec("6.10", "Attributable fraction among the exposed", "Fração atribuível entre os expostos", "What fraction of the infections among the exposed is attributable to diabetes?", "Que fração das infecções entre os expostos é atribuível ao diabetes?")
+    cell(AF)
+    sec("6.11", "Population attributable fraction", "Fração atribuível populacional", "What fraction of all the infections is attributable to diabetes?", "Que fração de todas as infecções é atribuível ao diabetes?")
+    cell(PAF)
+    sec("6.12", "Stratification and confounding", "Estratificação e confusão", "How does the association of smoking and infection behave within each surgery class?", "Como a associação entre tabagismo e infecção se comporta dentro de cada classe de cirurgia?")
+    cell(STRATA)
+    sec("6.13", "Simpson's paradox", "Paradoxo de Simpson", "Can a crude comparison reverse when the case mix is equalized?", "Uma comparação bruta pode se inverter quando a mistura de casos é igualada?")
+    cell(SIMPSON)
+    sec("6.14", "What a case-control study can estimate", "O que um estudo de caso-controle pode estimar", "What can a case-control study estimate?", "O que um estudo de caso-controle pode estimar?")
+    cell(CC)
+    exs = [(3, "", EX3), (7, "", EX7), (12, "", EX12), (14, "", EX14)]
     return S, [(k, title, code(block)) for k, title, block in exs]

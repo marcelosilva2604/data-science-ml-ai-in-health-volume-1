@@ -1,82 +1,62 @@
-"""Generate the Chapter 5 tables: a synthetic municipality of 200,000 inhabitants in 2025.
-
-data/surveillance.csv: 1,000 residents with the disease under surveillance (one row per case). data/diabetes_cohort.csv: 1,200 adults followed
-for incidence (one row per person: entry, exit, diagnosis). data/mortality.csv: deaths and population by age group in town A and in town B.
-The other teaching counts of the chapter (vaccination, hospital) are stated in the text. All figures are synthetic and constructed for teaching;
-none describes a real place. Seeds 5 and 51. Run: python generate_data.py
+"""Generate the synthetic March 2026 triage log (seed 60, day seeds 101-131).
+The variables follow Chapter 3. These are newly generated visits, not copies
+of its March 9 records. No length-of-stay variable is generated.
 """
-import random
-from datetime import date, timedelta
+import csv, json, random
+from datetime import datetime, timedelta
 from pathlib import Path
-import pandas as pd
 
-rng = random.Random(5)
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+FIELDS = ["visit_id", "date", "arrived_at", "seen_at", "arrival_route", "sex", "age_years",
+          "triage_level", "pain", "temp_c", "heart_rate", "prior_visits", "admitted"]
+PAIN = ["none", "mild", "moderate", "severe"]
 
-# --- population by age group (mid-year estimate), two districts
-AGE = ["0-4", "5-14", "15-29", "30-44", "45-59", "60-74", "75+"]
-pop_share = [0.062, 0.135, 0.235, 0.225, 0.180, 0.118, 0.045]
-population = {a: round(200_000 * s) for a, s in zip(AGE, pop_share)}
-population["0-4"] += 200_000 - sum(population.values())  # exact total
-birth_cohort = 2_400            # children who turned one year old during 2025 (target for the 12-month vaccine)
-doses_given = 2_496             # DTP doses (all dose numbers) recorded by the program in 2025, includes children from outside and duplicates
-children_3_doses, children_2_doses = 600, 200     # resident children with exactly 3 and exactly 2 doses (the rest have 1; 3*600+2*200+97 = 2,297 valid doses)
-doses_outside = 138             # residents of neighboring towns vaccinated here
-doses_duplicate = 61            # second entries for the same child
-survey_n, survey_vaccinated = 420, 98   # DTP3 coverage survey (equal-probability sample), 12-23 months, card or recall
+def pick(rng, values, weights):
+    return rng.choices(values, weights=weights, k=1)[0]
 
-# --- surveillance: one disease, 2025, line list
-cases = []
-month_w = [22, 30, 41, 36, 18, 8, 4, 3, 3, 5, 9, 14]
-for i in range(1, 1_001):
-    age = rng.choices(AGE, weights=[5, 12, 24, 22, 18, 13, 6])[0]
-    month = rng.choices(range(1, 13), weights=month_w)[0]
-    hosp = rng.random() < 0.09
-    died = hosp and rng.random() < {"75+": .25, "60-74": .12}.get(age, .03)
-    cases.append({"case_id": f"S{i:04d}", "month": month, "age_group": age,
-                  "district": rng.choices(["north", "south"], weights=[55, 45])[0],
-                  "hospitalized": hosp, "died": died})
-cases = pd.DataFrame(cases)
-# prevalence survey on 1 July: households, chronic condition (hypertension), adults 30+
-prev_survey = {"adults_examined": 1_500, "hypertensive": 447}
-# cohort for incidence: 1,200 adults 45+ without diabetes followed in primary care, person-years and new cases
-cohort = {"n": 1_200, "new_cases": 31, "at_risk_start": 1_200, "lost": 96}
-# outbreak: school, 480 pupils, 96 ill after lunch; households of 50 primary cases, 168 contacts, 39 secondary
-outbreak = {"exposed": 480, "ill": 96, "primary": 50, "contacts": 168, "secondary": 39}
-# deaths 2025 by age group (all causes) and by the disease
-deaths_all = {"0-4": 18, "5-14": 6, "15-29": 41, "30-44": 78, "45-59": 196, "60-74": 402, "75+": 771}
-# the same deaths in A by sex (teaching count; no random draw, so the tables below are unchanged)
-deaths_by_sex = {"men": 812, "women": 700}
-assert sum(deaths_by_sex.values()) == sum(deaths_all.values())
-# comparison town B: 150,000 inhabitants, older
-pop_b = {"0-4": 6_000, "5-14": 13_500, "15-29": 27_000, "30-44": 30_000, "45-59": 30_000, "60-74": 27_000, "75+": 16_500}
-deaths_b = {"0-4": 15, "5-14": 6, "15-29": 33, "30-44": 68, "45-59": 187, "60-74": 486, "75+": 1_064}
-# hospital: 300 beds, 2025
-hospital = {"beds": 300, "days": 365, "occupied_bed_days": 91_980, "discharges_and_deaths": 12_264}
+def make_day(day, seed, n):
+    rng = random.Random(seed)
+    start = datetime(2026, 3, day, 0, 0)
+    minutes = sorted(rng.randrange(0, 24 * 60) for _ in range(n))
+    rows = []
+    for minute in minutes:
+        level = pick(rng, [1, 2, 3, 4, 5], [2, 12, 40, 34, 12])
+        route = pick(rng, [1, 2, 3], {1: [20, 70, 10], 2: [45, 45, 10]}.get(level, [80, 12, 8]))
+        age = min(95, max(18, int(rng.gauss(52, 19))))
+        fever = rng.random() < (0.30 if level <= 3 else 0.12)
+        temp = round(rng.uniform(38.0, 40.2) if fever else rng.uniform(36.0, 37.6), 1)
+        hr = int(rng.gauss(84 + (14 if fever else 0) + (6 - level) * 3, 12))
+        pain = pick(rng, PAIN, [15, 30, 35, 20] if level <= 3 else [30, 40, 22, 8])
+        prior = pick(rng, [0, 1, 2, 3, 4, 5, 6], [45, 25, 13, 8, 5, 3, 1])
+        low, high = {1: (0, 5), 2: (5, 25), 3: (20, 95), 4: (40, 180), 5: (60, 240)}[level]
+        arrived = start + timedelta(minutes=minute)
+        seen = arrived + timedelta(minutes=rng.randint(low, high))
+        # admission depends on level and rises with age
+        p_adm = {1: .95, 2: .60, 3: .28, 4: .07, 5: .02}[level] * (1.35 if age >= 65 else 1.0)
+        admitted = rng.random() < min(p_adm, .98)
+        rows.append({"date": start.date().isoformat(),
+                     "arrived_at": arrived.isoformat(timespec="minutes"),
+                     "seen_at": seen.isoformat(timespec="minutes"),
+                     "arrival_route": route, "sex": pick(rng, ["F", "M"], [52, 48]),
+                     "age_years": age, "triage_level": level, "pain": pain,
+                     "temp_c": f"{temp:.1f}", "heart_rate": hr,
+                     "prior_visits": prior, "admitted": "yes" if admitted else "no"})
+    return rows
 
-def generate(output_dir=None):
-    output_dir = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parent / "data"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    cases.to_csv(output_dir / "surveillance.csv", index=False)
-    # A separate stream keeps surveillance and follow-up independently reproducible.
-    followup_rng = random.Random(51)
-    diagnosed_ids = set(followup_rng.sample(range(1, 1201), 31))
-    eligible = [i for i in range(1, 1201) if i not in diagnosed_ids]
-    lost_ids = set(followup_rng.sample(eligible, 96))
-    start, end = date(2025, 1, 1), date(2026, 1, 1)
-    records = []
-    for i in range(1, 1201):
-        reason = "diagnosis" if i in diagnosed_ids else "lost" if i in lost_ids else "year_end"
-        exit_date = start + timedelta(days=followup_rng.randint(20, 364)) if reason != "year_end" else end
-        records.append({"person_id": f"D{i:04d}", "entered": start.isoformat(),
-                        "exited": exit_date.isoformat(), "diagnosed": i in diagnosed_ids,
-                        "exit_reason": reason})
-    pd.DataFrame(records).to_csv(output_dir / "diabetes_cohort.csv", index=False)
-    pd.DataFrame({"age_group": AGE, "population_a": [population[a] for a in AGE],
-                  "deaths_a": [deaths_all[a] for a in AGE],
-                  "population_b": [pop_b[a] for a in AGE], "deaths_b": [deaths_b[a] for a in AGE]}
-                 ).to_csv(output_dir / "mortality.csv", index=False)
-
+def make_month():
+    rows = []
+    rng = random.Random(60)
+    for day in range(1, 32):
+        n = rng.randint(30, 50) if day % 7 in (0, 6) else rng.randint(36, 46)
+        rows += make_day(day, seed=100 + day, n=n)
+    for i, r in enumerate(rows, 1):
+        r["visit_id"] = f"M{i:04d}"
+    return [{k: r[k] for k in FIELDS} for r in rows]
 
 if __name__ == "__main__":
-    generate()
-    print("surveillance.csv, diabetes_cohort.csv, and mortality.csv written")
+    DATA.mkdir(exist_ok=True)
+    rows = make_month()
+    with open(DATA / "triage_month.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader(); w.writerows(rows)
+    print(len(rows), "visits")

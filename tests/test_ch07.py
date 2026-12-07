@@ -1,38 +1,41 @@
-"""Check the key numbers quoted in the Chapter 6 text against the data. Run: python tests/test_ch07.py"""
+"""Check the key numbers quoted in the Chapter 7 text against the data. Run: python tests/test_ch07.py"""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-df = pd.read_csv(ROOT / "chapters/ch07/data/surgery_cohort.csv")
-t = pd.crosstab(df["diabetes"], df["ssi_30d"]).reindex(index=["yes", "no"], columns=["yes", "no"])
-p1, p0 = t.loc["yes", "yes"] / t.loc["yes"].sum(), t.loc["no", "yes"] / t.loc["no"].sum()
-b = pd.crosstab(df["bundle"], df["ssi_30d"]).reindex(index=["yes", "no"], columns=["yes", "no"])
+D = ROOT / "chapters/ch07/data"
+df = pd.read_csv(D / "population.csv", keep_default_na=False)
+hosp = pd.read_csv(D / "hospitals.csv", keep_default_na=False)
+g = pd.read_csv(D / "glucose_pairs.csv")
+adopt = {r.hospital: (int(r.bundle_adoption_month) if r.bundle_adoption_month else 99) for r in hosp.itertuples()}
+cohort = df[df["month"] >= df["hospital"].map(adopt)]
+t = pd.crosstab(cohort["bundle"], cohort["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+diff = g["glucose_meter"] - g["glucose_lab"]
 checks = {
-    "rows": (len(df), 2400),
-    "diabetes table": (t.to_numpy().tolist(), [[81, 519], [111, 1689]]),
-    "risks": ((round(p1, 4), round(p0, 4), round(p1 / p0, 3)), (0.135, 0.0617, 2.189)),
-    "odds ratio": (round((81 * 1689) / (519 * 111), 3), 2.375),
-    "bundle table": (b.to_numpy().tolist(), [[67, 1147], [125, 1061]]),
-    "bundle risks": ((round(67 / 1214, 4), round(125 / 1186, 4)), (0.0552, 0.1054)),
-    "readmissions": ((int(df.loc[df["diabetes"] == "yes", "readmitted_90d"].eq("yes").sum()), int(df.loc[df["diabetes"] == "yes", "followup_days"].sum())), (153, 40615)),
+    "population": ((len(df), round((df["ssi_30d"] == "yes").mean(), 4)), (24000, 0.1011)),
+    "cohort": ((len(cohort), t.to_numpy().tolist()), (8240, [[444, 5463], [232, 2101]])),
+    "risk ratio": (round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2), 0.76),
+    "complete follow-up": (int((cohort["followup_complete"] == "yes").sum()), 7736),
+    "blank fields": (int((cohort["bundle_recorded"] == "").sum()), 745),
+    "glucose": ((round(diff.mean(), 1), round(diff.std(), 1)), (6.6, 8.7)),
 }
 
 
-def same(a, c):
+def same(a, b):
     try:
-        return bool(np.allclose(np.array(a, dtype=float), np.array(c, dtype=float)))
+        return bool(np.allclose(np.array(a, dtype=float), np.array(b, dtype=float)))
     except (TypeError, ValueError):
-        return a == c
+        return a == b
 
 
 bad = {k: v for k, v in checks.items() if not same(v[0], v[1])}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["81", "519", "111", "1689", "0.135", "0.0617", "0.0733", "7.33", "73.3", "2.189", "118.9", "67 1147 125 1061", "0.524", "47.6", "2.0", "2.375", "1.847", "2.882", "153", "40615", "3.77", "253", "136144", "1.86", "2.027", "0.0502", "20", "105", "100", "37", "44", "54.3", "22.9", "32 570 10 458", "2.49", "29 128 121 1052", "1.79", "5.6", "11.0", "12.2", "8.0", "81 179 111 589", "2.401", "0.312", "0.159", "7.53", "8.48", "-0.953", "192", "90760", "214", "85999", "0.85", "2.129", "2.158", "43.2", "45.1", "81 98 111 286", "2.13", "0.453", "0.28"]
-for name in ("ch07_association_and_impact_en.ipynb", "ch07_associacao_e_impacto_pt.ipynb"):
+expected = ["24000", "0.1011", "H04", "21", "26.2", "9.8", "0.72", "8240", "444 5463 232 2101", "0.76", "0.36", "0.45", "0.49", "0.44", "7736", "406 5185 152 1993", "1.02", "0.345", "0.086", "676", "444 969 232 383", "444 337 232 1015", "5.76", "745", "0.126", "0.81", "2.06", "1.81", "16232", "1557", "5854", "0.8", "1721", "1009", "703", "20567", "0.929", "0.808", "0.63", "0.863", "0.971", "0.96", "6.6", "8.7", "-10.5", "23.6", "0.35", "2.52", "1.18", "0.99", "0.79", "0.83", "0.61", "0.85", "0.54", "0.74", "7988", "0.89", "46.6", "29.5", "63.6"]
+for name in ("ch07_observational_designs_en.ipynb", "ch07_delineamentos_observacionais_pt.ipynb"):
     path = ROOT / "chapters/ch07" / name
     if not path.exists():
         continue

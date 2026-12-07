@@ -1,59 +1,82 @@
-"""Build the Chapter 9 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 10 companion notebook (one language per repository, see tools/LANG).
 
-Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
-section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
+Companion, not the book: code, data, figure, and numeric results only. Definitions, derivations,
+and explanations stay in the book. Code blocks come from tools/ch10_blocks.json.
 Run from the repository root:  python tools/build_ch10_notebook.py
 """
+import json
 from pathlib import Path
 import sys
 import nbformat as nbf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ch10_solutions import SOL
-from ch10_cells import cells as all_cells
+from ch10_cells import cells as all_cells, PLOTCELL
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "chapters" / "ch10"
-FILES = {"en": "ch10_experimental_designs_en.ipynb", "pt": "ch10_delineamentos_experimentais_pt.ipynb"}
+FILES = {"en": "ch10_probability_en.ipynb", "pt": "ch10_probabilidade_pt.ipynb"}
+BLOCKS = json.loads((Path(__file__).resolve().parent / "ch10_blocks.json").read_text())
 
 HEAD = {
- "en": """# Chapter 9 · Experimental and Quasi-Experimental Designs in Health: companion notebook
+ "en": """# Chapter 10 · Probability: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only; they have no correlation with the real world.
 
-**Part A** follows the chapter's case, the record of a hypertension service with ten outpatient clinics, through the director's seven questions. **Part B** gives the written solution of every chapter exercise (statements are in the book) and, for the exercises whose solution needs a calculation, its code and result. Run the cells in order.
+**Part A** follows the chapter's case, the delivery register of a public maternity unit, through the committee's six questions. **Part B** gives the written solution of every chapter exercise (statements are in the book) and, for the exercises whose solution needs a calculation, its code and result. Run the cells in order.
 
 ## Part A. The case
 
-**Data.** `data/clinic_patients.csv`: 6,744 rows, one per adult starting treatment over 24 months, and ten columns: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w`. Each cell carries the number of the book's section (9.1, 9.2, ...), so you can follow the chapter and the notebook side by side.""",
- "pt": """# Capítulo 9 · Delineamentos experimentais e quase-experimentais em saúde: caderno complementar
+**Data.** `data/deliveries.csv`: 5,000 rows, one per delivery, and four columns: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (yes/no). Each cell carries the number of the book's section (10.1, 10.2, ...), so you can follow the chapter and the notebook side by side.""",
+ "pt": """# Capítulo 10 · Probabilidade: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática; não possuem correlação com o mundo real.
 
-A **Parte A** percorre o caso do capítulo, o registro de um serviço de hipertensão com dez ambulatórios, pelas sete perguntas do diretor. A **Parte B** traz a solução escrita de cada exercício do capítulo (os enunciados estão no livro) e, nos exercícios cuja solução exige cálculo, o código e o resultado. Execute as células em ordem. As saídas do código usam ponto decimal.
+A **Parte A** percorre o caso do capítulo, o registro de partos de uma maternidade pública, pelas seis perguntas do comitê. A **Parte B** traz a solução escrita de cada exercício do capítulo (os enunciados estão no livro) e, nos exercícios cuja solução exige cálculo, o código e o resultado. Execute as células em ordem. As saídas do código usam ponto decimal.
 
 ## Parte A. O caso
 
-**Dados.** `data/clinic_patients.csv`: 6.744 linhas, uma por adulto que iniciou o tratamento ao longo de 24 meses, e dez colunas: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w` (sim/não escritos `yes`/`no`). Cada célula leva o número da seção do livro (9.1, 9.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
-FOOT = {"en": "---\n*Synthetic data (seed 33, `generate_data.py`). Teaching values only; nothing here is a clinical recommendation or an estimate for a real service.*",
-        "pt": "---\n*Dados sintéticos (semente 33, `generate_data.py`). Valores apenas didáticos; nada aqui é recomendação clínica nem estimativa para um serviço real.*"}
+**Dados.** `data/deliveries.csv`: 5.000 linhas, uma por parto, e quatro colunas: `delivery_id`, `cesarean`, `hemorrhage`, `infection` (sim/não, escritos `yes`/`no`). Cada célula leva o número da seção do livro (10.1, 10.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
+Q = {
+ "en": ["Q1. What fraction of deliveries were cesarean, and what fraction had a hemorrhage?",
+        "Q2. How many mothers had a hemorrhage or an infection?",
+        "Q3. Is infection more frequent after a cesarean?",
+        "Q4. Do hemorrhage and infection come together or independently?",
+        "Q5. Among the mothers with infection, what fraction had a cesarean?",
+        "Q6. In how many ways can 20 charts be chosen, and how likely is the sample to include an infection?"],
+ "pt": ["P1. Que fração dos partos foi cesárea e que fração teve hemorragia?",
+        "P2. Quantas mães tiveram hemorragia ou infecção?",
+        "P3. A infecção é mais frequente após cesárea?",
+        "P4. Hemorragia e infecção vêm juntas ou de modo independente?",
+        "P5. Entre as mães com infecção, que fração teve cesárea?",
+        "P6. De quantas maneiras se escolhem 20 prontuários e qual a chance de a amostra incluir uma infecção?"]}
+AXES = {"en": ("Deliveries included so far (log scale)", "Fraction cesarean"),
+        "pt": ("Partos incluídos até então (escala log)", "Fração de cesáreas")}
+FOOT = {"en": "---\n*Synthetic data (seed 11, `generate_data.py`). Teaching values only; nothing here is a clinical recommendation or an estimate for a real unit.*",
+        "pt": "---\n*Dados sintéticos (semente 11, `generate_data.py`). Valores apenas didáticos; nada aqui é recomendação clínica nem estimativa para uma unidade real.*"}
 
 
 def build(lang):
+    i = 0 if lang == "en" else 1
     cells = []
     md = lambda s: cells.append(nbf.v4.new_markdown_cell(s.strip("\n")))
     code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip("\n")))
     md(HEAD[lang])
     part_a, exs = all_cells(lang)
     for kind, text in part_a:
-        (md if kind == "md" else code)(text)
+        if kind == "md":
+            md(text)
+        elif kind == "code":
+            code(text)
+        else:
+            code(PLOTCELL[lang])
     md("## Part B. Exercise solutions" if lang == "en" else "## Parte B. Soluções dos exercícios")
-    code_of = {k: block for k, title, block in exs}
+    code_of = {k: block for k, (title, block) in enumerate(exs, start=1)}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 9.10 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 10.9 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

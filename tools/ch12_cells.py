@@ -1,138 +1,101 @@
-"""All code cells of the Chapter 11 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
 through the TR table (exact substrings, longest first)."""
 
 TR = [
- ("# 5. Days within one standard deviation of the mean (5 to 10 calls) and days with more than 13 calls", "# 5. Dias a menos de um desvio padrão da média (5 a 10 ligações) e dias com mais de 13 ligações"),
- ("Days with 5 to 10 calls:", "Dias com 5 a 10 ligações:"), ("; days with more than 13 calls:", "; dias com mais de 13 ligações:"),
- ("; statistic / 89:", "; estatística / 89:"),
- ("# 5. A fire: chance of 30 or more calls in the hour, under the Poisson model", "# 5. Um incêndio: chance de 30 ou mais ligações na hora, pelo modelo de Poisson"),
- ("; about one in", "; cerca de uma em"), ('"billion"', '"bilhão"'),
- ("Variance of one call:", "Variância de uma ligação:"),
- ("; third quarter hour:", "; terceiro quarto de hora:"),
- ("# 4. If the calls arrived without interruption between hours (rate of the 90 days)", "# 4. Se as ligações chegassem sem interrupção entre as horas (taxa dos 90 dias)"),
- ("Mean gap at the hourly rate:", "Distância média pela taxa horária:"), ("s; three gaps:", "s; três distâncias:"), ("s; standard deviation of three gaps, model:", "s; desvio padrão de três distâncias, modelo:"), ("; triples in the record:", "; trios no registro:"),
- ("# 4. Waits of 240 seconds or more, and of more than 420 seconds (outside the density figure)", "# 4. Esperas de 240 segundos ou mais e de mais de 420 segundos (fora da figura da densidade)"),
- ("240 s or more:", "240 s ou mais:"), ("; more than 420 s:", "; mais de 420 s:"),
- ("# 1. Read the record: one row is one call", "# 1. Ler o registro: cada linha é uma ligação"),
+ ("# 1. Read the file: one row is one enrolled child (dmft is known in real life only after the examination)", "# 1. Ler o arquivo: cada linha é uma criança matriculada (o dmft só é conhecido, na vida real, depois do exame)"),
  ("# 2. Count rows and columns", "# 2. Contar linhas e colunas"),
- ("The record has", "O registro tem"), ("rows (one per call) and", "linhas (uma por ligação) e"), ("columns.", "colunas."),
+ ("The list has", "A lista tem"), ("rows (one per child) and", "linhas (uma por criança) e"), ("columns.", "colunas."),
  ("# The first five rows", "# As cinco primeiras linhas"),
- # 11.2
- ("# 1. Calls between 18:00 and 18:59 on each of the 90 days (a day without a call counts as 0)", "# 1. Ligações entre 18:00 e 18:59 em cada um dos 90 dias (um dia sem ligação conta como 0)"),
- ("# 2. How many days had each count", "# 2. Quantos dias tiveram cada contagem"),
- ('"days"', '"dias"'),
- ("# 3. Expected value, variance, and standard deviation (the book divides by 90 days)", "# 3. Valor esperado, variância e desvio padrão (o livro divide por 90 dias)"),
- ("Mean:", "Média:"), ("; variance:", "; variância:"), ("; standard deviation:", "; desvio padrão:"),
- ("; standard deviation", "; desvio padrão"),
- ("Range:", "Variação:"), ("; range:", "; variação:"), ('"to"', '"a"'),
- ("# 4. The hour 19:00-19:59 and the sum of the two means", "# 4. A hora de 19:00 a 19:59 e a soma das duas médias"),
- ("Mean of 19:00-19:59:", "Média de 19:00 a 19:59:"), ("; sum of the two means:", "; soma das duas médias:"), ("; mean of the daily totals:", "; média dos totais diários:"),
- # 11.3
- ("# 1. Poisson probability of exactly 7 calls, with the mean of the 90 days", "# 1. Probabilidade de Poisson de exatamente 7 ligações, com a média dos 90 dias"),
- ("; expected days:", "; dias esperados:"), ("; observed days:", "; dias observados:"),
- ("# 2. Cumulative distribution function and the rush of 14 or more calls", "# 2. Função de distribuição acumulada e o pico de 14 ou mais ligações"),
- ("# 3. Days with 14 or more calls: expected and observed", "# 3. Dias com 14 ou mais ligações: esperados e observados"),
- ("Days with 14 or more calls: expected", "Dias com 14 ou mais ligações: esperados"), ("; observed", "; observados"),
- ("# 4. Is the variance close to the mean? Ratio and dispersion test (chi-square, 89 degrees of freedom)", "# 4. A variância é próxima da média? Razão e teste de dispersão (qui-quadrado, 89 graus de liberdade)"),
- ("Variance / mean:", "Variância / média:"), ("; statistic:", "; estatística:"),
- # 11.4
- ("# 1. Fraction of calls with an ambulance", "# 1. Fração de ligações com ambulância"),
- ("Ambulance sent for", "Ambulância enviada para"), ('"of", len(df), "calls ="', '"de", len(df), "ligações ="'),
- ('"of", len(w), "="', '"de", len(w), "="'), ('"of 90 ="', '"de 90 ="'), ('"of", len(blocks), "="', '"de", len(blocks), "="'),
- ("# 2. Mean, variance, and standard deviation for 12 calls", "# 2. Média, variância e desvio padrão para 12 ligações"),
- ("# 3. Four ambulances free: more than four ambulance calls among 12", "# 3. Quatro ambulâncias livres: mais de quatro ligações com ambulância entre 12"),
- ("# 4. Check with blocks of 12 consecutive calls", "# 4. Conferência com blocos de 12 ligações consecutivas"),
- ("Blocks:", "Blocos:"), ("; with 5 or more:", "; com 5 ou mais:"), ("; the model expects about", "; o modelo espera cerca de"),
- # 11.5
- ("# 1. Day 1: calls and ambulance calls", "# 1. Dia 1: ligações e ligações com ambulância"),
- ("Day 1:", "Dia 1:"), ("calls,", "ligações,"), ("with an ambulance", "com ambulância"),
- ("# 2. One audit in detail: 10 recordings drawn at random, without replacement", "# 2. Uma auditoria em detalhe: 10 gravações sorteadas, sem reposição"),
- ("Ambulance calls among the 10 recordings:", "Ligações com ambulância entre as 10 gravações:"),
- ("# 3. Four more audits: each draw gives a different list of calls", "# 3. Mais quatro auditorias: cada sorteio dá uma lista diferente de ligações"),
- ("Audit", "Auditoria"), ("- ambulance sent:", "- ambulância enviada:"), ("- ambulance calls:", "- ligações com ambulância:"),
- ("# 4. Expected number and hypergeometric probabilities for 10 recordings", "# 4. Número esperado e probabilidades hipergeométricas para 10 gravações"),
- ("Expected ambulance calls among the 10:", "Ligações com ambulância esperadas entre as 10:"),
- ("# 5. The binomial with the same fraction, for comparison", "# 5. A binomial com a mesma fração, para comparação"),
- ("Binomial P(X = 0):", "Binomial P(X = 0):"), ("Variance: hypergeometric", "Variância: hipergeométrica"), ("; binomial", "; binomial"),
- ("# 6. Ten thousand audits: share of audits with each count, against the formula", "# 6. Dez mil auditorias: fração de auditorias com cada contagem, contra a fórmula"),
- ("x =", "x ="), ("; share of audits:", "; fração das auditorias:"), ("; formula:", "; fórmula:"),
- # 11.6
- ("# 1. Summary of the waits", "# 1. Resumo das esperas"),
- ("; median:", "; mediana:"), ("; longest:", "; maior:"),
- ("# 2. Fractions of calls answered within 60, 120, and 240 seconds", "# 2. Frações de ligações atendidas em até 60, 120 e 240 segundos"),
- ("Waited 60 s or less:", "Esperaram 60 s ou menos:"), ("; 120 s or less:", "; 120 s ou menos:"), ("; 240 s or less:", "; 240 s ou menos:"),
- ("# 3. Waits of more than 240 seconds", "# 3. Esperas de mais de 240 segundos"),
- ("More than 240 s:", "Mais de 240 s:"),
- # 11.7
- ("# 1. Normal model on the raw seconds", "# 1. Modelo normal sobre os segundos brutos"),
- ("Normal model: P(X < 0) =", "Modelo normal: P(X < 0) ="), ("; P(X > 240) =", "; P(X > 240) ="),
- ("# 2. The logarithm of the wait", "# 2. O logaritmo da espera"),
- ("Log of the wait: mean", "Log da espera: média"), ("; skewness", "; assimetria"),
- ("# 2. Lognormal model: median, mean, standard score of 240 s, and P(Y > 240)", "# 2. Modelo lognormal: mediana, média, escore padrão de 240 s e P(Y > 240)"),
- ("Lognormal model: median", "Modelo lognormal: mediana"), ("; mean", "; média"),
- ("; P(Y > 240) =", "; P(Y > 240) ="),
- ("# 4. Fraction of logarithms within 1 and 2 standard deviations of the mean", "# 4. Fração dos logaritmos a menos de 1 e de 2 desvios padrão da média"),
- ("Within 1 standard deviation:", "A menos de 1 desvio padrão:"), ("; within 2:", "; a menos de 2:"),
- # 11.8
- ("# 1. Draw 10,000 samples of 10 logarithms, with replacement (seed 12)", "# 1. Sortear 10.000 amostras de 10 logaritmos, com reposição (semente 12)"),
- ("# 2. Mean and standard deviation of each sample, and the standardized mean with sigma and with s", "# 2. Média e desvio padrão de cada amostra, e a média padronizada com sigma e com s"),
- ("# 3. Share of samples beyond the limits", "# 3. Fração das amostras além dos limites"),
- ("Known sigma, beyond 1.96:", "Sigma conhecido, além de 1,96:"), ("; with s, beyond 1.96:", "; com s, além de 1,96:"), ("; with s, beyond 2.262:", "; com s, além de 2,262:"),
- ("# 4. Chi-square and F quantities", "# 4. Quantidades qui-quadrado e F"),
- ("Chi-square above", "Qui-quadrado acima de"), ("; F above", "; F acima de"),
- ("# 5. Limits of the three distributions", "# 5. Limites das três distribuições"),
- ("Student t, 9 df, 97.5%:", "t de Student, 9 gl, 97,5%:"), ("; chi-square, 9 df, 95%:", "; qui-quadrado, 9 gl, 95%:"), ("; F, 9 and 9 df, 95%:", "; F, 9 e 9 gl, 95%:"),
+ # 12.2
+ ("# 1. The whole list: population mean, standard deviation, and share free of decay", "# 1. A lista inteira: média populacional, desvio padrão e parcela livre de cárie"),
+ ("Population: mean", "População: média"), ("; standard deviation", "; desvio padrão"), ("; free of decay:", "; livres de cárie:"), ('"%;", N, "children")', '"%;", N, "crianças")'),
+ ("# 2. By type of school", "# 2. Por tipo de escola"),
+ ("# 3. A convenience sample: the first 600 children of the list", "# 3. Uma amostra de conveniência: as primeiras 600 crianças da lista"),
+ ("Convenience sample: mean", "Amostra de conveniência: média"), ("; schools:", "; escolas:"),
+ # 12.3
+ ("# 1. One simple random sample of 600 children (seed 13)", "# 1. Uma amostra aleatória simples de 600 crianças (semente 13)"),
+ ("Simple random sample: mean", "Amostra aleatória simples: média"), ("; schools:", "; escolas:"), ("; private:", "; particulares:"),
+ ("# 2. Systematic sample: every 24th child from a random start, repeated 5,000 times", "# 2. Amostra sistemática: uma criança a cada 24 a partir de um início sorteado, repetida 5.000 vezes"),
+ ("Systematic: standard deviation of the means", "Sistemática: desvio padrão das médias"), ("; simple random sample standard error", "; erro padrão da amostra aleatória simples"),
+ # 12.4
+ ("# 1. 2,000 simple random samples of 600 children: the sampling distribution of the mean", "# 1. 2.000 amostras aleatórias simples de 600 crianças: a distribuição amostral da média"),
+ ("# 2. Standard error by the formula, without and with the finite population correction", "# 2. Erro padrão pela fórmula, sem e com a correção para população finita"),
+ ("Means: mean", "Médias: média"), ("; standard deviation of the means", "; desvio padrão das médias"),
+ ("Standard error: sigma/sqrt(n) =", "Erro padrão: sigma/raiz(n) ="), ("; with the correction", "; com a correção"), ("; correction factor", "; fator de correção"),
+ ("# 3. Variance dividing by n and by n - 1, in 5,000 samples of 10 children", "# 3. Variância dividindo por n e por n - 1, em 5.000 amostras de 10 crianças"),
+ ("Population variance", "Variância populacional"), ("; dividing by n", "; dividindo por n"), ("; dividing by n - 1", "; dividindo por n - 1"),
+ ("# 4. Mean of the first n children in 20 random orders of the list", "# 4. Média das n primeiras crianças em 20 ordens aleatórias da lista"),
+ ("# 5. Half-width of the population mean plus and minus 1.96 standard errors", "# 5. Meia-largura da média populacional mais e menos 1,96 erros padrão"),
+ ("Number of children:", "Número de crianças:"), ("; the 20 means range from", "; as 20 médias vão de"), ("up to", "até"),
+ ("; band half-width (1.96 standard errors):", "; meia-largura da faixa (1,96 erros padrão):"),
+ # 12.5
+ ("# 1. Sample means for samples of 5, 30, and 600 children (2,000 samples each)", "# 1. Médias amostrais para amostras de 5, 30 e 600 crianças (2.000 amostras cada)"),
+ ("Samples of", "Amostras de"), ("skewness of the means", "assimetria das médias"), ("; standard deviation", "; desvio padrão"),
+ # 12.6
+ ("# 1. The sample of 600: mean, standard deviation, and standard error", "# 1. A amostra de 600: média, desvio padrão e erro padrão"),
+ ("# 2. 95% confidence interval for the mean with the t multiple", "# 2. Intervalo de confiança de 95% para a média com o múltiplo t"),
+ ("Sample: mean", "Amostra: média"), ("; standard error", "; erro padrão"),
+ ("t multiple:", "Múltiplo t:"), ("; 95% CI:", "; IC de 95%:"), ('"to", round(', '"a", round('), ("; contains the population mean:", "; contém a média populacional:"),
+ ("# 3. Coverage of the interval in 2,000 samples of 600 children", "# 3. Cobertura do intervalo em 2.000 amostras de 600 crianças"),
+ ("Coverage with 600 children:", "Cobertura com 600 crianças:"),
+ ("# 4. Samples of 15 children: intervals with 1.96 and with the t multiple, 5,000 samples", "# 4. Amostras de 15 crianças: intervalos com 1,96 e com o múltiplo t, 5.000 amostras"),
+ ("Coverage with 15 children: 1.96", "Cobertura com 15 crianças: 1,96"), ("; t multiple", "; múltiplo t"),
+ # 12.7
+ ("# 1. Shares in the sample of 600: free of decay and dmft of 8 or more", "# 1. Parcelas na amostra de 600: livres de cárie e dmft de 8 ou mais"),
+ ("Free of decay:", "Livres de cárie:"), ("; share", "; parcela"), ("; standard error", "; erro padrão"),
+ ("Severe (dmft 8 or more):", "Graves (dmft 8 ou mais):"),
+ ("# 2. Wald and Wilson 95% intervals", "# 2. Intervalos de Wald e de Wilson de 95%"),
+ ('count, "of", n', 'count, "de", n'), ("Wald:", "Wald:"), ("; Wilson:", "; Wilson:"),
+ ("# 3. Exact coverage of both intervals for samples of 100 children drawn without replacement (hypergeometric) when the true share is that of severe decay", "# 3. Cobertura exata dos dois intervalos para amostras de 100 crianças sorteadas sem reposição (hipergeométrica) quando a parcela verdadeira é a de cárie grave"),
+ ("True share:", "Parcela verdadeira:"), ("; coverage Wald:", "; cobertura Wald:"), ("; Wilson:", "; Wilson:"),
+ # 12.8
+ ("# 1. The two strata: sizes, weights, means, and standard deviations", "# 1. Os dois estratos: tamanhos, pesos, médias e desvios padrão"),
+ ("# 3. The proportional allocation by the formula: 600 times the weight of each stratum", "# 3. A alocação proporcional pela fórmula: 600 vezes o peso de cada estrato"),
+ ("Proportional allocation by the formula: public", "Alocação proporcional pela fórmula: públicas"), ("and private", "e particulares"),
+ ("# 2. Standard error of the municipality mean and of each stratum mean for three allocations", "# 2. Erro padrão da média do município e da média de cada estrato para três alocações"),
+ ("Proportional", "Proporcional"), ("Optimal", "Ótima"), ("Equal", "Igual"), ('"allocation", allocation', '"alocação", allocation'), ("Public:", "Públicas:"), ("Private:", "Particulares:"), ("children; mean", "crianças; média"),
+ ("; SE overall", "; EP total"), ("; SE public", "; EP públicas"), ("; SE private", "; EP particulares"),
+ # 12.9
+ ("# 1. 10,000 samples of 20 schools (equal probability) with 30 children each", "# 1. 10.000 amostras de 20 escolas (mesma probabilidade) com 30 crianças cada"),
+ ("Schools: standard deviation of the means", "Escolas: desvio padrão das médias"), ("; mean of the means", "; média das médias"), ("; design effect", "; efeito de delineamento"), ("; effective sample size", "; tamanho efetivo da amostra"),
+ ("# 2. Intracluster correlation (analysis of variance) and the rule of thumb for 30 children per school", "# 2. Correlação intraconglomerado (análise de variância) e a regra prática para 30 crianças por escola"),
+ ("Intracluster correlation:", "Correlação intraconglomerado:"), ("; rule of thumb 1 + (30 - 1) rho:", "; regra prática 1 + (30 - 1) rho:"),
+ ("# 3. Schools chosen with probability proportional to size (10,000 samples)", "# 3. Escolas sorteadas com probabilidade proporcional ao tamanho (10.000 amostras)"),
+ ("Mean of the 48 school means:", "Média das 48 médias escolares:"), ("; population child mean:", "; média populacional das crianças:"),
+ ("Proportional to size: mean of the means", "Proporcional ao tamanho: média das médias"),
+ # 12.10
+ ("# 1. Quota sample: the first 150 private and the first 450 public children of the list", "# 1. Amostra por cotas: as primeiras 150 crianças particulares e as primeiras 450 públicas da lista"),
+ ("Quota sample: mean", "Amostra por cotas: média"),
+ # 12.11
+ ("# 1. Sample size for the mean (margin 0.15), without and with the finite population correction", "# 1. Tamanho da amostra para a média (margem 0,15), sem e com a correção para população finita"),
+ ("Mean:", "Média:"), ("; with the correction", "; com a correção"),
+ ("# 2. Sample size for the share free of decay (margin 0.03) and for p = 0.5", "# 2. Tamanho da amostra para a parcela livre de cárie (margem 0,03) e para p = 0,5"),
+ ("Share:", "Parcela:"), ("; p = 0.5:", "; p = 0,5:"),
+ ("# 3. Stratified (proportional and optimal) and cluster designs, margin 0.15", "# 3. Delineamentos estratificados (proporcional e ótimo) e por conglomerados, margem 0,15"),
+ ("# 3. Stratified designs (proportional and optimal), margin 0.15, without and with the finite population correction", "# 3. Delineamentos estratificados (proporcional e ótimo), margem 0,15, sem e com a correção para população finita"),
+ ("Without the correction: simple random", "Sem a correção: aleatória simples"), ("; proportional", "; proporcional"), ("With the correction: simple random", "Com a correção: aleatória simples"), ("; optimal", "; ótima"),
+ ("# 5. Visit all 48 schools and examine 20 or 30 children in each (school means weighted by school size)", "# 5. Visitar as 48 escolas e examinar 20 ou 30 crianças em cada uma (médias das escolas ponderadas pelo tamanho)"),
+ ("All 48 schools,", "Todas as 48 escolas,"), ("children in each:", "crianças em cada:"), ("children; margin", "crianças; margem"),
+ ("# 4. Margin of error with 600 children: simple random sample and 20 schools of 30", "# 4. Margem de erro com 600 crianças: amostra aleatória simples e 20 escolas de 30"),
+ ("Margin of error: simple random sample", "Margem de erro: amostra aleatória simples"), ("; schools", "; escolas"),
  # Part B
- ("# 1. Calls between 12:00 and 12:59 on each day", "# 1. Ligações entre 12:00 e 12:59 em cada dia"),
- ("# 2. Mean and variance of the counts", "# 2. Média e variância das contagens"),
- ("# 1. Poisson probabilities with the mean of 18:00-18:59", "# 1. Probabilidades de Poisson com a média de 18:00 a 18:59"),
- ("Days with 10 or more calls:", "Dias com 10 ou mais ligações:"),
- ("# 1. Calls between 03:00 and 03:59 on each day", "# 1. Ligações entre 03:00 e 03:59 em cada dia"),
- ("# 2. Poisson probabilities of no call and of 5 or more calls, and the fractions of days", "# 2. Probabilidades de Poisson de nenhuma ligação e de 5 ou mais, e as frações de dias"),
- ("Days with no call:", "Dias sem ligação:"), ("; days with 5 or more:", "; dias com 5 ou mais:"),
- ("# 1. Binomial probabilities for 12 calls with the fraction of ambulance calls", "# 1. Probabilidades binomiais para 12 ligações com a fração de ligações com ambulância"),
- ("# 2. Blocks of 12 consecutive calls with 3 or more ambulance calls", "# 2. Blocos de 12 ligações consecutivas com 3 ou mais ligações com ambulância"),
- ("Blocks with 3 or more:", "Blocos com 3 ou mais:"),
- ("# 1. Hypergeometric and binomial probabilities of exactly 2 ambulance calls", "# 1. Probabilidades hipergeométrica e binomial de exatamente 2 ligações com ambulância"),
- ("Hypergeometric P(X = 2):", "Hipergeométrica P(X = 2):"), ("; binomial P(X = 2):", "; binomial P(X = 2):"),
- ("# 1. Fractions of the waits and the lognormal values", "# 1. Frações das esperas e os valores do modelo lognormal"),
- ("Record: 60 s or less", "Registro: 60 s ou menos"), ("; 120 s or less", "; 120 s ou menos"), ("; more than 300 s", "; mais de 300 s"),
- ("Lognormal: 60 s or less", "Lognormal: 60 s ou menos"),
- ("# 1. Normal model with the mean and standard deviation of the waits", "# 1. Modelo normal com a média e o desvio padrão das esperas"),
- ("# 1. Lognormal model: more than 180 seconds, and the 99th percentile", "# 1. Modelo lognormal: mais de 180 segundos e o percentil 99"),
- ("P(Y > 180) =", "P(Y > 180) ="), ("; observed:", "; observado:"),
- ("99th percentile of the model:", "Percentil 99 do modelo:"), ("; of the record:", "; do registro:"),
- ("# 1. Standardized mean of 10,000 samples of 10 logarithms (seed 12)", "# 1. Média padronizada de 10.000 amostras de 10 logaritmos (semente 12)"),
- ("Beyond 1.96:", "Além de 1,96:"), ("; beyond 2.262:", "; além de 2,262:"),
- ("# 1. Gaps between ambulance calls: calls from one ambulance call to the next (the next one included)", "# 1. Distâncias entre ligações com ambulância: ligações de uma ligação com ambulância até a seguinte (a seguinte incluída)"),
- ("Gaps:", "Distâncias:"), ("; model mean:", "; média do modelo:"), ("; model variance:", "; variância do modelo:"), ("; record:", "; registro:"),
- ("# 2. Geometric probabilities against the record", "# 2. Probabilidades geométricas contra o registro"),
- ("# 3. Calls until the third ambulance call: groups of three gaps (negative binomial, r = 3)", "# 3. Ligações até a terceira ligação com ambulância: grupos de três distâncias (binomial negativa, r = 3)"),
- ("Groups:", "Grupos:"),
- ("# 1. Second of arrival of the calls of 18:00-18:59 (uniform model)", "# 1. Segundo de chegada das ligações de 18:00 a 18:59 (modelo uniforme)"),
- ("Calls:", "Ligações:"), ("; mean second:", "; segundo médio:"), ("; uniform mean: 1800; first 15 minutes:", "; média uniforme: 1800; primeiros 15 minutos:"), ("%; model: 25%", "%; modelo: 25%"),
- ("# 2. Gaps between consecutive calls inside the hour, day by day (exponential model)", "# 2. Distâncias entre ligações consecutivas dentro da hora, dia a dia (modelo exponencial)"),
- ("P(gap > 600):", "P(distância > 600):"), ("; P(gap <= 120):", "; P(distância <= 120):"), ("; P(gap > 1200):", "; P(distância > 1200):"),
- ("# 3. Time to the third call: sums of three consecutive gaps (gamma, shape 3)", "# 3. Tempo até a terceira ligação: somas de três distâncias consecutivas (gama, forma 3)"),
- ("Triples:", "Trios:"), ("; P(sum <= 1200):", "; P(soma <= 1200):"),
- ("# 2. The next 200 calls: exact binomial and normal approximation, without and with the continuity correction", "# 2. As próximas 200 ligações: binomial exata e aproximação normal, sem e com a correção de continuidade"),
- ("P(X >= 45): exact", "P(X >= 45): exata"), ("; normal", "; normal"), ("; with correction", "; com correção"),
- ("# 3. Blocks of 200 consecutive calls in the record", "# 3. Blocos de 200 ligações consecutivas no registro"),
- ("Blocks of 200:", "Blocos de 200:"), ("; with 45 or more:", "; com 45 ou mais:"),
- ("# 1. The logarithm of the wait", "# 1. O logaritmo da espera"),
- ("# 3. Fraction of logarithms within 1 and 2 standard deviations of the mean", "# 3. Fração dos logaritmos a menos de 1 e de 2 desvios padrão da média"),
- ("# 4. Quantiles: the wait exceeded by 10% and by 5% of the callers", "# 4. Quantis: a espera superada por 10% e por 5% das pessoas"),
- ("0.90-quantile:", "Quantil 0,90:"), ("s; record:", "s; registro:"), ("; 0.95-quantile:", "; quantil 0,95:"),
- ("# 1. Geometric probabilities with p = 0.1786", "# 1. Probabilidades geométricas com p = 0,1786"),
- ("# 1. Calls until the second ambulance call: model and record", "# 1. Ligações até a segunda ligação com ambulância: modelo e registro"),
- ("Model mean:", "Média do modelo:"), ("; record mean:", "; média do registro:"),
- ("# 1. Second of arrival in 18:00-18:59: mean and last 15 minutes", "# 1. Segundo de chegada em 18:00-18:59: média e últimos 15 minutos"),
- ("Mean second:", "Segundo médio:"), ("; last 15 minutes:", "; últimos 15 minutos:"), ("%; uniform: 1800 and 25%", "%; uniforme: 1800 e 25%"),
- ("# 1. Gaps of more than 5 minutes", "# 1. Distâncias de mais de 5 minutos"), ("P(gap > 300):", "P(distância > 300):"),
- ("# 1. 40 or more ambulance calls among 200 calls", "# 1. 40 ou mais ligações com ambulância entre 200 ligações"),
- ("Exact:", "Exata:"), ("; normal:", "; normal:"), ("; with correction:", "; com correção:"),
+ ("# 1. First 600 children and the whole list", "# 1. As primeiras 600 crianças e a lista inteira"),
+ ("First 600: mean", "Primeiras 600: média"), ("; free of decay", "; livres de cárie"), ("Whole list: mean", "Lista inteira: média"),
+ ("# 1. The sample of 600 with seed 13", "# 1. A amostra de 600 com semente 13"),
+ ("# 1. Means of 2,000 samples against the standard error formulas", "# 1. Médias de 2.000 amostras contra as fórmulas do erro padrão"),
+ ("# 1. Variances in 5,000 samples of 10 children", "# 1. Variâncias em 5.000 amostras de 10 crianças"),
+ ("# 1. Skewness of the means for each sample size", "# 1. Assimetria das médias para cada tamanho de amostra"),
+ ("# 1. Interval for the sample of 600 and coverage in 2,000 samples", "# 1. Intervalo para a amostra de 600 e cobertura em 2.000 amostras"),
+ ("# 1. Wald and Wilson intervals for both shares", "# 1. Intervalos de Wald e de Wilson para as duas parcelas"),
+ ("# 1. Standard errors for the three allocations", "# 1. Erros padrão para as três alocações"),
+ ("# 1. Design effect and effective sample size of 20 schools of 30 children", "# 1. Efeito de delineamento e tamanho efetivo de 20 escolas de 30 crianças"),
+ ("# 1. The quota sample", "# 1. A amostra por cotas"),
+ ("# 1. Sample sizes for the mean (margin 0.20) and the share (margin 0.04)", "# 1. Tamanhos de amostra para a média (margem 0,20) e a parcela (margem 0,04)"),
+ ("# 1. Margins of error of two designs with 800 children", "# 1. Margens de erro de dois delineamentos com 800 crianças"),
+ ("Share free of decay:", "Parcela livre de cárie:"), ("Severe:", "Grave:"),
+ ("Margin: 800 at random", "Margem: 800 ao acaso"), ("; 20 schools of 40 (design effect 2.3)", "; 20 escolas de 40 (efeito de delineamento 2,3)"),
 ]
 
 
@@ -142,292 +105,305 @@ def tr(code):
     return code
 
 
-LOAD = '''# 1. Read the record: one row is one call
+LOAD = '''# 1. Read the file: one row is one enrolled child (dmft is known in real life only after the examination)
 import numpy as np
 import pandas as pd
-from math import sqrt, log, exp
+from math import sqrt
 from scipy import stats
 
-df = pd.read_csv("data/calls.csv")
+df = pd.read_csv("data/schoolchildren.csv")
 
 # 2. Count rows and columns
 rows, columns = df.shape
-print("The record has", rows, "rows (one per call) and", columns, "columns.")
+print("The list has", rows, "rows (one per child) and", columns, "columns.")
 df.head()                                      # The first five rows
 '''
 
-C_COUNTS = '''# 1. Calls between 18:00 and 18:59 on each of the 90 days (a day without a call counts as 0)
-counts = df[df["hour"] == 18].groupby("day").size().reindex(range(1, 91), fill_value=0)
+C_FRAME = '''# 1. The whole list: population mean, standard deviation, and share free of decay
+dmft = df["dmft"].values
+N = len(dmft)
+mu = dmft.mean()
+sigma = dmft.std(ddof=0)
+print("Population: mean", round(mu, 3), "; standard deviation", round(sigma, 3), "; free of decay:", round(100 * (dmft == 0).mean(), 1), "%;", N, "children")
 
-# 2. How many days had each count
-days_by_count = counts.value_counts().sort_index()
-display(days_by_count.to_frame("days"))
+# 2. By type of school
+display(df.groupby("school_type")["dmft"].agg(["size", "mean", "std"]).round(3))
 
-# 3. Expected value, variance, and standard deviation (the book divides by 90 days)
-probability = days_by_count / 90
-mean = (probability.index * probability).sum()
-variance = (((probability.index - mean) ** 2) * probability).sum()
-print("Mean:", round(mean, 2), "; variance:", round(variance, 2), "; standard deviation:", round(sqrt(variance), 2))
-print("Range:", counts.min(), "to", counts.max())
-
-# 4. The hour 19:00-19:59 and the sum of the two means
-counts19 = df[df["hour"] == 19].groupby("day").size().reindex(range(1, 91), fill_value=0)
-print("Mean of 19:00-19:59:", round(counts19.mean(), 2), "; sum of the two means:", round(counts.mean() + counts19.mean(), 2), "; mean of the daily totals:", round((counts + counts19).mean(), 2))
-
-# 5. Days within one standard deviation of the mean (5 to 10 calls) and days with more than 13 calls
-print("Days with 5 to 10 calls:", ((counts >= 5) & (counts <= 10)).sum(), "; days with more than 13 calls:", (counts > 13).sum())
+# 3. A convenience sample: the first 600 children of the list
+first600 = df.iloc[:600]
+print("Convenience sample: mean", round(first600["dmft"].mean(), 3), "; free of decay:", round(100 * (first600["dmft"] == 0).mean(), 1), "%; schools:", first600["school"].nunique())
 '''
 
-C_POISSON = '''# 1. Poisson probability of exactly 7 calls, with the mean of the 90 days
-mu = counts.mean()
-p7 = stats.poisson.pmf(7, mu)
-print("P(X = 7):", round(p7, 3), "; expected days:", round(90 * p7, 1), "; observed days:", (counts == 7).sum())
+C_SRS = '''# 1. One simple random sample of 600 children (seed 13)
+srs = df.sample(n=600, random_state=13)
+print("Simple random sample: mean", round(srs["dmft"].mean(), 3), "; schools:", srs["school"].nunique(), "; private:", round(100 * (srs["school_type"] == "private").mean(), 1), "%")
 
-# 2. Cumulative distribution function and the rush of 14 or more calls
-f13 = stats.poisson.cdf(13, mu)
-print("F(13):", round(f13, 4), "; P(X >= 14):", round(1 - f13, 4))
-
-# 3. Days with 14 or more calls: expected and observed
-print("Days with 14 or more calls: expected", round(90 * (1 - f13), 2), "; observed", (counts >= 14).sum())
-
-# 4. Is the variance close to the mean? Ratio and dispersion test (chi-square, 89 degrees of freedom)
-ratio = counts.var(ddof=0) / counts.mean()
-statistic = ((counts - counts.mean()) ** 2).sum() / counts.mean()
-print("Variance / mean:", round(ratio, 2), "; statistic:", round(statistic, 1), "; statistic / 89:", round(statistic / 89, 2), "; p =", round(1 - stats.chi2.cdf(statistic, 89), 2))
-
-# 5. A fire: chance of 30 or more calls in the hour, under the Poisson model
-chance30 = stats.poisson.sf(29, mu)
-print("P(X >= 30):", chance30, "; about one in", round(1 / chance30 / 1e9, 1), "billion")
+# 2. Systematic sample: every 24th child from a random start, repeated 5,000 times
+rng = np.random.default_rng(13)
+systematic_means = []
+for repetition in range(5000):
+    start = rng.integers(0, 24)
+    systematic_means.append(dmft[np.arange(start, N, 24)].mean())
+srs_se = sigma / sqrt(600) * sqrt((N - 600) / (N - 1))
+print("Systematic: standard deviation of the means", round(np.std(systematic_means), 4), "; simple random sample standard error", round(srs_se, 4))
 '''
 
-C_BINOMIAL = '''# 1. Fraction of calls with an ambulance
-ambulance = df["ambulance"] == "yes"
-p = ambulance.mean()
-print("Ambulance sent for", ambulance.sum(), "of", len(df), "calls =", round(p, 4))
-print("Variance of one call:", round(p * (1 - p), 4))
+C_SE = '''# 1. 2,000 simple random samples of 600 children: the sampling distribution of the mean
+rng = np.random.default_rng(13)
+means600 = []
+for repetition in range(2000):
+    means600.append(dmft[rng.choice(N, 600, replace=False)].mean())
+means600 = np.array(means600)
+print("Means: mean", round(means600.mean(), 3), "; standard deviation of the means", round(means600.std(), 4))
 
-# 2. Mean, variance, and standard deviation for 12 calls
-n = 12
-print("Mean:", round(n * p, 2), "; variance:", round(n * p * (1 - p), 2), "; standard deviation:", round(sqrt(n * p * (1 - p)), 2))
+# 2. Standard error by the formula, without and with the finite population correction
+fpc = sqrt((N - 600) / (N - 1))
+print("Standard error: sigma/sqrt(n) =", round(sigma / sqrt(600), 4), "; with the correction", round(sigma / sqrt(600) * fpc, 4), "; correction factor", round(fpc, 3))
 
-# 3. Four ambulances free: more than four ambulance calls among 12
-p5 = 1 - stats.binom.cdf(4, n, p)
-print("P(X >= 5):", round(p5, 4))
+# 3. Variance dividing by n and by n - 1, in 5,000 samples of 10 children
+rng = np.random.default_rng(13)
+variances_n = []
+variances_n1 = []
+for repetition in range(5000):
+    small = dmft[rng.choice(N, 10, replace=False)]
+    variances_n.append(small.var(ddof=0))
+    variances_n1.append(small.var(ddof=1))
+print("Population variance", round(sigma ** 2, 3), "; dividing by n", round(np.mean(variances_n), 3), "; dividing by n - 1", round(np.mean(variances_n1), 3))
 
-# 4. Check with blocks of 12 consecutive calls
-blocks = ambulance.values[: (len(df) // n) * n].reshape(-1, n).sum(axis=1)
-print("Blocks:", len(blocks), "; with 5 or more:", (blocks >= 5).sum(), "=", round(100 * (blocks >= 5).mean(), 1), "%; the model expects about", round(len(blocks) * p5), "(", round(100 * p5, 1), "%)")
+# 4. Mean of the first n children in 20 random orders of the list
+rng = np.random.default_rng(13)
+paths = []
+for order in range(20):
+    paths.append(np.cumsum(dmft[rng.permutation(N)]) / np.arange(1, N + 1))
+paths = np.array(paths)
+for n_children in (30, 600, 3000):
+    column = paths[:, n_children - 1]
+    print("Number of children:", n_children, "; the 20 means range from", round(column.min(), 2), "up to", round(column.max(), 2))
+
+# 5. Half-width of the population mean plus and minus 1.96 standard errors
+for n_children in (600, 3000):
+    half_width = 1.96 * sigma / sqrt(n_children) * sqrt((N - n_children) / (N - 1))
+    print("Number of children:", n_children, "; band half-width (1.96 standard errors):", round(half_width, 2))
 '''
 
-C_HYPER = '''# 1. Day 1: calls and ambulance calls
-day1 = df[df["day"] == 1]
-N = len(day1)
-K = (day1["ambulance"] == "yes").sum()
-m = 10
-print("Day 1:", N, "calls,", K, "with an ambulance")
-
-# 2. One audit in detail: 10 recordings drawn at random, without replacement
-rng = np.random.default_rng(12)
-audit = day1.iloc[rng.choice(N, size=m, replace=False)].sort_values("call_id")
-display(audit[["call_id", "hour", "wait_sec", "ambulance"]])
-print("Ambulance calls among the 10 recordings:", (audit["ambulance"] == "yes").sum())
-
-# 3. Four more audits: each draw gives a different list of calls
-for k in range(2, 6):
-    audit = day1.iloc[rng.choice(N, size=m, replace=False)]
-    print("Audit", k, "- ambulance sent:", audit["ambulance"].tolist(), "- ambulance calls:", (audit["ambulance"] == "yes").sum())
-
-# 4. Expected number and hypergeometric probabilities for 10 recordings
-print("Expected ambulance calls among the 10:", round(m * K / N, 2))
-print("P(X = 0):", round(stats.hypergeom.pmf(0, N, K, m), 3), "; P(X <= 1):", round(stats.hypergeom.cdf(1, N, K, m), 3), "; P(X >= 3):", round(1 - stats.hypergeom.cdf(2, N, K, m), 3))
-
-# 5. The binomial with the same fraction, for comparison
-print("Binomial P(X = 0):", round(stats.binom.pmf(0, m, K / N), 3), "; P(X >= 3):", round(1 - stats.binom.cdf(2, m, K / N), 3))
-print("Variance: hypergeometric", round(stats.hypergeom.var(N, K, m), 2), "; binomial", round(m * (K / N) * (1 - K / N), 2))
-
-# 6. Ten thousand audits: share of audits with each count, against the formula
-is_ambulance = (day1["ambulance"] == "yes").to_numpy()
-audits = np.array([is_ambulance[rng.choice(N, size=m, replace=False)].sum() for _ in range(10000)])
-for x in range(6):
-    print("x =", x, "; share of audits:", round((audits == x).mean(), 3), "; formula:", round(stats.hypergeom.pmf(x, N, K, m), 3))
+C_CLT = '''# 1. Sample means for samples of 5, 30, and 600 children (2,000 samples each)
+for n_children in (5, 30, 600):
+    rng = np.random.default_rng(13)
+    sample_means = []
+    for repetition in range(2000):
+        sample_means.append(dmft[rng.choice(N, n_children, replace=False)].mean())
+    print("Samples of", n_children, ": skewness of the means", round(stats.skew(sample_means), 2), "; standard deviation", round(np.std(sample_means), 3), "; sigma/sqrt(n):", round(sigma / sqrt(n_children), 3))
 '''
 
-C_WAIT = '''# 1. Summary of the waits
-w = df["wait_sec"]
-print("Mean:", round(w.mean(), 1), "; standard deviation:", round(w.std(ddof=0), 1), "; median:", w.median(), "; longest:", w.max())
+C_CIMEAN = '''# 1. The sample of 600: mean, standard deviation, and standard error
+x = srs["dmft"].values
+n = len(x)
+xbar = x.mean()
+s = x.std(ddof=1)
+se = s / sqrt(n)
+print("Sample: mean", round(xbar, 3), "; standard deviation", round(s, 3), "; standard error", round(se, 4))
 
-# 2. Fractions of calls answered within 60, 120, and 240 seconds
-print("Waited 60 s or less:", round(100 * (w <= 60).mean(), 1), "%; 120 s or less:", round(100 * (w <= 120).mean(), 1), "%; 240 s or less:", round(100 * (w <= 240).mean(), 1), "%")
+# 2. 95% confidence interval for the mean with the t multiple
+t_multiple = stats.t.ppf(0.975, n - 1)
+low = xbar - t_multiple * se
+high = xbar + t_multiple * se
+print("t multiple:", round(t_multiple, 3), "; 95% CI:", round(low, 3), "to", round(high, 3), "; contains the population mean:", low <= mu <= high)
 
-# 3. Waits of more than 240 seconds
-print("More than 240 s:", (w > 240).sum(), "of", len(w), "=", round(100 * (w > 240).mean(), 2), "%")
+# 3. Coverage of the interval in 2,000 samples of 600 children
+rng = np.random.default_rng(13)
+hits = 0
+for repetition in range(2000):
+    sample = dmft[rng.choice(N, 600, replace=False)]
+    margin = t_multiple * sample.std(ddof=1) / sqrt(600)
+    if abs(sample.mean() - mu) <= margin:
+        hits = hits + 1
+print("Coverage with 600 children:", round(100 * hits / 2000, 1), "%")
 
-# 4. Waits of 240 seconds or more, and of more than 420 seconds (outside the density figure)
-print("240 s or more:", (w >= 240).sum(), "; more than 420 s:", (w > 420).sum())
+# 4. Samples of 15 children: intervals with 1.96 and with the t multiple, 5,000 samples
+rng = np.random.default_rng(13)
+hits_z = 0
+hits_t = 0
+for repetition in range(5000):
+    sample = dmft[rng.choice(N, 15, replace=False)]
+    se15 = sample.std(ddof=1) / sqrt(15)
+    if abs(sample.mean() - mu) <= 1.96 * se15:
+        hits_z = hits_z + 1
+    if abs(sample.mean() - mu) <= stats.t.ppf(0.975, 14) * se15:
+        hits_t = hits_t + 1
+print("Coverage with 15 children: 1.96", round(100 * hits_z / 5000, 1), "%; t multiple", round(100 * hits_t / 5000, 1), "%")
 '''
 
-C_NORMAL = '''# 1. Normal model on the raw seconds
-wait_mean = w.mean()
-wait_sd = w.std(ddof=0)
-print("Normal model: P(X < 0) =", round(stats.norm.cdf(0, wait_mean, wait_sd), 3), "; P(X > 240) =", round(stats.norm.sf(240, wait_mean, wait_sd), 3))
+C_CIPROP = '''# 1. Shares in the sample of 600: free of decay and dmft of 8 or more
+z = 1.959964
+for label, count in (("Free of decay:", int((x == 0).sum())), ("Severe (dmft 8 or more):", int((x >= 8).sum()))):
+    share = count / n
+    se_share = sqrt(share * (1 - share) / n)
 
-# 2. The next 200 calls: exact binomial and normal approximation, without and with the continuity correction
-n200 = 200
-mean200 = n200 * p
-sd200 = sqrt(n200 * p * (1 - p))
-print("Mean:", round(mean200, 2), "; standard deviation:", round(sd200, 2))
-print("P(X >= 45): exact", round(1 - stats.binom.cdf(44, n200, p), 4), "; normal", round(stats.norm.sf(45, mean200, sd200), 4), "; with correction", round(stats.norm.sf(44.5, mean200, sd200), 4))
+    # 2. Wald and Wilson 95% intervals
+    wald_low = share - z * se_share
+    wald_high = share + z * se_share
+    centre = (share + z ** 2 / (2 * n)) / (1 + z ** 2 / n)
+    half = z * sqrt(share * (1 - share) / n + z ** 2 / (4 * n ** 2)) / (1 + z ** 2 / n)
+    print(label, count, "of", n, "; share", round(100 * share, 1), "%; standard error", round(se_share, 4))
+    print("Wald:", round(100 * wald_low, 1), "to", round(100 * wald_high, 1), "; Wilson:", round(100 * (centre - half), 1), "to", round(100 * (centre + half), 1))
 
-# 3. Blocks of 200 consecutive calls in the record
-blocks200 = ambulance.values[: (len(df) // n200) * n200].reshape(-1, n200).sum(axis=1)
-print("Blocks of 200:", len(blocks200), "; with 45 or more:", (blocks200 >= 45).sum(), "; mean:", round(blocks200.mean(), 1), "; standard deviation:", round(blocks200.std(), 1))
+# 3. Exact coverage of both intervals for samples of 100 children drawn without replacement (hypergeometric) when the true share is that of severe decay
+p_true = (dmft >= 8).mean()
+counts = np.arange(0, 101)
+shares = counts / 100
+wald_l = shares - z * np.sqrt(shares * (1 - shares) / 100)
+wald_h = shares + z * np.sqrt(shares * (1 - shares) / 100)
+wilson_c = (shares + z ** 2 / 200) / (1 + z ** 2 / 100)
+wilson_h = z * np.sqrt(shares * (1 - shares) / 100 + z ** 2 / 40000) / (1 + z ** 2 / 100)
+probabilities = stats.hypergeom.pmf(counts, N, int((dmft >= 8).sum()), 100)
+print("True share:", round(100 * p_true, 2), "%; coverage Wald:", round(100 * probabilities[(wald_l <= p_true) & (p_true <= wald_h)].sum(), 1), "%; Wilson:", round(100 * probabilities[(wilson_c - wilson_h <= p_true) & (p_true <= wilson_c + wilson_h)].sum(), 1), "%")
 '''
 
-C_LOGN = '''# 1. The logarithm of the wait
-lw = np.log(w)
-log_mean = lw.mean()
-log_sd = lw.std(ddof=0)
-print("Log of the wait: mean", round(log_mean, 3), "; standard deviation", round(log_sd, 3), "; skewness", round(stats.skew(lw), 3))
+C_STRATA = '''# 1. The two strata: sizes, weights, means, and standard deviations
+public = df[df["school_type"] == "public"]["dmft"].values
+private = df[df["school_type"] == "private"]["dmft"].values
+sizes = np.array([len(public), len(private)])
+weights = sizes / N
+sds = np.array([public.std(ddof=0), private.std(ddof=0)])
+print("Public:", sizes[0], "children; mean", round(public.mean(), 3), "; standard deviation", round(sds[0], 3))
+print("Private:", sizes[1], "children; mean", round(private.mean(), 3), "; standard deviation", round(sds[1], 3))
 
-# 2. Lognormal model: median, mean, standard score of 240 s, and P(Y > 240)
-z = (log(240) - log_mean) / log_sd
-print("Lognormal model: median", round(exp(log_mean), 1), "; mean", round(exp(log_mean + log_sd ** 2 / 2), 1), "; z =", round(z, 2), "; P(Y > 240) =", round(stats.norm.sf(z), 3))
+# 2. Standard error of the municipality mean and of each stratum mean for three allocations
+optimal = np.round(600 * weights * sds / (weights * sds).sum())
+for name, allocation in (("Proportional", np.round(600 * weights)), ("Optimal", optimal), ("Equal", np.array([300, 300]))):
+    variance = (weights ** 2 * sds ** 2 / allocation * (1 - allocation / sizes)).sum()
+    se_h = sds / np.sqrt(allocation) * np.sqrt(1 - allocation / sizes)
+    print(name, "allocation", allocation, "; SE overall", round(sqrt(variance), 4), "; SE public", round(se_h[0], 3), "; SE private", round(se_h[1], 3))
 
-# 3. Fraction of logarithms within 1 and 2 standard deviations of the mean
-print("Within 1 standard deviation:", round(100 * ((lw > log_mean - log_sd) & (lw < log_mean + log_sd)).mean(), 1), "%; within 2:", round(100 * ((lw > log_mean - 2 * log_sd) & (lw < log_mean + 2 * log_sd)).mean(), 1), "%")
-
-# 4. Quantiles: the wait exceeded by 10% and by 5% of the callers
-print("0.90-quantile:", round(exp(log_mean + stats.norm.ppf(0.90) * log_sd), 1), "s; record:", round(w.quantile(0.90), 1), "; 0.95-quantile:", round(exp(log_mean + stats.norm.ppf(0.95) * log_sd), 1), "s; record:", round(w.quantile(0.95), 1))
+# 3. The proportional allocation by the formula: 600 times the weight of each stratum
+exact = 600 * weights
+print("Proportional allocation by the formula: public", round(exact[0], 1), "and private", round(exact[1], 1))
 '''
 
-C_GEOM = '''# 1. Gaps between ambulance calls: calls from one ambulance call to the next (the next one included)
-positions = np.where(ambulance.values)[0]
-gaps_calls = np.diff(positions)
-print("Gaps:", len(gaps_calls), "; mean:", round(gaps_calls.mean(), 2), "; variance:", round(gaps_calls.var(), 1), "; model mean:", round(1 / p, 2), "; model variance:", round((1 - p) / p ** 2, 1))
+C_CLUSTER = '''# 1. 10,000 samples of 20 schools (equal probability) with 30 children each
+schools = np.array(sorted(df["school"].unique()))
+rows_of = {}
+for school in schools:
+    rows_of[school] = np.where(df["school"].values == school)[0]
+rng = np.random.default_rng(13)
+school_means = []
+for repetition in range(10000):
+    chosen = rng.choice(schools, 20, replace=False)
+    children = np.concatenate([rng.choice(rows_of[school], 30, replace=False) for school in chosen])
+    school_means.append(dmft[children].mean())
+school_means = np.array(school_means)
+deff = (school_means.std() / srs_se) ** 2
+print("Schools: standard deviation of the means", round(school_means.std(), 4), "; mean of the means", round(school_means.mean(), 3), "; design effect", round(deff, 2), "; effective sample size", round(600 / deff))
 
-# 2. Geometric probabilities against the record
-print("P(X = 1):", round(stats.geom.pmf(1, p), 3), "; record:", round((gaps_calls == 1).mean(), 3))
-print("P(X <= 5):", round(stats.geom.cdf(5, p), 3), "; record:", round((gaps_calls <= 5).mean(), 3), "; P(X > 10):", round(stats.geom.sf(10, p), 3), "; record:", round((gaps_calls > 10).mean(), 3))
+# 2. Intracluster correlation (analysis of variance) and the rule of thumb for 30 children per school
+by_school = df.groupby("school")["dmft"].agg(["mean", "size"])
+between = ((by_school["mean"] - mu) ** 2 * by_school["size"]).sum() / (len(schools) - 1)
+within = ((df["dmft"] - df.groupby("school")["dmft"].transform("mean")) ** 2).sum() / (N - len(schools))
+m0 = (N - (by_school["size"] ** 2).sum() / N) / (len(schools) - 1)
+rho = (between - within) / (between + (m0 - 1) * within)
+print("Intracluster correlation:", round(rho, 3), "; rule of thumb 1 + (30 - 1) rho:", round(1 + 29 * rho, 2))
 
-# 3. Calls until the third ambulance call: groups of three gaps (negative binomial, r = 3)
-groups = gaps_calls[: len(gaps_calls) // 3 * 3].reshape(-1, 3).sum(axis=1)
-print("Groups:", len(groups), "; mean:", round(groups.mean(), 2), "; model mean:", round(3 / p, 2), "; variance:", round(groups.var(), 1), "; model variance:", round(3 * (1 - p) / p ** 2, 1))
-print("P(X <= 10):", round(stats.nbinom.cdf(10 - 3, 3, p), 3), "; record:", round((groups <= 10).mean(), 3), "; P(X > 25):", round(stats.nbinom.sf(25 - 3, 3, p), 3), "; record:", round((groups > 25).mean(), 3))
+# 3. Schools chosen with probability proportional to size (10,000 samples)
+school_sizes = by_school["size"].reindex(schools).values
+print("Mean of the 48 school means:", round(by_school["mean"].mean(), 3), "; population child mean:", round(mu, 3))
+rng = np.random.default_rng(13)
+pps_means = []
+for repetition in range(10000):
+    chosen = rng.choice(schools, 20, replace=True, p=school_sizes / school_sizes.sum())
+    children = np.concatenate([rng.choice(rows_of[school], 30, replace=False) for school in chosen])
+    pps_means.append(dmft[children].mean())
+print("Proportional to size: mean of the means", round(np.mean(pps_means), 3), "; standard deviation", round(np.std(pps_means), 3), "; design effect", round((np.std(pps_means) / srs_se) ** 2, 2))
 '''
 
-C_ARRIVALS = '''# 1. Second of arrival of the calls of 18:00-18:59 (uniform model)
-seconds = df[df["hour"] == 18]["second"]
-print("Calls:", len(seconds), "; mean second:", round(seconds.mean(), 1), "; uniform mean: 1800; first 15 minutes:", round(100 * (seconds < 900).mean(), 1), "%; model: 25%; third quarter hour:", round(100 * ((seconds >= 1800) & (seconds < 2700)).mean(), 1), "%")
-
-# 2. Gaps between consecutive calls inside the hour, day by day (exponential model)
-gap_list = []
-for day, rows_of_day in df[df["hour"] == 18].groupby("day"):
-    gap_list = gap_list + list(np.diff(np.sort(rows_of_day["second"].values)))
-gaps = np.array(gap_list)
-mean_gap = gaps.mean()
-print("Gaps:", len(gaps), "; mean:", round(mean_gap, 1), "s")
-print("P(gap > 600):", round(exp(-600 / mean_gap), 3), "; record:", round((gaps > 600).mean(), 3), "; P(gap <= 120):", round(1 - exp(-120 / mean_gap), 3), "; record:", round((gaps <= 120).mean(), 3), "; P(gap > 1200):", round(exp(-1200 / mean_gap), 3), "; record:", round((gaps > 1200).mean(), 3))
-
-# 3. Time to the third call: sums of three consecutive gaps (gamma, shape 3)
-triple_list = []
-for day, rows_of_day in df[df["hour"] == 18].groupby("day"):
-    day_gaps = np.diff(np.sort(rows_of_day["second"].values))
-    n_triples = len(day_gaps) // 3
-    if n_triples > 0:
-        triple_list = triple_list + list(day_gaps[: n_triples * 3].reshape(-1, 3).sum(axis=1))
-triples = np.array(triple_list)
-print("Triples:", len(triples), "; mean:", round(triples.mean(), 1), "; model mean:", round(3 * mean_gap, 1), "; P(sum <= 1200):", round(stats.gamma.cdf(1200, 3, scale=mean_gap), 3), "; record:", round((triples <= 1200).mean(), 3))
-
-# 4. If the calls arrived without interruption between hours (rate of the 90 days)
-print("Mean gap at the hourly rate:", round(3600 / counts.mean(), 1), "s; three gaps:", round(3 * 3600 / counts.mean(), 1), "s; standard deviation of three gaps, model:", round(sqrt(3) * mean_gap, 1), "; triples in the record:", round(triples.std(ddof=0), 1))
+C_QUOTA = '''# 1. Quota sample: the first 150 private and the first 450 public children of the list
+private_rows = np.where(df["school_type"].values == "private")[0]
+public_rows = np.where(df["school_type"].values == "public")[0]
+quota = np.concatenate([dmft[private_rows[:150]], dmft[public_rows[:450]]])
+print("Quota sample: mean", round(quota.mean(), 3), "; free of decay:", round(100 * (quota == 0).mean(), 1), "%; schools:", df.iloc[np.concatenate([private_rows[:150], public_rows[:450]])]["school"].nunique())
 '''
 
-C_TESTS = '''# 1. Draw 10,000 samples of 10 logarithms, with replacement (seed 12)
-rng = np.random.default_rng(12)
-draws = lw.values[rng.integers(0, len(lw), size=(10000, 10))]
+C_SIZE = '''# 1. Sample size for the mean (margin 0.15), without and with the finite population correction
+z = 1.959964
+n0 = (z * sigma / 0.15) ** 2
+n_corrected = n0 / (1 + (n0 - 1) / N)
+print("Mean:", round(n0, 1), "; with the correction", round(n_corrected, 1))
 
-# 2. Mean and standard deviation of each sample, and the standardized mean with sigma and with s
-sample_mean = draws.mean(axis=1)
-sample_sd = draws.std(axis=1, ddof=1)
-z_known = (sample_mean - log_mean) / (log_sd / sqrt(10))
-t_stat = (sample_mean - log_mean) / (sample_sd / sqrt(10))
+# 2. Sample size for the share free of decay (margin 0.03) and for p = 0.5
+p_free = (dmft == 0).mean()
+n_share = z ** 2 * p_free * (1 - p_free) / 0.03 ** 2
+print("Share:", round(n_share, 1), "; p = 0.5:", round(z ** 2 * 0.25 / 0.03 ** 2, 1))
 
-# 3. Share of samples beyond the limits
-print("Known sigma, beyond 1.96:", round(100 * (abs(z_known) > 1.96).mean(), 1), "%; with s, beyond 1.96:", round(100 * (abs(t_stat) > 1.96).mean(), 1), "%; with s, beyond 2.262:", round(100 * (abs(t_stat) > stats.t.ppf(0.975, 9)).mean(), 1), "%")
+# 3. Stratified designs (proportional and optimal), margin 0.15, without and with the finite population correction
+n_proportional = (z / 0.15) ** 2 * (weights * sds ** 2).sum()
+n_optimal = (z / 0.15) ** 2 * (weights * sds).sum() ** 2
+n_proportional_c = n_proportional / (1 + n_proportional / N)
+n_optimal_c = (weights * sds).sum() ** 2 / (0.15 ** 2 / z ** 2 + (weights * sds ** 2).sum() / N)
+print("Without the correction: simple random", int(np.ceil(n0)), "; proportional", int(np.ceil(n_proportional)), "; optimal", int(np.ceil(n_optimal)))
+print("With the correction: simple random", int(np.ceil(n_corrected)), "; proportional", int(np.ceil(n_proportional_c)), "; optimal", int(np.ceil(n_optimal_c)))
 
-# 4. Chi-square and F quantities
-chi_square = 9 * sample_sd ** 2 / log_sd ** 2
-second_sample = lw.values[rng.integers(0, len(lw), size=(10000, 10))]
-f_ratio = sample_sd ** 2 / second_sample.std(axis=1, ddof=1) ** 2
-print("Chi-square above 16.92:", round(100 * (chi_square > stats.chi2.ppf(0.95, 9)).mean(), 1), "%; F above 3.18:", round(100 * (f_ratio > stats.f.ppf(0.95, 9, 9)).mean(), 1), "%")
+# 4. Margin of error with 600 children: simple random sample and 20 schools of 30
+print("Margin of error: simple random sample", round(z * srs_se, 3), "; schools", round(z * school_means.std(), 3))
 
-# 5. Limits of the three distributions
-print("Student t, 9 df, 97.5%:", round(stats.t.ppf(0.975, 9), 3), "; chi-square, 9 df, 95%:", round(stats.chi2.ppf(0.95, 9), 2), "; F, 9 and 9 df, 95%:", round(stats.f.ppf(0.95, 9, 9), 2))
-'''
-
-EX1 = '''# 1. Calls between 12:00 and 12:59 on each day
-counts12 = df[df["hour"] == 12].groupby("day").size().reindex(range(1, 91), fill_value=0)
-
-# 2. Mean and variance of the counts
-print("Mean:", round(counts12.mean(), 2), "; variance:", round(counts12.var(ddof=0), 2), "; range:", counts12.min(), "to", counts12.max())
-'''
-EX3 = '''# 1. Poisson probabilities with the mean of 18:00-18:59
-print("P(X = 5):", round(stats.poisson.pmf(5, mu), 4), "; P(X <= 5):", round(stats.poisson.cdf(5, mu), 4), "; P(X >= 10):", round(1 - stats.poisson.cdf(9, mu), 4))
-print("Days with 10 or more calls:", (counts >= 10).sum(), "of 90 =", round(100 * (counts >= 10).mean(), 1), "%")
-'''
-EX4 = '''# 1. Calls between 03:00 and 03:59 on each day
-counts3 = df[df["hour"] == 3].groupby("day").size().reindex(range(1, 91), fill_value=0)
-mu3 = counts3.mean()
-print("Mean:", round(mu3, 2), "; variance:", round(counts3.var(ddof=0), 2))
-
-# 2. Poisson probabilities of no call and of 5 or more calls, and the fractions of days
-print("P(X = 0):", round(stats.poisson.pmf(0, mu3), 4), "; P(X >= 5):", round(1 - stats.poisson.cdf(4, mu3), 4))
-print("Days with no call:", (counts3 == 0).sum(), "=", round(100 * (counts3 == 0).mean(), 1), "%; days with 5 or more:", (counts3 >= 5).sum(), "=", round(100 * (counts3 >= 5).mean(), 1), "%")
-'''
-EX5 = '''# 1. Binomial probabilities for 12 calls with the fraction of ambulance calls
-print("p =", round(p, 4), "; P(X = 0):", round(stats.binom.pmf(0, 12, p), 4), "; P(X >= 3):", round(1 - stats.binom.cdf(2, 12, p), 4))
-
-# 2. Blocks of 12 consecutive calls with 3 or more ambulance calls
-print("Blocks with 3 or more:", (blocks >= 3).sum(), "of", len(blocks), "=", round(100 * (blocks >= 3).mean(), 1), "%; the model expects about", round(len(blocks) * (1 - stats.binom.cdf(2, 12, p))))
-'''
-EX6 = '''# 1. Hypergeometric and binomial probabilities of exactly 2 ambulance calls
-print("Hypergeometric P(X = 2):", round(stats.hypergeom.pmf(2, N, K, m), 4), "; binomial P(X = 2):", round(stats.binom.pmf(2, m, K / N), 4))
-'''
-EX11 = '''# 1. Fractions of the waits and the lognormal values
-print("Record: 60 s or less", round(100 * (w <= 60).mean(), 2), "%; 120 s or less", round(100 * (w <= 120).mean(), 2), "%; more than 300 s", round(100 * (w > 300).mean(), 2), "%")
-print("Lognormal: 60 s or less", round(100 * stats.norm.cdf((log(60) - log_mean) / log_sd), 1), "%; 120 s or less", round(100 * stats.norm.cdf((log(120) - log_mean) / log_sd), 1), "%; more than 300 s", round(100 * stats.norm.sf((log(300) - log_mean) / log_sd), 1), "%")
-'''
-EX12 = '''# 1. Normal model with the mean and standard deviation of the waits
-print("P(X < 0) =", round(stats.norm.cdf(0, wait_mean, wait_sd), 4), "; P(X > 240) =", round(stats.norm.sf(240, wait_mean, wait_sd), 4))
-'''
-EX13 = '''# 1. Lognormal model: more than 180 seconds, and the 99th percentile
-z180 = (log(180) - log_mean) / log_sd
-print("z =", round(z180, 2), "; P(Y > 180) =", round(stats.norm.sf(z180), 3), "; observed:", round((w > 180).mean(), 3))
-print("99th percentile of the model:", round(exp(log_mean + stats.norm.ppf(0.99) * log_sd), 1), "; of the record:", round(w.quantile(0.99), 1))
-'''
-EX15 = '''# 1. Standardized mean of 10,000 samples of 10 logarithms (seed 12)
-rng = np.random.default_rng(12)
-draws = lw.values[rng.integers(0, len(lw), size=(10000, 10))]
-t_stat = (draws.mean(axis=1) - log_mean) / (draws.std(axis=1, ddof=1) / sqrt(10))
-print("Beyond 1.96:", round(100 * (abs(t_stat) > 1.96).mean(), 1), "%; beyond 2.262:", round(100 * (abs(t_stat) > stats.t.ppf(0.975, 9)).mean(), 1), "%")
+# 5. Visit all 48 schools and examine 20 or 30 children in each (school means weighted by school size)
+school_sd = df.groupby("school")["dmft"].std(ddof=0).values
+school_n = df.groupby("school").size().values
+for m in (20, 30):
+    variance_m = ((school_n / N) ** 2 * school_sd ** 2 / m * (1 - m / school_n)).sum()
+    print("All 48 schools,", m, "children in each:", 48 * m, "children; margin", round(z * sqrt(variance_m), 3))
 '''
 
-
-EX7 = '''# 1. Geometric probabilities with p = 0.1786
-print("P(X = 3):", round((1 - p) ** 2 * p, 4), "; P(X <= 5):", round(stats.geom.cdf(5, p), 3), "; record:", round((gaps_calls <= 5).mean(), 3), "; P(X > 10):", round(stats.geom.sf(10, p), 3), "; record:", round((gaps_calls > 10).mean(), 3))
+EX1 = '''# 1. First 600 children and the whole list
+print("First 600: mean", round(dmft[:600].mean(), 3), "; free of decay", round(100 * (dmft[:600] == 0).mean(), 1), "%; schools", list(df["school"].iloc[:600].unique()))
+print("Whole list: mean", round(mu, 3), "; free of decay", round(100 * (dmft == 0).mean(), 1), "%")
 '''
-EX8 = '''# 1. Calls until the second ambulance call: model and record
-pairs = gaps_calls[: len(gaps_calls) // 2 * 2].reshape(-1, 2).sum(axis=1)
-print("Model mean:", round(2 / p, 2), "; model variance:", round(2 * (1 - p) / p ** 2, 1), "; record mean:", round(pairs.mean(), 2))
+EX2 = '''# 1. The sample of 600 with seed 13
+print("Mean:", round(x.mean(), 3), "; standard deviation:", round(x.std(ddof=1), 3), "; standard error:", round(x.std(ddof=1) / sqrt(600), 4))
 '''
-EX9 = '''# 1. Second of arrival in 18:00-18:59: mean and last 15 minutes
-print("Mean second:", round(seconds.mean(), 1), "; last 15 minutes:", round(100 * (seconds >= 2700).mean(), 1), "%; uniform: 1800 and 25%")
+EX3 = '''# 1. Means of 2,000 samples against the standard error formulas
+print("Mean of the means:", round(means600.mean(), 3), "; standard deviation:", round(means600.std(), 4), "; sigma/sqrt(n):", round(sigma / sqrt(600), 4), "; with the correction:", round(srs_se, 4))
 '''
-EX10 = '''# 1. Gaps of more than 5 minutes
-print("P(gap > 300):", round(exp(-300 / mean_gap), 3), "; record:", round((gaps > 300).mean(), 3))
+EX4 = '''# 1. Variances in 5,000 samples of 10 children
+print("Population variance:", round(sigma ** 2, 3), "; dividing by n:", round(np.mean(variances_n), 3), "; dividing by n - 1:", round(np.mean(variances_n1), 3))
 '''
-EX14 = '''# 1. 40 or more ambulance calls among 200 calls
-print("Exact:", round(1 - stats.binom.cdf(39, n200, p), 4), "; normal:", round(stats.norm.sf(40, mean200, sd200), 4), "; with correction:", round(stats.norm.sf(39.5, mean200, sd200), 4))
+EX5 = '''# 1. Skewness of the means for each sample size
+for n_children in (5, 30, 600):
+    rng = np.random.default_rng(13)
+    sample_means = []
+    for repetition in range(2000):
+        sample_means.append(dmft[rng.choice(N, n_children, replace=False)].mean())
+    print("Samples of", n_children, ": skewness", round(stats.skew(sample_means), 2))
+'''
+EX6 = '''# 1. Interval for the sample of 600 and coverage in 2,000 samples
+print("95% CI:", round(low, 3), "to", round(high, 3), "; contains", mu.round(3), ":", low <= mu <= high, "; coverage in 2,000 samples:", round(100 * hits / 2000, 1), "%")
+'''
+EX7 = '''# 1. Wald and Wilson intervals for both shares
+for label, count in (("Share free of decay:", int((x == 0).sum())), ("Severe:", int((x >= 8).sum()))):
+    share = count / 600
+    wald = z * sqrt(share * (1 - share) / 600)
+    centre = (share + z ** 2 / 1200) / (1 + z ** 2 / 600)
+    half = z * sqrt(share * (1 - share) / 600 + z ** 2 / 1440000) / (1 + z ** 2 / 600)
+    print(label, round(100 * share, 1), "%; Wald", round(100 * (share - wald), 1), "to", round(100 * (share + wald), 1), "; Wilson", round(100 * (centre - half), 1), "to", round(100 * (centre + half), 1))
+'''
+EX8 = '''# 1. Standard errors for the three allocations
+for name, allocation in (("Proportional", np.round(600 * weights)), ("Optimal", optimal), ("Equal", np.array([300, 300]))):
+    variance = (weights ** 2 * sds ** 2 / allocation * (1 - allocation / sizes)).sum()
+    se_h = sds / np.sqrt(allocation) * np.sqrt(1 - allocation / sizes)
+    print(name, "allocation", allocation, "; SE overall", round(sqrt(variance), 4), "; SE public", round(se_h[0], 3), "; SE private", round(se_h[1], 3))
+'''
+EX9 = '''# 1. Design effect and effective sample size of 20 schools of 30 children
+print("Standard deviation of the means:", round(school_means.std(), 4), "; design effect:", round(deff, 2), "; effective sample size:", round(600 / deff))
+'''
+EX10 = '''# 1. The quota sample
+print("Mean:", round(quota.mean(), 3), "; free of decay:", round(100 * (quota == 0).mean(), 1), "%")
+'''
+EX11 = '''# 1. Sample sizes for the mean (margin 0.20) and the share (margin 0.04)
+n_mean = (z * sigma / 0.20) ** 2
+n_share2 = z ** 2 * p_free * (1 - p_free) / 0.04 ** 2
+print("Mean:", round(n_mean, 1), "; with the correction", round(n_mean / (1 + (n_mean - 1) / N), 1), "; share:", round(n_share2, 1), "; with the correction", round(n_share2 / (1 + (n_share2 - 1) / N), 1))
+'''
+EX12 = '''# 1. Margins of error of two designs with 800 children
+se800 = sigma / sqrt(800) * sqrt((N - 800) / (N - 1))
+print("Margin: 800 at random", round(z * se800, 3), "; 20 schools of 40 (design effect 2.3)", round(z * se800 * sqrt(2.3), 3))
 '''
 
 
@@ -443,47 +419,46 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("11.1", "Introduction: the data", "Introdução: os dados")
+    sec("12.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("11.2", "Calls in the evening hour", "As ligações da hora da noite",
-        "How many calls arrive between 18:00 and 18:59, and how much does that number vary from day to day?",
-        "Quantas ligações chegam entre 18:00 e 18:59, e quanto esse número varia de um dia para outro?")
-    cell(C_COUNTS)
-    sec("11.3", "A model for counts in an hour: the Poisson distribution", "Um modelo para contagens em uma hora: a distribuição de Poisson",
-        "How likely is a rush of 14 or more calls in that hour?", "Qual a chance de um pico de 14 ou mais ligações nessa hora?")
-    cell(C_POISSON)
-    sec("11.4", "Ambulance or not: the Bernoulli and binomial distributions", "Ambulância ou não: as distribuições de Bernoulli e binomial",
-        "Of the next 12 calls, how many will need an ambulance?", "Das próximas 12 ligações, quantas precisarão de ambulância?")
-    cell(C_BINOMIAL)
-    sec("11.5", "Recordings drawn without replacement: the hypergeometric distribution", "Gravações sorteadas sem reposição: a distribuição hipergeométrica",
-        "Suppose a supervisor listened to 10 recordings drawn at random from the 142 calls of day 1. In how many of these 10 was it necessary to send an ambulance?",
-        "Suponha que um supervisor ouviu 10 gravações sorteadas entre as 142 ligações do dia 1. Em quantas dessas 10 foi preciso enviar ambulância?")
-    cell(C_HYPER)
-    sec("11.6", "Waiting for the next ambulance call: the geometric and negative binomial distributions", "À espera da próxima ligação com ambulância: as distribuições geométrica e binomial negativa",
-        "How many calls will pass until the next ambulance call, and until the third?", "Quantas ligações passarão até a próxima ligação com ambulância, e até a terceira?")
-    cell(C_GEOM)
-    sec("11.7", "When calls arrive: the uniform, exponential, and gamma distributions", "Quando as ligações chegam: as distribuições uniforme, exponencial e gama",
-        "At what second of the hour does a call arrive, how long until the next call, and how long until the third?",
-        "Em que segundo da hora uma ligação chega, quanto tempo até a próxima ligação e quanto tempo até a terceira?")
-    cell(C_ARRIVALS)
-    sec("11.8", "The wait: a measurement that is not a count", "A espera: uma medida que não é uma contagem",
-        "How long does a caller wait for an operator?", "Quanto tempo quem liga espera por um atendente?")
-    cell(C_WAIT)
-    sec("11.9", "The normal distribution", "A distribuição normal",
-        "Which model gives the chance of a wait of more than four minutes?", "Qual modelo dá a chance de uma espera de mais de quatro minutos?")
-    cell(C_NORMAL)
-    sec("11.10", "Skewed durations: the lognormal distribution", "Durações assimétricas: a distribuição lognormal",
-        "Within what wait does the model estimate that nine callers in ten, or 19 in 20, are answered?", "Em que tempo o modelo estima que nove de cada dez pessoas, ou 19 de cada 20, são atendidas?")
-    cell(C_LOGN)
-    sec("11.11", "Three distributions that the tests will need", "Três distribuições de que os testes precisarão",
-        "Which distributions will the later chapters use to compare days or shifts?", "Quais distribuições os capítulos seguintes usarão para comparar dias ou turnos?")
-    cell(C_TESTS)
-    exs = [("Calls from 12:00 to 12:59", "Ligações de 12:00 a 12:59", EX1), ("The Poisson model for 18:00 to 18:59", "O modelo de Poisson para 18:00 a 18:59", EX3),
-           ("Calls from 03:00 to 03:59", "Ligações de 03:00 a 03:59", EX4), ("Ambulances among 12 calls", "Ambulâncias entre 12 ligações", EX5),
-           ("Drawing without replacement", "Sorteio sem reposição", EX6), ("Calls until the first ambulance call", "Ligações até a primeira ligação com ambulância", EX7),
-           ("Calls until the second ambulance call", "Ligações até a segunda ligação com ambulância", EX8), ("The second of arrival", "O segundo de chegada", EX9),
-           ("Time between calls", "Tempo entre ligações", EX10), ("Fractions of the waits", "Frações das esperas", EX11),
-           ("The normal model for the wait", "O modelo normal para a espera", EX12), ("The lognormal model", "O modelo lognormal", EX13),
-           ("The normal approximation for 200 calls", "A aproximação normal para 200 ligações", EX14), ("Standardized means of samples of 10", "Médias padronizadas de amostras de 10", EX15)]
-    nums = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    sec("12.2", "Whom does the survey describe?", "Quem o levantamento descreve?",
+        "Whom does the survey describe, and does the way the children are chosen change what the result means?",
+        "Quem o levantamento descreve, e o modo de escolher as crianças muda o significado do resultado?")
+    cell(C_FRAME)
+    sec("12.3", "Drawing the children at random", "Sorteando as crianças",
+        "How are 600 children drawn at random, and by what other rules can a probability sample be drawn?",
+        "Como sortear 600 crianças ao acaso, e com que outras regras se pode tirar uma amostra probabilística?")
+    cell(C_SRS)
+    sec("12.4", "How much does the average change from sample to sample?", "Quanto a média muda de amostra para amostra?",
+        "How much would the average dmft change from one sample to another?", "Quanto o dmft médio mudaria de uma amostra para outra?")
+    cell(C_SE)
+    sec("12.5", "What shape does the variation of the average take?", "Qual é o formato da variação da média?",
+        "Do the averages of the samples spread in a bell shape, even though the dmft of the children does not have that shape?", "As médias das amostras se espalham em forma de sino, mesmo que o dmft das crianças não tenha esse formato?")
+    cell(C_CLT)
+    sec("12.6", "The average dmft and a confidence interval", "O dmft médio e um intervalo de confiança",
+        "What is the average dmft in the municipality, and how sure are we?", "Qual é o dmft médio no município, e quão seguros estamos?")
+    cell(C_CIMEAN)
+    sec("12.7", "Shares of children and the Wald and Wilson intervals", "Parcelas de crianças e os intervalos de Wald e de Wilson",
+        "What share of the children is free of decay, or has severe decay, and how sure are we?",
+        "Que parcela das crianças está livre de cárie, ou tem cárie grave, e quão seguros estamos?")
+    cell(C_CIPROP)
+    sec("12.8", "Stratifying by type of school", "Estratificando pelo tipo de escola",
+        "Should private and public schools be sampled separately?", "As escolas particulares e públicas devem ser amostradas separadamente?")
+    cell(C_STRATA)
+    sec("12.9", "Sampling schools instead of children", "Sorteando escolas em vez de crianças",
+        "Can the survey visit only some of the schools?", "O levantamento pode visitar só algumas das escolas?")
+    cell(C_CLUSTER)
+    sec("12.10", "When there is no list of children", "Quando não há lista de crianças",
+        "When there is no list of children, what can be done?", "Quando não há lista de crianças, o que se pode fazer?")
+    cell(C_QUOTA)
+    sec("12.11", "How many children must be examined?", "Quantas crianças precisam ser examinadas?",
+        "How many children must be examined?", "Quantas crianças precisam ser examinadas?")
+    cell(C_SIZE)
+    exs = [("The first 600 children", "As primeiras 600 crianças", EX1), ("One simple random sample", "Uma amostra aleatória simples", EX2),
+           ("Many simple random samples", "Muitas amostras aleatórias simples", EX3), ("Dividing by n or by n - 1", "Dividir por n ou por n - 1", EX4),
+           ("Skewness of the means", "Assimetria das médias", EX5), ("Confidence interval for the mean", "Intervalo de confiança para a média", EX6),
+           ("Wald and Wilson intervals", "Intervalos de Wald e de Wilson", EX7), ("Allocations", "Alocações", EX8),
+           ("Sampling schools", "Sorteando escolas", EX9), ("A quota sample", "Uma amostra por cotas", EX10),
+           ("Sample sizes", "Tamanhos de amostra", EX11), ("Two designs with 800 children", "Dois delineamentos com 800 crianças", EX12)]
+    nums = list(range(1, 13))
     return S, [(nums[i], T(a, b), code(c)) for i, (a, b, c) in enumerate(exs)]

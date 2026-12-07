@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chapter 1. Populations, Samples, and Data</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Chapter 2. Variables and Measurement Scales</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,35 +7801,35 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 1</b></a><span>Chapter 1. Populations, Samples, and Data</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 1</b></a><span>Chapter 2. Variables and Measurement Scales</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24f7c209">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4d17ab2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Chapter-1-%C2%B7-Populations,-Samples,-and-Data:-companion-notebook">Chapter 1 · Populations, Samples, and Data: companion notebook<a class="anchor-link" href="#Chapter-1-%C2%B7-Populations,-Samples,-and-Data:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 1</em></p>
+<h1 id="Chapter-2-%C2%B7-Variables-and-Measurement-Scales:-companion-notebook">Chapter 2 · Variables and Measurement Scales: companion notebook<a class="anchor-link" href="#Chapter-2-%C2%B7-Variables-and-Measurement-Scales:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 1</em></p>
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>, and the values are for teaching purposes only.</p>
 </blockquote>
-<p><strong>Part A</strong> follows the chapter's case, the January register of discharges to home of a 500-bed hospital, through the manager's questions; only the sections with a calculation appear (1.1, 1.7, 1.9, and 1.10). <strong>Part B</strong> gives the written solution of every chapter exercise (1 to 9; statements are in the book) and, for the exercises whose solution needs a calculation (7, 8, and 9), its code and result. The code is plain Python 3 with its standard library only. Run the cells in order.</p>
-<h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/register.csv</code>: 1,200 rows, one per discharge episode of January 2026, and five columns: <code>episode_id</code>, <code>patient_id</code>, <code>formalized_at</code> (when the discharge was formalized), <code>departed_at</code> (when the patient left), and <code>delayed</code> (already computed from the two times; the first cell computes it again). Each cell carries the number of the book section it belongs to.</p>
+<p><strong>Part A</strong> follows the chapter's case, one synthetic day of the triage log of an adult emergency department, through the clinical team's questions; only the sections with a calculation appear (2.1 and 2.7). <strong>Part B</strong> gives the written solution of every chapter exercise (1 to 13; statements are in the book) and, for the exercises whose solution needs a calculation (12 and 13), its code and result. The code is plain Python 3 with its standard library only. Run the cells in order.</p>
+<h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/triage.csv</code>: 200 rows, one per visit of March 9, 2026, and 12 columns: <code>visit_id</code>, <code>arrived_at</code>, <code>seen_at</code> (empty when the patient left before being seen), <code>arrival_route</code> (1 walk-in, 2 ambulance, 3 transfer), <code>sex</code>, <code>age_years</code>, <code>triage_level</code> (1 most urgent to 5 least urgent), <code>pain</code> (none, mild, moderate, severe), <code>temp_c</code> (empty when not recorded), <code>heart_rate</code>, <code>prior_visits</code>, and <code>admitted</code>. <code>data/triage_check.csv</code>: the first 12 visits as they were first typed, with three recording problems planted for the validation step. Each cell carries the number of the book section it belongs to.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe367618">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe8903ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.1-Introduction:-the-data">1.1 Introduction: the data<a class="anchor-link" href="#1.1-Introduction:-the-data">¶</a></h3>
+<h3 id="2.1-Introduction:-the-data">2.1 Introduction: the data<a class="anchor-link" href="#2.1-Introduction:-the-data">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=37766b55">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32887806">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7837,21 +7837,20 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Read the register: one row is one discharge episode</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Read the log: every cell arrives as text, the age included</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/register.csv"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
-    <span class="n">population</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/triage.csv"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+    <span class="n">visits</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The log has"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">),</span> <span class="s2">"records (one per visit) and"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"fields."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Type of age_years as read:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">visits</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"age_years"</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 
-<span class="c1"># 2. Count rows and columns</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"The register has"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">population</span><span class="p">),</span> <span class="s2">"rows (one per discharge episode) and"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">population</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"columns."</span><span class="p">)</span>
-
-<span class="c1"># 3. The first five rows</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">population</span><span class="p">[:</span><span class="mi">5</span><span class="p">]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"episode_id"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"formalized_at"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"departed_at"</span><span class="p">])</span>
+<span class="c1"># 2. The identifier distinguishes the records and finds any of them; it measures nothing</span>
+<span class="n">by_id</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="n">by_id</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">row</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Distinct visit_id:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">by_id</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7864,29 +7863,26 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>The register has 1200 rows (one per discharge episode) and 5 columns.
-A0001 P0001 2026-01-04T08:00 2026-01-04T13:00
-A0002 P0002 2026-01-04T08:15 2026-01-04T14:15
-A0003 P0003 2026-01-04T08:30 2026-01-04T15:30
-A0004 P0004 2026-01-04T08:45 2026-01-04T16:45
-A0005 P0005 2026-01-04T08:00 2026-01-04T13:00
+<pre>The log has 200 records (one per visit) and 12 fields.
+Type of age_years as read: str
+Distinct visit_id: 200
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92bc62a3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a98b266d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.7-Defining-the-event-to-be-counted">1.7 Defining the event to be counted<a class="anchor-link" href="#1.7-Defining-the-event-to-be-counted">¶</a></h3><p><em>When does a discharge count as delayed, and how many of the 120 sampled episodes were?</em></p>
+<h3 id="2.7-The-triage-log-and-its-dictionary">2.7 The triage log and its dictionary<a class="anchor-link" href="#2.7-The-triage-log-and-its-dictionary">¶</a></h3><p><em>What does the report's average of codes mean, and how is each variable's scale recorded so that a program can apply it?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24580d19">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=078095b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7894,50 +7890,27 @@ A0005 P0005 2026-01-04T08:00 2026-01-04T13:00
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The audit's rule: delayed means MORE than 2 hours between the formalized discharge and the departure</span>
-<span class="n">TARGET_HOURS</span> <span class="o">=</span> <span class="mi">2</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 3. The report's average: what the system did with the arrival route codes (two numberings of the same categories)</span>
+<span class="n">route_a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<span class="n">route_b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"1"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+<span class="n">total_a</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">total_b</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="n">total_a</span> <span class="o">=</span> <span class="n">total_a</span> <span class="o">+</span> <span class="n">route_a</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"arrival_route"</span><span class="p">]]</span>
+    <span class="n">total_b</span> <span class="o">=</span> <span class="n">total_b</span> <span class="o">+</span> <span class="n">route_b</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"arrival_route"</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average route with the numbering 1-2-3:"</span><span class="p">,</span> <span class="n">total_a</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average route with the numbering 3-1-2:"</span><span class="p">,</span> <span class="n">total_b</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">))</span>
 
-<span class="c1"># 2. For each episode, compute the wait in hours and mark the delay (a missing time leaves the wait unknown, never zero)</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">population</span><span class="p">:</span>
-    <span class="n">row</span><span class="p">[</span><span class="s2">"wait"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"formalized_at"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"departed_at"</span><span class="p">]:</span>
-        <span class="n">formalized</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"formalized_at"</span><span class="p">])</span>
-        <span class="n">departed</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"departed_at"</span><span class="p">])</span>
-        <span class="n">wait</span> <span class="o">=</span> <span class="p">(</span><span class="n">departed</span> <span class="o">-</span> <span class="n">formalized</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">3600</span>
-        <span class="k">if</span> <span class="n">wait</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">row</span><span class="p">[</span><span class="s2">"wait"</span><span class="p">]</span> <span class="o">=</span> <span class="n">wait</span>
-            <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">wait</span> <span class="o">&gt;</span> <span class="n">TARGET_HOURS</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">"Check the times of episode"</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"episode_id"</span><span class="p">])</span>
-
-<span class="c1"># 3. Draw the audit sample: 120 episodes at random, without replacement (seed 11, so the draw can be repeated)</span>
-<span class="n">sample</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-
-<span class="c1"># 4. The waits of the sample (an unknown wait is left out)</span>
-<span class="n">waits</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">sample</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"wait"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">waits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"wait"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Episodes reviewed:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Episodes with unknown wait:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">waits</span><span class="p">))</span>
-
-<span class="c1"># 5. Delayed: wait of MORE than 2 hours</span>
-<span class="n">delayed</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">wait</span> <span class="ow">in</span> <span class="n">waits</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">wait</span> <span class="o">&gt;</span> <span class="n">TARGET_HOURS</span><span class="p">:</span>
-        <span class="n">delayed</span> <span class="o">=</span> <span class="n">delayed</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Delayed (more than 2 hours):"</span><span class="p">,</span> <span class="n">delayed</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">waits</span><span class="p">),</span> <span class="s2">"episodes, which is"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">delayed</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">waits</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Median wait (hours):"</span><span class="p">,</span> <span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">waits</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Longest wait (hours):"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">waits</span><span class="p">))</span>
-
-<span class="c1"># 6. The same waits under the rule 2 hours or more</span>
-<span class="n">at_least_two</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">wait</span> <span class="ow">in</span> <span class="n">waits</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">wait</span> <span class="o">&gt;=</span> <span class="n">TARGET_HOURS</span><span class="p">:</span>
-        <span class="n">at_least_two</span> <span class="o">=</span> <span class="n">at_least_two</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"With the rule 2 hours or more:"</span><span class="p">,</span> <span class="n">at_least_two</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">waits</span><span class="p">),</span> <span class="s2">"episodes, which is"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">at_least_two</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">waits</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"The"</span><span class="p">,</span> <span class="n">at_least_two</span> <span class="o">-</span> <span class="n">delayed</span><span class="p">,</span> <span class="s2">"episodes of difference waited exactly 2 hours."</span><span class="p">)</span>
+<span class="c1"># 4. The same for triage level, which is ordinal: the order is kept, the spacing changes</span>
+<span class="n">level_a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+<span class="n">level_b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">:</span> <span class="mi">16</span><span class="p">}</span>
+<span class="n">total_a</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">total_b</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="n">total_a</span> <span class="o">=</span> <span class="n">total_a</span> <span class="o">+</span> <span class="n">level_a</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"triage_level"</span><span class="p">]]</span>
+    <span class="n">total_b</span> <span class="o">=</span> <span class="n">total_b</span> <span class="o">+</span> <span class="n">level_b</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"triage_level"</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average level with the spacing 1-2-3-4-5:"</span><span class="p">,</span> <span class="n">total_a</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average level with the spacing 1-2-4-8-16:"</span><span class="p">,</span> <span class="n">total_b</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7950,30 +7923,16 @@ A0005 P0005 2026-01-04T08:00 2026-01-04T13:00
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Episodes reviewed: 120
-Episodes with unknown wait: 0
-Delayed (more than 2 hours): 24 of 120 episodes, which is 20.0 %
-Median wait (hours): 1.5
-Longest wait (hours): 8.0
-With the rule 2 hours or more: 45 of 120 episodes, which is 37.5 %
-The 21 episodes of difference waited exactly 2 hours.
+<pre>Average route with the numbering 1-2-3: 1.29
+Average route with the numbering 3-1-2: 2.615
+Average level with the spacing 1-2-3-4-5: 3.345
+Average level with the spacing 1-2-4-8-16: 6.035
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27ec02eb">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.9-Sampling-variation">1.9 Sampling variation<a class="anchor-link" href="#1.9-Sampling-variation">¶</a></h3><p><em>Would another random draw of 120 episodes give the same proportion?</em></p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86c5564c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe108195">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7981,24 +7940,27 @@ The 21 episodes of difference waited exactly 2 hours.
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Count the delayed episodes in the whole register (possible only because the data are synthetic)</span>
-<span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">population</span><span class="p">)</span>
-<span class="n">K</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">population</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">K</span> <span class="o">=</span> <span class="n">K</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Whole register:"</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="s2">"delayed of"</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="s2">"episodes, which is"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">K</span> <span class="o">/</span> <span class="n">N</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
-
-<span class="c1"># 2. Draw three samples of 120 episodes, each with a different seed (11, 17, and 42), and count the delayed ones</span>
-<span class="n">sample_number</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">42</span><span class="p">]:</span>
-    <span class="n">sample_number</span> <span class="o">=</span> <span class="n">sample_number</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">draw</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">draw</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">k</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sample"</span><span class="p">,</span> <span class="n">sample_number</span><span class="p">,</span> <span class="s2">"has"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"delayed of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">draw</span><span class="p">),</span> <span class="s2">"episodes, which is"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">draw</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 5. Derived variables: time to be seen (minutes) and fever; a visit with no time seen left before being seen</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"wait_min"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"seen_at"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="n">arrived</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"arrived_at"</span><span class="p">])</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"seen_at"</span><span class="p">])</span>
+        <span class="n">row</span><span class="p">[</span><span class="s2">"wait_min"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">seen</span> <span class="o">-</span> <span class="n">arrived</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">60</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"fever"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"temp_c"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"temp_c"</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">38.0</span><span class="p">:</span>
+            <span class="n">row</span><span class="p">[</span><span class="s2">"fever"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"yes"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">row</span><span class="p">[</span><span class="s2">"fever"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"no"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Time to be seen, V0001:"</span><span class="p">,</span> <span class="n">by_id</span><span class="p">[</span><span class="s2">"V0001"</span><span class="p">][</span><span class="s2">"wait_min"</span><span class="p">],</span> <span class="s2">"minutes; V0002:"</span><span class="p">,</span> <span class="n">by_id</span><span class="p">[</span><span class="s2">"V0002"</span><span class="p">][</span><span class="s2">"wait_min"</span><span class="p">],</span> <span class="s2">"minutes"</span><span class="p">)</span>
+<span class="n">left</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"wait_min"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">left</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Left before being seen:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">left</span><span class="p">),</span> <span class="s2">"visits"</span><span class="p">,</span> <span class="n">left</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">visit_id</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"V0074"</span><span class="p">,</span> <span class="s2">"V0026"</span><span class="p">,</span> <span class="s2">"V0174"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Visit"</span><span class="p">,</span> <span class="n">visit_id</span><span class="p">,</span> <span class="s2">"- temperature"</span><span class="p">,</span> <span class="n">by_id</span><span class="p">[</span><span class="n">visit_id</span><span class="p">][</span><span class="s2">"temp_c"</span><span class="p">],</span> <span class="s2">"- fever:"</span><span class="p">,</span> <span class="n">by_id</span><span class="p">[</span><span class="n">visit_id</span><span class="p">][</span><span class="s2">"fever"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -8011,27 +7973,17 @@ The 21 episodes of difference waited exactly 2 hours.
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Whole register: 216 delayed of 1200 episodes, which is 18.0 %
-Sample 1 has 24 delayed of 120 episodes, which is 20.0 %
-Sample 2 has 22 delayed of 120 episodes, which is 18.33 %
-Sample 3 has 18 delayed of 120 episodes, which is 15.0 %
+<pre>Time to be seen, V0001: 87.0 minutes; V0002: 25.0 minutes
+Left before being seen: 3 visits ['V0025', 'V0050', 'V0093']
+Visit V0074 - temperature 37.6 - fever: no
+Visit V0026 - temperature 38.2 - fever: yes
+Visit V0174 - temperature 40.0 - fever: yes
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f970f115">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.10-Missing-observations">1.10 Missing observations<a class="anchor-link" href="#1.10-Missing-observations">¶</a></h3><p><em>What can the team report when the time of the formalized discharge is missing for 12 of the 120 records?</em></p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23caf000">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=21e9c58f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8039,37 +7991,40 @@ Sample 3 has 18 delayed of 120 episodes, which is 15.0 %
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Make a separate copy of the 120 sampled records (the originals stay intact)</span>
-<span class="n">incomplete</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">sample</span><span class="p">:</span>
-    <span class="n">incomplete</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 6. The scale of each variable decides the summary: counts for categories</span>
+<span class="n">SCALE</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"visit_id"</span><span class="p">:</span> <span class="s2">"identifier"</span><span class="p">,</span> <span class="s2">"arrival_route"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span>
+         <span class="s2">"admitted"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"fever"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"triage_level"</span><span class="p">:</span> <span class="s2">"ordinal"</span><span class="p">,</span>
+         <span class="s2">"pain"</span><span class="p">:</span> <span class="s2">"ordinal"</span><span class="p">,</span> <span class="s2">"arrived_at"</span><span class="p">:</span> <span class="s2">"interval"</span><span class="p">,</span> <span class="s2">"seen_at"</span><span class="p">:</span> <span class="s2">"interval"</span><span class="p">,</span>
+         <span class="s2">"temp_c"</span><span class="p">:</span> <span class="s2">"interval"</span><span class="p">,</span> <span class="s2">"age_years"</span><span class="p">:</span> <span class="s2">"ratio"</span><span class="p">,</span> <span class="s2">"heart_rate"</span><span class="p">:</span> <span class="s2">"ratio"</span><span class="p">,</span>
+         <span class="s2">"prior_visits"</span><span class="p">:</span> <span class="s2">"ratio"</span><span class="p">,</span> <span class="s2">"wait_min"</span><span class="p">:</span> <span class="s2">"ratio"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">scale</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"identifier"</span><span class="p">,</span> <span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"ordinal"</span><span class="p">,</span> <span class="s2">"interval"</span><span class="p">,</span> <span class="s2">"ratio"</span><span class="p">]:</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">SCALE</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">SCALE</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">==</span> <span class="n">scale</span><span class="p">:</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">scale</span> <span class="o">+</span> <span class="s2">":"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
 
-<span class="c1"># 2. In the copy, hide the delay status of the first 12 episodes, as if the formalized discharge time had not been recorded</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">incomplete</span><span class="p">[:</span><span class="mi">12</span><span class="p">]:</span>
-    <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-
-<span class="c1"># 3. Count the selected, known, and unknown statuses and the known delays</span>
-<span class="n">selected</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">incomplete</span><span class="p">)</span>
-<span class="n">known_n</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">known_delays</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">incomplete</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">known_n</span> <span class="o">=</span> <span class="n">known_n</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">known_delays</span> <span class="o">=</span> <span class="n">known_delays</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="n">unknown</span> <span class="o">=</span> <span class="n">selected</span> <span class="o">-</span> <span class="n">known_n</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Selected episodes:"</span><span class="p">,</span> <span class="n">selected</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Known status:"</span><span class="p">,</span> <span class="n">known_n</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Unknown status:"</span><span class="p">,</span> <span class="n">unknown</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Known delays:"</span><span class="p">,</span> <span class="n">known_delays</span><span class="p">)</span>
-
-<span class="c1"># 4. The proportion delayed among the known statuses</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Delayed among the known statuses:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">known_delays</span> <span class="o">/</span> <span class="n">known_n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
-
-<span class="c1"># 5. The range for all selected episodes: every unknown status timely (lowest) or every unknown status delayed (highest)</span>
-<span class="n">lowest</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">known_delays</span> <span class="o">/</span> <span class="n">selected</span>
-<span class="n">highest</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">known_delays</span> <span class="o">+</span> <span class="n">unknown</span><span class="p">)</span> <span class="o">/</span> <span class="n">selected</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Among all"</span><span class="p">,</span> <span class="n">selected</span><span class="p">,</span> <span class="s2">"selected episodes:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lowest</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"% to"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">highest</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="c1"># The counts of the nominal and ordinal variables, in the order of the scale (missing values are counted apart)</span>
+<span class="n">ORDER</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"arrival_route"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">],</span> <span class="s2">"sex"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"F"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">],</span>
+         <span class="s2">"admitted"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"yes"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">],</span> <span class="s2">"fever"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"yes"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">],</span>
+         <span class="s2">"triage_level"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">],</span>
+         <span class="s2">"pain"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"mild"</span><span class="p">,</span> <span class="s2">"moderate"</span><span class="p">,</span> <span class="s2">"severe"</span><span class="p">]}</span>
+<span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">SCALE</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">SCALE</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"ordinal"</span><span class="p">):</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ORDER</span><span class="p">[</span><span class="n">variable</span><span class="p">]:</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">counts</span><span class="p">[</span><span class="s2">"missing"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="s2">"missing"</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">shown</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Counts of"</span><span class="p">,</span> <span class="n">variable</span><span class="p">,</span> <span class="s2">"("</span> <span class="o">+</span> <span class="n">SCALE</span><span class="p">[</span><span class="n">variable</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"):"</span><span class="p">,</span> <span class="n">shown</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8082,19 +8037,179 @@ Sample 3 has 18 delayed of 120 episodes, which is 15.0 %
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Selected episodes: 120
-Known status: 108
-Unknown status: 12
-Known delays: 23
-Delayed among the known statuses: 21.3 %
-Among all 120 selected episodes: 19.2 % to 29.2 %
+<pre>identifier: visit_id
+nominal: arrival_route, sex, admitted, fever
+ordinal: triage_level, pain
+interval: arrived_at, seen_at, temp_c
+ratio: age_years, heart_rate, prior_visits, wait_min
+Counts of arrival_route (nominal): {'1': 155, '2': 32, '3': 13}
+Counts of sex (nominal): {'F': 102, 'M': 98}
+Counts of admitted (nominal): {'yes': 54, 'no': 146}
+Counts of fever (nominal): {'yes': 44, 'no': 152, 'missing': 4}
+Counts of triage_level (ordinal): {'1': 5, '2': 23, '3': 85, '4': 72, '5': 15}
+Counts of pain (ordinal): {'none': 38, 'mild': 80, 'moderate': 51, 'severe': 31}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3dfe3c5d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 7. Interval and ratio: the same three temperatures in three units, and the same two ages in two units</span>
+<span class="n">celsius</span> <span class="o">=</span> <span class="p">[</span><span class="mf">37.0</span><span class="p">,</span> <span class="mf">38.0</span><span class="p">,</span> <span class="mf">39.0</span><span class="p">]</span>
+<span class="n">fahrenheit</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">kelvin</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">celsius</span><span class="p">:</span>
+    <span class="n">fahrenheit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mf">1.8</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">kelvin</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="mf">273.15</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Celsius"</span><span class="p">,</span> <span class="n">celsius</span><span class="p">,</span> <span class="s2">"- ratio of the last to the first:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">celsius</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">celsius</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fahrenheit"</span><span class="p">,</span> <span class="n">fahrenheit</span><span class="p">,</span> <span class="s2">"- ratio of the last to the first:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fahrenheit</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">fahrenheit</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kelvin"</span><span class="p">,</span> <span class="n">kelvin</span><span class="p">,</span> <span class="s2">"- ratio of the last to the first:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">kelvin</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">kelvin</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Age ratio, 80 years against 40 years:"</span><span class="p">,</span> <span class="mi">80</span> <span class="o">/</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"; in months:"</span><span class="p">,</span> <span class="p">(</span><span class="mi">80</span> <span class="o">*</span> <span class="mi">12</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">40</span> <span class="o">*</span> <span class="mi">12</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Celsius [37.0, 38.0, 39.0] - ratio of the last to the first: 1.054
+Fahrenheit [98.6, 100.4, 102.2] - ratio of the last to the first: 1.037
+Kelvin [310.15, 311.15, 312.15] - ratio of the last to the first: 1.006
+Age ratio, 80 years against 40 years: 2.0 ; in months: 2.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=500dff8d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 8. The dictionary's rules, applied to a small file typed by hand</span>
+<span class="n">rules</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"age_years"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"convert"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="mi">110</span><span class="p">},</span>
+    <span class="s2">"triage_level"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"convert"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+    <span class="s2">"temp_c"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"convert"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="mf">30.0</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="mf">43.0</span><span class="p">},</span>
+<span class="p">}</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/triage_check.csv"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+    <span class="n">check</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+
+<span class="n">validated</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">issues</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">check</span><span class="p">:</span>
+    <span class="n">clean</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"visit_id"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">]}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+        <span class="n">rule</span> <span class="o">=</span> <span class="n">rules</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="n">clean</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">text</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">],</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">rule</span><span class="p">[</span><span class="s2">"convert"</span><span class="p">](</span><span class="n">text</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">rule</span><span class="p">[</span><span class="s2">"low"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">rule</span><span class="p">[</span><span class="s2">"high"</span><span class="p">]:</span>
+                <span class="n">clean</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">],</span> <span class="n">name</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">],</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"not allowed:"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="n">validated</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"For review:"</span><span class="p">,</span> <span class="n">issues</span><span class="p">)</span>
+<span class="n">checked</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">validated</span><span class="p">:</span>
+    <span class="n">checked</span><span class="p">[</span><span class="n">record</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">record</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"V0004 triage level after validation:"</span><span class="p">,</span> <span class="n">checked</span><span class="p">[</span><span class="s2">"V0004"</span><span class="p">][</span><span class="s2">"triage_level"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>V0004 triage_level not allowed: 6
+V0007 temp_c missing
+V0008 age_years not allowed: 430
+V0010 temp_c missing
+For review: [('V0004', 'triage_level', '6'), ('V0008', 'age_years', '430')]
+V0004 triage level after validation: None
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3ac85165">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 9. The summaries that the next section reports</span>
+<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">)</span>
+<span class="n">urgent</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">ambulance</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">admitted</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">fever_yes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">fever_no</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"triage_level"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="ow">or</span> <span class="n">row</span><span class="p">[</span><span class="s2">"triage_level"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2"</span><span class="p">:</span>
+        <span class="n">urgent</span> <span class="o">=</span> <span class="n">urgent</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"arrival_route"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2"</span><span class="p">:</span>
+        <span class="n">ambulance</span> <span class="o">=</span> <span class="n">ambulance</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"admitted"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yes"</span><span class="p">:</span>
+        <span class="n">admitted</span> <span class="o">=</span> <span class="n">admitted</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"fever"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yes"</span><span class="p">:</span>
+        <span class="n">fever_yes</span> <span class="o">=</span> <span class="n">fever_yes</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"fever"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"no"</span><span class="p">:</span>
+        <span class="n">fever_no</span> <span class="o">=</span> <span class="n">fever_no</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">known</span> <span class="o">=</span> <span class="n">fever_yes</span> <span class="o">+</span> <span class="n">fever_no</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Triage levels 1 and 2:"</span><span class="p">,</span> <span class="n">urgent</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"visits ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">urgent</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Direct ambulance:"</span><span class="p">,</span> <span class="n">ambulance</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"visits ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">ambulance</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Admitted:"</span><span class="p">,</span> <span class="n">admitted</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"visits ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">admitted</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fever:"</span><span class="p">,</span> <span class="n">fever_yes</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">known</span><span class="p">,</span> <span class="s2">"visits with a recorded temperature ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">fever_yes</span> <span class="o">/</span> <span class="n">known</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Triage levels 1 and 2: 28 of 200 visits = 14.0 %
+Direct ambulance: 32 of 200 visits = 16.0 %
+Admitted: 54 of 200 visits = 27.0 %
+Fever: 44 of 196 visits with a recorded temperature = 22.4 %
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c791023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99a11866">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8105,232 +8220,393 @@ Among all 120 selected episodes: 19.2 % to 29.2 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a905f913">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25eb1b14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-1.-Beds,-episodes,-and-patients">1.12 Exercise 1. Beds, episodes, and patients<a class="anchor-link" href="#1.12-Exercise-1.-Beds,-episodes,-and-patients">¶</a></h3>
+<h3 id="2.9-Exercise-1.-A-heart-failure-register">2.9 Exercise 1. A heart failure register<a class="anchor-link" href="#2.9-Exercise-1.-A-heart-failure-register">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d43ce9e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=258c1cd0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The unit is one discharge to home, the home discharge episode. The target population
-consists of the 1,200 eligible discharge episodes at this hospital during January.
-The 500 beds describe capacity; 1,080 is the number of distinct patients associated
-with those episodes. Neither is the number of episodes.</p>
-<p>A patient can contribute two eligible episodes. Both belong in an episode-based
-audit. If the question instead concerns patients with at least one delayed discharge,
-the unit becomes the patient, and the target population consists of the 1,080 distinct
-patients associated with the eligible episodes. Their stays must be linked so that
-each person is counted once and a delay in any eligible stay is identified. Counting
-episodes cannot by itself provide the patient-level proportion.</p>
+<p>The unit of observation is one enrolled patient; each row is one patient. The
+variables are sex, functional class, ejection fraction, number of admissions, and
+date of enrollment. Record is an identifier: it distinguishes the rows and
+measures nothing. Clinic has the value Cardiology in all four rows, so it is a
+constant in this dataset and cannot distinguish one patient from another.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd4dc07c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e14b5f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-2.-Identify-the-relevant-interval">1.12 Exercise 2. Identify the relevant interval<a class="anchor-link" href="#1.12-Exercise-2.-Identify-the-relevant-interval">¶</a></h3>
+<h3 id="2.9-Exercise-2.-Five-columns-in-a-laboratory">2.9 Exercise 2. Five columns in a laboratory<a class="anchor-link" href="#2.9-Exercise-2.-Five-columns-in-a-laboratory">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=769c9541">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f4bba98b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The interval from formalized discharge to departure is 2.5 hours, exceeding the two-hour reference.
-The additional 30 minutes before the bed becomes available concern preparation of
-the bed, not the patient's waiting after the discharge was formalized. The third timestamp would allow
-a separate investigation of when vacated beds become available for new admissions.</p>
+<p>The accession number is an identifier. Specimen type, degree of hemolysis, and
+rejection are qualitative variables: their values are categories. Potassium
+concentration is a quantitative variable: it results from a measurement.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d95807c7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cff70dda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-3.-An-incomplete-sampling-frame">1.12 Exercise 3. An incomplete sampling frame<a class="anchor-link" href="#1.12-Exercise-3.-An-incomplete-sampling-frame">¶</a></h3>
+<h3 id="2.9-Exercise-3.-Counting-specimen-types">2.9 Exercise 3. Counting specimen types<a class="anchor-link" href="#2.9-Exercise-3.-Counting-specimen-types">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f4788d65">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59c8bb08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The target population contains all 1,200 eligible episodes. The frame contains only
-the 900 weekday episodes. The sample contains the 300 selected episodes. The 300
-weekend episodes have no chance of selection from this frame. Selecting 600 rather
-than 300 weekday episodes would still exclude every weekend episode.</p>
-<p>Request a corrected export with all eligible days and one entry per episode, reconcile
-it to the 1,200-episode register, and then select according to the documented plan.
-The frame's coverage must be corrected before a larger sample can address the
-original question.</p>
+<p>The denominator is the 500 specimens received that week. Blood accounts for
+$320/500=64\%$, urine for $140/500=28\%$, and other specimens for $40/500=8\%$.
+The three proportions add to 100%. Specimen type is nominal, so the codes 1, 2,
+and 3 are names. Their average, $(320\times1+140\times2+40\times3)/500=1.44$,
+would change if the codes were reassigned while the specimens stayed the same.
+It describes the numbering chosen by the system.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0dcbe93">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc1ff874">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-4.-A-census-has-a-defined-boundary">1.12 Exercise 4. A census has a defined boundary<a class="anchor-link" href="#1.12-Exercise-4.-A-census-has-a-defined-boundary">¶</a></h3>
+<h3 id="2.9-Exercise-4.-Functional-class-in-a-cohort">2.9 Exercise 4. Functional class in a cohort<a class="anchor-link" href="#2.9-Exercise-4.-Functional-class-in-a-cohort">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93ca90f6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2587db9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Reviewing all 1,200 eligible episodes is a census of the January discharges to home: every unit
-of the target population is observed. A patient with two discharges contributes two episodes to
-this census, so it is not a census of the 1,080 patients. A patient-level question requires a
-separate definition and the linkage of the episodes of the same person. The register also does
-not include the hospital's other exits, such as transfers and deaths.</p>
-<p>Complete coverage does not verify the accuracy of the recorded times. In the synthetic register it
-would show 216 delayed episodes among 1,200 (18%), which establishes the proportion for January.
-It does not establish February's, when staff, patients, and conditions may differ. Coverage,
-recording accuracy, and application to another period are separate questions.</p>
+<p>Functional class is qualitative on an ordinal scale: the four classes have an
+order, and the distances between them are not defined. Class III or IV comprises
+$45+15=60$ patients, or $60/150=40\%$. The scale does not allow the statement that
+a patient in class IV is twice as limited as a patient in class II, nor that the
+step from I to II equals the step from III to IV.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff8ec997">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e44f4ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-5.-A-parameter-and-a-statistic-for-delayed-discharges">1.12 Exercise 5. A parameter and a statistic for delayed discharges<a class="anchor-link" href="#1.12-Exercise-5.-A-parameter-and-a-statistic-for-delayed-discharges">¶</a></h3>
+<h3 id="2.9-Exercise-5.-Two-codings-of-pain">2.9 Exercise 5. Two codings of pain<a class="anchor-link" href="#2.9-Exercise-5.-Two-codings-of-pain">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27308ffc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5cba65a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The population parameter is the proportion delayed among all 1,200 episodes:</p>
-<p>$$ p=\frac{216}{1{,}200}=0.18=18\%. $$</p>
-<p>The sample statistic is the proportion delayed among the 120 episodes of Sample 3:</p>
-<p>$$ \widehat{p}=\frac{18}{120}=0.15=15\%. $$</p>
-<p>The sample statistic is 3 percentage points lower. The sample contains only a selection of
-episodes; another selection can contain a different number delayed (Samples 1 and 2 gave
-20.00% and 18.33%). The population still contains 1,200 episodes and 216 delays. No uncertainty
-interval or sample-size recommendation follows from this comparison alone.</p>
+<p>With the codes 0, 1, 2, 3, ward A gives $(0+0+3+3)/4=1.5$ and ward B gives
+$(1+2+2+2)/4=1.75$, so ward B appears to have more pain. With the codes 0, 1, 2,
+10, ward A gives $(0+0+10+10)/4=5.0$ and ward B again gives 1.75, so ward A
+appears to have more pain. Both codings respect the order of the categories, and
+the comparison reverses. Counts and proportions do not depend on the coding: in
+ward A, two of four patients had severe pain and two had none; in ward B, no
+patient had severe pain and all four had some pain.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=410740be">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a8658c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-6.-Records,-duplicates,-and-missing-observations">1.12 Exercise 6. Records, duplicates, and missing observations<a class="anchor-link" href="#1.12-Exercise-6.-Records,-duplicates,-and-missing-observations">¶</a></h3>
+<h3 id="2.9-Exercise-6.-Meaningful-and-meaningless-statements">2.9 Exercise 6. Meaningful and meaningless statements<a class="anchor-link" href="#2.9-Exercise-6.-Meaningful-and-meaningless-statements">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22b65dc9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34ef640b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The unit is one discharge episode. The rows identify two patients, P0001 and P0002, and three
-distinct episodes, A0001, A1081, and A0002. P0001's two episodes are legitimate separate units
-(a wait of 5 hours and a wait of 30 minutes). A0002 appears twice with the same recorded
-information. Check the source to confirm whether this is a duplicated entry before retaining a
-single record for that episode.</p>
-<p>A0002's departure time is unknown, so its wait is unknown. Recording the departure as the
-formalized time would assert a wait of zero and replace missing information with a different
-claim. The export has evidence of three episodes, but a known wait for only two of them. Those
-counts should remain separate.</p>
+<p>(a) Meaningful: concentration is on a ratio scale, and zero means no potassium.
+(b) Not meaningful: degrees Celsius form an interval scale with an arbitrary zero.
+(c) Meaningful: dates are on an interval scale, and the statement is a difference.
+(d) Meaningful: a duration is on a ratio scale.
+(e) Not meaningful: triage level is ordinal, and its digits are ordered labels.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00a93184">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9cc5bcc4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-7.-Three-draws-from-one-target-population">1.12 Exercise 7. Three draws from one target population<a class="anchor-link" href="#1.12-Exercise-7.-Three-draws-from-one-target-population">¶</a></h3>
+<h3 id="2.9-Exercise-7.-Differences-and-quotients-in-two-units">2.9 Exercise 7. Differences and quotients in two units<a class="anchor-link" href="#2.9-Exercise-7.-Differences-and-quotients-in-two-units">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db29a9d0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bead4f04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The code of this and the next exercise is in Part B of the companion notebook, which
-first runs the chapter's cells through Section 1.9: they read the register,
-classify delays, and create the samples used below.</p>
-<p>Samples 1, 2, and 3 contain 24, 22, and 18 delayed episodes,
-respectively: 20.00%, 18.33%, and 15.00%. The target population remains 1,200 episodes,
-including 216 delays (18%). Each draw selects 120 distinct entries without replacement.</p>
-<p>To check uniqueness, the notebook collects the episode identifiers into a <code>set</code>. A set
-keeps each distinct value once; comparing its size with the sample size detects
-repeated identifiers. An <code>assert</code> statement checks a condition and stops
-execution if the condition is false; here it checks the printed numerical claims.</p>
-<p>All checks pass: each sample contains 120 distinct episodes, and the register
-still contains 1,200 episodes and 216 delays. The samples contain different
-episodes, so their proportions can differ. Three
-realized samples illustrate variation; they do not characterize its full distribution.</p>
+<p>In Celsius, the rise from the first to the third patient is $39.5-36.5=3.0$ and
+from the first to the second $37.5-36.5=1.0$, a quotient of 3. In Fahrenheit the
+values are 97.7, 99.5, and 103.1; the rises are 5.4 and 1.8, and their quotient
+is again 3. The quotient of the third and first values is $39.5/36.5\approx1.082$
+in Celsius and $103.1/97.7\approx1.055$ in Fahrenheit. This follows from the arbitrary zeros of the Celsius and Fahrenheit scales: ratios of differences are preserved, and ratios of values are not.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fc008a71">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5baed7b1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="2.9-Exercise-8.-Discrete-or-continuous">2.9 Exercise 8. Discrete or continuous<a class="anchor-link" href="#2.9-Exercise-8.-Discrete-or-continuous">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8608eef">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The number of medications and the number of falls are discrete: they result from
+counting. Weight, systolic blood pressure, and serum creatinine are continuous:
+they result from measuring, and a finer instrument would distinguish intermediate
+values. A blood pressure recorded to the nearest 2 mmHg is a whole number by construction,
+and the variable is continuous all the same. The recording rule limits the
+stored values; it does not change the nature of the quantity.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43bf3520">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="2.9-Exercise-9.-Body-mass-index-and-obesity">2.9 Exercise 9. Body mass index and obesity<a class="anchor-link" href="#2.9-Exercise-9.-Body-mass-index-and-obesity">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8eabe7fe">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The height squared is $1.80^2=3.24$. The indices are $96.9/3.24\approx29.9$,
+$97.5/3.24\approx30.1$, and $145.8/3.24=45.0$. By the clinic's definition the first
+patient is not obese and the other two are. The first two patients are most alike
+in the index, differing by 0.2, and they fall in different categories. The second
+and third are alike in the category and differ by 14.9. The index is a derived
+quantitative variable on a ratio scale. The obesity status is a derived binary
+variable on a nominal scale.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb56a266">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="2.9-Exercise-10.-An-age-recorded-in-groups">2.9 Exercise 10. An age recorded in groups<a class="anchor-link" href="#2.9-Exercise-10.-An-age-recorded-in-groups">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b60d72d9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The registry cannot supply the proportion aged 70 or older. The group 65 and older
+contains those patients together with patients aged 65 to 69, and nothing in the
+record separates them. Age in years, or the date of birth together with the date of the record, should have been
+recorded; any grouping of ages in years could then have been derived. Categorizing runs from the
+finer record to the coarser one and cannot be reversed.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d84e405c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="2.9-Exercise-11.-A-data-dictionary-for-the-register">2.9 Exercise 11. A data dictionary for the register<a class="anchor-link" href="#2.9-Exercise-11.-A-data-dictionary-for-the-register">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81b80d22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Scale</th>
+<th>Values or unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record</td>
+<td>identifier</td>
+<td></td>
+<td>one per patient</td>
+</tr>
+<tr>
+<td>Clinic</td>
+<td>qualitative</td>
+<td>nominal</td>
+<td>constant in this file (Cardiology in every row)</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>qualitative, binary</td>
+<td>nominal</td>
+<td>F, M</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>qualitative</td>
+<td>ordinal</td>
+<td>I, II, III, IV</td>
+</tr>
+<tr>
+<td>EF</td>
+<td>quantitative, continuous</td>
+<td>ratio</td>
+<td>percent, 0 to 100</td>
+</tr>
+<tr>
+<td>Admissions</td>
+<td>quantitative, discrete</td>
+<td>ratio</td>
+<td>0, 1, 2, ... in the previous year</td>
+</tr>
+<tr>
+<td>Enrolled</td>
+<td>quantitative</td>
+<td>interval</td>
+<td>calendar date</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cde21efb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="2.9-Exercise-12.-Pain-and-prior-visits-in-the-triage-log">2.9 Exercise 12. Pain and prior visits in the triage log<a class="anchor-link" href="#2.9-Exercise-12.-Pain-and-prior-visits-in-the-triage-log">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d5599a5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The counts in the order of the scale are 38, 80, 51, and 31 for none, mild,
+moderate, and severe. At least moderate pain was recorded in $51+31=82$ of 200
+visits, or 41%. After conversion with <code>int</code>, 29 visits were made by
+patients with three or more visits in the preceding 12 months, or 14.5%.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=45126cdf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. For each seed, check that the draw has 120 distinct episodes (a set keeps each value once)</span>
-<span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">42</span><span class="p">]:</span>
-    <span class="n">draw</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-    <span class="n">identifiers</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">draw</span><span class="p">:</span>
-        <span class="n">identifiers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"episode_id"</span><span class="p">])</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Seed"</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="s2">"has"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">draw</span><span class="p">),</span> <span class="s2">"episodes,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">identifiers</span><span class="p">),</span> <span class="s2">"distinct"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Count the pain categories in the order of the scale and the visits of patients with three or more prior visits</span>
+<span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"mild"</span><span class="p">,</span> <span class="s2">"moderate"</span><span class="p">,</span> <span class="s2">"severe"</span><span class="p">]</span>
+<span class="n">pain_counts</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
+    <span class="n">pain_counts</span><span class="p">[</span><span class="n">category</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">frequent</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="n">pain_counts</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"pain"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">pain_counts</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"pain"</span><span class="p">]]</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"prior_visits"</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">frequent</span> <span class="o">=</span> <span class="n">frequent</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pain counts:"</span><span class="p">,</span> <span class="n">pain_counts</span><span class="p">)</span>
 
-<span class="c1"># 2. The register still has 1,200 episodes, 216 of them delayed</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Register:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">population</span><span class="p">),</span> <span class="s2">"episodes, of which"</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="s2">"delayed."</span><span class="p">)</span>
+<span class="c1"># 2. The two proportions</span>
+<span class="n">at_least_moderate</span> <span class="o">=</span> <span class="n">pain_counts</span><span class="p">[</span><span class="s2">"moderate"</span><span class="p">]</span> <span class="o">+</span> <span class="n">pain_counts</span><span class="p">[</span><span class="s2">"severe"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"At least moderate pain:"</span><span class="p">,</span> <span class="n">at_least_moderate</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">),</span> <span class="s2">"visits ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">at_least_moderate</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Three or more visits in the preceding 12 months:"</span><span class="p">,</span> <span class="n">frequent</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">),</span> <span class="s2">"visits ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">frequent</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visits</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8343,81 +8619,68 @@ realized samples illustrate variation; they do not characterize its full distrib
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Seed 11 has 120 episodes, 120 distinct
-Seed 17 has 120 episodes, 120 distinct
-Seed 42 has 120 episodes, 120 distinct
-Register: 1200 episodes, of which 216 delayed.
+<pre>Pain counts: {'none': 38, 'mild': 80, 'moderate': 51, 'severe': 31}
+At least moderate pain: 82 of 200 visits = 41.0 %
+Three or more visits in the preceding 12 months: 29 of 200 visits = 14.5 %
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=277f5f83">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2771be07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-8.-An-incomplete-sample">1.12 Exercise 8. An incomplete sample<a class="anchor-link" href="#1.12-Exercise-8.-An-incomplete-sample">¶</a></h3>
+<h3 id="2.9-Exercise-13.-A-rule-for-heart-rate">2.9 Exercise 13. A rule for heart rate<a class="anchor-link" href="#2.9-Exercise-13.-A-rule-for-heart-rate">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cbe86aeb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8eb46670">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The sample contains 120 selected episodes: 108 known statuses, 12 unknown statuses,
-and 23 known delays. Among known statuses, $23/108\approx21.3\%$. Among all selected
-episodes, the number delayed can be as small as 23 or as large as $23+12=35$,
-giving approximately 19.2%-29.2%. The latter range describes the selected group
-under missing information; it is not a population confidence interval.</p>
-<p>The notebook recreates Sample 1, hides 12 statuses in a separate copy,
-and confirms the observed proportion and the two bounds calculated above.</p>
-<p>The notebook's output confirms 23 known delays among 108 observed statuses (21.3%).
-The bounds use all 120 selected episodes: assigning the 12 unknown statuses
-to timely or delayed gives 19.2% or 29.2%, respectively.</p>
+<p>For this exercise, choose 30 and 220 beats per minute as limits that trigger
+review, not as the boundaries of possible heart rates. The rule is
+<code>{"convert": int, "low": 30, "high": 220}</code>, applied record by record: each heart rate is converted
+and compared with the two limits. With these limits, no
+heart rate in the 200 records is missing and none is flagged. A value inside the
+limits can still be wrong: 84 typed instead of 48 passes the range check. A value
+outside them requires investigation rather than automatic correction or deletion.
+Verification requires comparison with the source record. The limits are teaching choices,
+wide enough that no plausible adult heart rate is flagged. The loop below applies the rule to the 200 records.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb9fc4b3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=189dbf93">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Recreate Sample 1 and make a separate copy</span>
-<span class="n">sample</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">incomplete</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">sample</span><span class="p">:</span>
-    <span class="n">incomplete</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The rule for heart rate: limits that trigger review (plausibility limits, not the boundaries of possible heart rates)</span>
+<span class="n">rule</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"convert"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="mi">220</span><span class="p">}</span>
 
-<span class="c1"># 2. Hide the first 12 statuses</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">incomplete</span><span class="p">[:</span><span class="mi">12</span><span class="p">]:</span>
-    <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-
-<span class="c1"># 3. Count the known statuses and the known delays</span>
-<span class="n">known_n</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">known_delays</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">incomplete</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">known_n</span> <span class="o">=</span> <span class="n">known_n</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"delayed"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">known_delays</span> <span class="o">=</span> <span class="n">known_delays</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="n">selected_n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">incomplete</span><span class="p">)</span>
-<span class="n">missing_n</span> <span class="o">=</span> <span class="n">selected_n</span> <span class="o">-</span> <span class="n">known_n</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Selected:"</span><span class="p">,</span> <span class="n">selected_n</span><span class="p">,</span> <span class="s2">"; known:"</span><span class="p">,</span> <span class="n">known_n</span><span class="p">,</span> <span class="s2">"; unknown:"</span><span class="p">,</span> <span class="n">missing_n</span><span class="p">,</span> <span class="s2">"; known delays:"</span><span class="p">,</span> <span class="n">known_delays</span><span class="p">)</span>
-
-<span class="c1"># 4. The proportion among the known statuses and the two bounds for all selected episodes</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Among the known statuses:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">known_delays</span> <span class="o">/</span> <span class="n">known_n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
-<span class="n">lower</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">known_delays</span> <span class="o">/</span> <span class="n">selected_n</span>
-<span class="n">upper</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">known_delays</span> <span class="o">+</span> <span class="n">missing_n</span><span class="p">)</span> <span class="o">/</span> <span class="n">selected_n</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Among all"</span><span class="p">,</span> <span class="n">selected_n</span><span class="p">,</span> <span class="s2">"selected episodes:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"% to"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="c1"># 2. Apply it to the 200 records</span>
+<span class="n">missing</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">flagged</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"heart_rate"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">text</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="n">missing</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">rule</span><span class="p">[</span><span class="s2">"convert"</span><span class="p">](</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">"low"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">rule</span><span class="p">[</span><span class="s2">"high"</span><span class="p">]):</span>
+            <span class="n">flagged</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"visit_id"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Missing heart rates:"</span><span class="p">,</span> <span class="n">missing</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Heart rates not allowed:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">flagged</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8430,110 +8693,22 @@ to timely or delayed gives 19.2% or 29.2%, respectively.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Selected: 120 ; known: 108 ; unknown: 12 ; known delays: 23
-Among the known statuses: 21.3 %
-Among all 120 selected episodes: 19.2 % to 29.2 %
+<pre>Missing heart rates: 0
+Heart rates not allowed: 0
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e2c7d32">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.12-Exercise-9.-Define-the-next-process-audit">1.12 Exercise 9. Define the next process audit<a class="anchor-link" href="#1.12-Exercise-9.-Define-the-next-process-audit">¶</a></h3>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6fd928c9">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The post-vacating intervals total $20+50+30+10+40=150$ minutes. Waiting for cleaning
-to start is longest at 50 minutes; cleaning itself takes 30 minutes.</p>
-<p>For a January study of that wait, one bed-vacating event is the unit. Define the
-eligible wards and dates, list all eligible vacating events, and obtain the vacating,
-request, and cleaning-start timestamps. Include events still awaiting cleaning;
-restricting the register to completed cleanings would exclude the unresolved waits.
-The team must also define the observation cutoff and record each event's status at
-that time. Review assignment and staffing records to investigate why a wait occurred.
-One illustrated event identifies an interval to study, not its hospital-wide frequency.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c4eceed4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The six events of one synthetic bed-vacating episode (from Figure 1.2)</span>
-<span class="n">events</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"vacated"</span><span class="p">,</span> <span class="s2">"2026-01-04T13:00"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"cleaning requested"</span><span class="p">,</span> <span class="s2">"2026-01-04T13:20"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"cleaning started"</span><span class="p">,</span> <span class="s2">"2026-01-04T14:10"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"cleaning finished"</span><span class="p">,</span> <span class="s2">"2026-01-04T14:40"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"bed ready"</span><span class="p">,</span> <span class="s2">"2026-01-04T14:50"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"next patient in"</span><span class="p">,</span> <span class="s2">"2026-01-04T15:30"</span><span class="p">),</span>
-<span class="p">]</span>
-
-<span class="c1"># 2. Minutes between each event and the next, with the longest interval</span>
-<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">longest_name</span> <span class="o">=</span> <span class="s2">""</span>
-<span class="n">longest_minutes</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
-    <span class="n">name_a</span><span class="p">,</span> <span class="n">time_a</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">name_b</span><span class="p">,</span> <span class="n">time_b</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="n">minutes</span> <span class="o">=</span> <span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">time_b</span><span class="p">)</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">time_a</span><span class="p">))</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">60</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">name_a</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">name_b</span> <span class="o">+</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="s2">"minutes"</span><span class="p">)</span>
-    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">minutes</span>
-    <span class="k">if</span> <span class="n">minutes</span> <span class="o">&gt;</span> <span class="n">longest_minutes</span><span class="p">:</span>
-        <span class="n">longest_minutes</span> <span class="o">=</span> <span class="n">minutes</span>
-        <span class="n">longest_name</span> <span class="o">=</span> <span class="n">name_a</span> <span class="o">+</span> <span class="s2">" to "</span> <span class="o">+</span> <span class="n">name_b</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Total from bed vacating to the next patient:"</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="s2">"minutes"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Longest interval:"</span><span class="p">,</span> <span class="n">longest_name</span><span class="p">,</span> <span class="s2">"("</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">longest_minutes</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" minutes)"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>vacated to cleaning requested: 20.0 minutes
-cleaning requested to cleaning started: 50.0 minutes
-cleaning started to cleaning finished: 30.0 minutes
-cleaning finished to bed ready: 10.0 minutes
-bed ready to next patient in: 40.0 minutes
-Total from bed vacating to the next patient: 150.0 minutes
-Longest interval: cleaning requested to cleaning started (50.0 minutes)
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80370311">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30f06545">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<p><em>Synthetic data (<code>generate_data.py</code>, no random numbers). Teaching values only; nothing here is an estimate for a real hospital.</em></p>
+<p><em>Synthetic data (<code>generate_data.py</code>, seed 3). Teaching values only; nothing here is an estimate for a real department.</em></p>
 </div>
 </div>
 </div>

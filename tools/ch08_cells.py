@@ -1,71 +1,115 @@
-"""All code cells of the Chapter 7 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the two-by-two table and the
-risk ratio are computed inline each time). The book draws the figures; the notebook prints the same numbers. The Portuguese cell is the same code with the comments
-and printed text translated through the TR table (exact substrings, longest first)."""
+"""All code cells of the Chapter 8 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the predictive values and
+the post-test probabilities are computed inline in loops). The book draws the figures; the notebook prints the same numbers. The Portuguese cell is the same
+code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
- ("# 1. Read the population of 24,000 operations in 12 hospitals (blank registry fields are kept as empty text, not as missing values)", "# 1. Ler a população de 24.000 operações em 12 hospitais (campos em branco do registro ficam como texto vazio, não como valores faltantes)"),
- ("Operations:", "Operações:"),
- ("; share followed by infection within 30 days:", "; proporção seguida de infecção em 30 dias:"),
- ("# 2. The 12 hospitals: share of contaminated operations and month of adoption of the bundle (empty when it was never adopted)", "# 2. Os 12 hospitais: proporção de operações contaminadas e mês de adoção do pacote (vazio quando nunca foi adotado)"),
- ("# 1. One row per hospital: the share of contaminated operations, of patients with the bundle, and of infections (in %)", "# 1. Uma linha por hospital: a proporção de operações contaminadas, de pacientes com o pacote e de infecções (em %)"),
- ("# 2. The correlation across hospitals between the bundle share and the infection share", "# 2. A correlação entre hospitais da proporção com o pacote e da proporção de infecções"),
- ("Correlation between the bundle share and the infection share:", "Correlação entre a proporção com o pacote e a proporção de infecções:"),
- ("# 1. The cohort: the operations on or after the month each hospital adopted the bundle (99 for the three that never did)", "# 1. A coorte: as operações a partir do mês em que cada hospital adotou o pacote (99 para os três que nunca adotaram)"),
- ("# 2. The two-by-two table of the bundle and infection in the cohort, and the risk ratio of the bundle", "# 2. A tabela dois por dois do pacote e da infecção na coorte e a razão de riscos do pacote"),
- ("Operations in the cohort:", "Operações na coorte:"),
- ("; cells a, b, c, d:", "; células a, b, c, d:"),
- ("; risk ratio:", "; razão de riscos:"),
- ("# 3. The risk ratio of the bundle within each combination of surgery class and diabetes", "# 3. A razão de riscos do pacote dentro de cada combinação de classe de cirurgia e diabetes"),
- ("\"Class\"", "\"Classe\""),
- ("\"; diabetes\"", "\"; diabetes\""),
- ("\": risk ratio\"", "\": razão de riscos\""),
- ("# 4. Only the patients with complete follow-up: the cells and the risk ratio", "# 4. Só os pacientes com seguimento completo: as células e a razão de riscos"),
- ("Complete records:", "Registros completos:"),
- ("# 5. The share of patients with and without complete follow-up, by bundle and infection", "# 5. A proporção de pacientes sem e com seguimento completo, por pacote e infecção"),
- ("# 1. All the cases of infection in the cohort, and two controls per case drawn from the cohort patients without infection (seed 8)", "# 1. Todos os casos de infecção na coorte e dois controles por caso sorteados entre os pacientes da coorte sem infecção (semente 8)"),
- ("Cases:", "Casos:"),
- ("; odds ratio:", "; razão de chances:"),
- ("# 2. The invalid comparison: the same number of controls drawn from the whole population, hospitals that never adopted the bundle included", "# 2. A comparação inválida: o mesmo número de controles sorteados da população inteira, incluindo hospitais que nunca adotaram o pacote"),
- ("Invalid controls - cells a, b, c, d:", "Controles inválidos - células a, b, c, d:"),
- ("# 1. Recode every blank of the registry bundle field as \"no\", and count the blanks first (the silent decision made visible)", "# 1. Recodificar todo branco do campo de pacote do registro como \"no\", contando antes os brancos (a decisão silenciosa tornada visível)"),
- ("Blank fields:", "Campos em branco:"),
- ("; share of blanks among the patients who did receive the bundle:", "; proporção de brancos entre os pacientes que receberam o pacote:"),
- ("# 2. The risk ratio of the bundle with the registry field", "# 2. A razão de riscos do pacote com o campo do registro"),
- ("Risk ratio with the registry field:", "Razão de riscos com o campo do registro:"),
- ("# 1. The risk ratio of smoking for infection in the whole population, with true smoking and with reported smoking", "# 1. A razão de riscos do tabagismo para infecção na população inteira, com o tabagismo verdadeiro e com o relatado"),
- ("Risk ratio of smoking, using", "Razão de riscos do tabagismo, usando"),
- ("# 2. True against reported smoking: the misclassification table that an investigator does not see", "# 2. Tabagismo verdadeiro contra relatado: a tabela de classificação errada que um investigador não vê"),
- ("# 3. The risk ratio of the bundle in the cohort with the infection classified by assessor A", "# 3. A razão de riscos do pacote na coorte com a infecção classificada pelo avaliador A"),
- ("Risk ratio of the bundle with assessor A:", "Razão de riscos do pacote com o avaliador A:"),
- ("# 1. The table of the two assessors, and the observed agreement", "# 1. A tabela dos dois avaliadores e a concordância observada"),
- ("# 2. The agreement expected by chance from the marginal proportions of each assessor, and kappa", "# 2. A concordância esperada ao acaso a partir das proporções marginais de cada avaliador e o kappa"),
- ("Observed agreement:", "Concordância observada:"),
- ("; expected by chance:", "; esperada ao acaso:"),
- ("# 3. The validity of assessor A against the known infection status: sensitivity and specificity", "# 3. A validade do avaliador A contra a situação de infecção conhecida: sensibilidade e especificidade"),
- ("Sensitivity of assessor A:", "Sensibilidade do avaliador A:"),
+ ("# 1. Read the accuracy cohort: 1,200 follow-up visits, with the rapid test (index test) and the true infection (reference standard)", "# 1. Ler a coorte de acurácia: 1.200 visitas de seguimento, com o teste rápido (teste índice) e a infecção verdadeira (padrão de referência)"),
+ ("# 2. The four cells of the two-by-two table: a Boolean column summed is a count", "# 2. As quatro células da tabela dois por dois: uma coluna booleana somada é uma contagem"),
+ ("True positives:", "Verdadeiros positivos:"),
+ ("; false positives:", "; falsos positivos:"),
+ ("; false negatives:", "; falsos negativos:"),
+ ("; true negatives:", "; verdadeiros negativos:"),
+ ("# 3. Sensitivity, specificity, and the predictive values", "# 3. Sensibilidade, especificidade e os valores preditivos"),
+ ("Sensitivity:", "Sensibilidade:"),
  ("; specificity:", "; especificidade:"),
- ("# 1. Paired glucose readings: the meter and the laboratory", "# 1. Leituras pareadas de glicose: o glicosímetro e o laboratório"),
- ("Correlation between the laboratory and the meter:", "Correlação entre o laboratório e o glicosímetro:"),
- ("# 2. Bland-Altman: the mean difference and the limits of agreement (mean plus or minus 1.96 standard deviations)", "# 2. Bland-Altman: a diferença média e os limites de concordância (média mais ou menos 1,96 desvio padrão)"),
- ("Mean difference:", "Diferença média:"),
- ("; standard deviation:", "; desvio padrão:"),
- ("; limits:", "; limites:"),
+ ("; positive predictive value:", "; valor preditivo positivo:"),
+ ("; negative predictive value:", "; valor preditivo negativo:"),
+ ("# 4. Wilson 95% intervals of the four proportions", "# 4. Intervalos de Wilson de 95% das quatro proporções"),
+ ("(\"Sensitivity\",", "(\"Sensibilidade\","),
+ ("(\"Specificity\",", "(\"Especificidade\","),
+ ("(\"Positive predictive value\",", "(\"Valor preditivo positivo\","),
+ ("(\"Negative predictive value\",", "(\"Valor preditivo negativo\","),
+ ("\"(95% CI\"", "\"(IC de 95%\""),
  ("\"to\"", "\"a\""),
- ("# 1. Across hospitals: the correlation between the diabetes share and the infection share", "# 1. Entre hospitais: a correlação entre a proporção com diabetes e a proporção de infecções"),
- ("Correlation across hospitals:", "Correlação entre hospitais:"),
- ("# 2. Within patients: the risk ratio of diabetes for infection", "# 2. Entre pacientes: a razão de riscos do diabetes para infecção"),
- ("Risk ratio of diabetes:", "Razão de riscos do diabetes:"),
- ("# 1. The risk ratio of the bundle within each hospital of the cohort", "# 1. A razão de riscos do pacote dentro de cada hospital da coorte"),
- ("\"Hospital\"", "\"Hospital\""),
- ("# 1. Trace half of the patients lost to follow-up (seed 8) and add them to the complete records", "# 1. Rastrear metade dos pacientes perdidos no seguimento (semente 8) e juntá-los aos registros completos"),
- ("# 2. The risk ratio of the bundle among the known records", "# 2. A razão de riscos do pacote entre os registros conhecidos"),
- ("Known records:", "Registros conhecidos:"),
- ("# 1. Recode the blank registry field as \"no\" and then as \"yes\", and compare the risk ratios of the bundle", "# 1. Recodificar o campo em branco do registro como \"no\" e depois como \"yes\", e comparar as razões de riscos do pacote"),
- ("Blanks recoded as", "Brancos recodificados como"),
- ("# 1. Forty milligrams added to every meter reading: the correlation, the mean difference, and the limits of agreement", "# 1. Quarenta miligramas somados a cada leitura do glicosímetro: a correlação, a diferença média e os limites de concordância"),
- ("Correlation:", "Correlação:"),
- ("; mean difference:", "; diferença média:"),
+ ("# 1. Predictive values of the rapid test at different prevalences, from its sensitivity and specificity", "# 1. Valores preditivos do teste rápido em diferentes prevalências, a partir de sua sensibilidade e especificidade"),
+ ("\"Prevalence\"", "\"Prevalência\""),
+ ("\": positive predictive value\"", "\": valor preditivo positivo\""),
+ ("\"; negative predictive value\"", "\"; valor preditivo negativo\""),
+ ("# 1. The likelihood ratios of the binary test", "# 1. As razões de verossimilhança do teste binário"),
+ ("Positive likelihood ratio:", "Razão de verossimilhança positiva:"),
+ ("; negative likelihood ratio:", "; razão de verossimilhança negativa:"),
+ ("# 2. The likelihood ratio of each band of the biomarker (ng/mL), from the counts of infected and not infected patients in the band", "# 2. A razão de verossimilhança de cada faixa do biomarcador (ng/mL), a partir das contagens de pacientes infectados e não infectados na faixa"),
+ ("\"Band\"", "\"Faixa\""),
+ ("\": infected\"", "\": infectados\""),
+ ("\"; not infected\"", "\"; não infectados\""),
+ ("\"; proportions\"", "\"; proporções\""),
+ ("\"; likelihood ratio\"", "\"; razão de verossimilhança\""),
+ ("# 1. Natural frequencies: 1,000 patients at a pre-test probability of 7.8%", "# 1. Frequências naturais: 1.000 pacientes com probabilidade pré-teste de 7,8%"),
+ ("Infected:", "Infectados:"),
+ ("; true positives:", "; verdadeiros positivos:"),
+ ("# 2. Post-test probability from the pre-test probability and a likelihood ratio, in the odds form", "# 2. Probabilidade pós-teste a partir da probabilidade pré-teste e de uma razão de verossimilhança, na forma de chances"),
+ ("\"7.8%, positive strip\"", "\"7,8%, fita positiva\""),
+ ("\"7.8%, negative strip\"", "\"7,8%, fita negativa\""),
+ ("\"7.8%, top band\"", "\"7,8%, faixa superior\""),
+ ("\"7.8%, bottom band\"", "\"7,8%, faixa inferior\""),
+ ("\"30%, positive strip\"", "\"30%, fita positiva\""),
+ ("\"30%, negative strip\"", "\"30%, fita negativa\""),
+ ("\"Pre-test\"", "\"Pré-teste\""),
+ ("\": post-test probability\"", "\": probabilidade pós-teste\""),
+ ("# 3. A simulation of 12 months of admissions screened for MRSA (seed 8): carriers, true positives, and false positives each month", "# 3. Uma simulação de 12 meses de internações rastreadas para MRSA (semente 8): portadores, verdadeiros positivos e falsos positivos em cada mês"),
+ ("Monthly means - carriers:", "Médias mensais - portadores:"),
+ ("; positives:", "; positivos:"),
+ ("\"Positives range from\"", "\"Os positivos variam de\""),
+ ("\"to\"", "\"a\""),
+ ("; share of the positives that are true carriers:", "; parcela dos positivos que são portadores verdadeiros:"),
+ ("# 4. Isolation bed-days: 7 days for a true carrier, 2 days for a false positive (until the culture result)", "# 4. Leitos-dia de isolamento: 7 dias para um portador verdadeiro, 2 dias para um falso positivo (até o resultado da cultura)"),
+ ("Isolation bed-days per month - mean:", "Leitos-dia de isolamento por mês - média:"),
+ ("; maximum:", "; máximo:"),
+ ("\"beds in a 30-day month\"", "\"leitos em um mês de 30 dias\""),
+ ("# 1. Sensitivity and specificity of the biomarker at four cutoffs", "# 1. Sensibilidade e especificidade do biomarcador em quatro pontos de corte"),
+ ("\"Cutoff\"", "\"Ponto de corte\""),
+ ("\": sensitivity\"", "\": sensibilidade\""),
+ ("\"; specificity\"", "\"; especificidade\""),
+ ("# 2. The ROC curve, the area under it, and the Mann-Whitney count divided by n1 times n0", "# 2. A curva ROC, a área sob ela e a contagem de Mann-Whitney dividida por n1 vezes n0"),
+ ("Retained thresholds:", "Limiares retidos:"),
+ ("; area under the curve:", "; área sob a curva:"),
+ ("; Mann-Whitney count over n1 times n0:", "; contagem de Mann-Whitney sobre n1 vezes n0:"),
+ ("# 3. The Hanley-McNeil standard error and the 95% interval of the area", "# 3. O erro padrão de Hanley-McNeil e o intervalo de 95% da área"),
+ ("Standard error of the area:", "Erro padrão da área:"),
+ ("; 95% interval:", "; intervalo de 95%:"),
+ ("# 1. Wilson 95% intervals for the dipstick: 204 of 240 and 312 of 400", "# 1. Intervalos de Wilson de 95% para a fita: 204 de 240 e 312 de 400"),
+ ("\"of\"", "\"de\""),
+ ("# 1. The dipstick (sensitivity 0.85, specificity 0.78) in two settings with different prevalence", "# 1. A fita (sensibilidade 0,85, especificidade 0,78) em dois cenários com prevalência diferente"),
+ ("# 1. Screening 1,500 admissions a month for a resistant organism (seed 8): carriers, true positives, false positives", "# 1. Rastrear 1.500 internações por mês para um organismo resistente (semente 8): portadores, verdadeiros positivos, falsos positivos"),
+ ("# 2. Isolation bed-days: 5 days for a true carrier, 2 days for a false positive", "# 2. Leitos-dia de isolamento: 5 dias para um portador verdadeiro, 2 dias para um falso positivo"),
+ ("; isolation bed-days:", "; leitos-dia de isolamento:"),
+ ("; worst month:", "; pior mês:"),
+ ("Share of the bed-days generated by false positives:", "Parte dos leitos-dia gerada por falsos positivos:"),
+ ("# 1. Sensitivity and specificity of the biomarker at cutoffs of 25 and 40 ng/mL (counts and proportions)", "# 1. Sensibilidade e especificidade do biomarcador em pontos de corte de 25 e 40 ng/mL (contagens e proporções)"),
+ ("# 2. The area under the ROC curve in patients with and without diabetes, with the Mann-Whitney check and the 95% interval", "# 2. A área sob a curva ROC em pacientes com e sem diabetes, com a conferência de Mann-Whitney e o intervalo de 95%"),
+ ("\"Diabetes\"", "\"Diabetes\""),
+ ("\"; not infected\"", "\"; não infectados\""),
+ ("\"; area\"", "\"; área\""),
+ ("\"; 95% interval\"", "\"; intervalo de 95%\""),
+ ("# 1. The cutoff that maximizes the weighted sensitivity when a false positive costs one fifth of a missed case", "# 1. O ponto de corte que maximiza a sensibilidade ponderada quando um falso positivo custa um quinto de um caso perdido"),
+ ("Weight:", "Peso:"),
+ ("; cutoff:", "; ponto de corte:"),
+ ("# 2. The Youden cutoff (equal costs)", "# 2. O ponto de corte de Youden (custos iguais)"),
+ ("Youden cutoff:", "Ponto de corte de Youden:"),
+ ("# 3. The same with a prevalence of 30%", "# 3. O mesmo com prevalência de 30%"),
+ ("# 1. Sample size for a rapid influenza test: patients with influenza for the sensitivity, and the enrollment at 12% prevalence", "# 1. Tamanho da amostra para um teste rápido de influenza: pacientes com influenza para a sensibilidade e o recrutamento com prevalência de 12%"),
+ ("Patients with influenza:", "Pacientes com influenza:"),
+ ("; febrile patients to enroll at 12% prevalence:", "; pacientes febris a recrutar com prevalência de 12%:"),
+ ("# 2. Patients without influenza for the specificity, and the enrollment", "# 2. Pacientes sem influenza para a especificidade e o recrutamento"),
+ ("Patients without influenza:", "Pacientes sem influenza:"),
+ ("; febrile patients to enroll:", "; pacientes febris a recrutar:"),
+ ("# 3. In a mild season at 6% prevalence", "# 3. Em uma temporada leve, com prevalência de 6%"),
+ ("Febrile patients to enroll at 6% prevalence:", "Pacientes febris a recrutar com prevalência de 6%:"),
+ ("# 1. Annual screening in the synthetic cohort of 10,000 women followed for 20 years (seed 8): each year, 85% of the tumors in their detectable phase are found", "# 1. Rastreamento anual na coorte sintética de 10.000 mulheres acompanhadas por 20 anos (semente 8): a cada ano, 85% dos tumores em sua fase detectável são encontrados"),
+ ("# 2. Detected tumors, their share, and the mean lead time (years)", "# 2. Tumores detectados, sua parte e o tempo de antecipação médio (anos)"),
+ ("Screen-detected tumors:", "Tumores detectados no rastreamento:"),
+ ("; share:", "; parte:"),
+ ("; mean lead time:", "; tempo de antecipação médio:"),
+ ("\"years\")", "\"anos\")"),
+ ("# 3. Survival beyond 5 years from diagnosis among the screen-detected and the clinically detected, and deaths within 20 years", "# 3. Sobrevida além de 5 anos do diagnóstico entre os detectados no rastreamento e os detectados clinicamente, e óbitos em 20 anos"),
+ ("Survival beyond 5 years - screen-detected:", "Sobrevida além de 5 anos - detectados no rastreamento:"),
+ ("; clinically detected:", "; detectados clinicamente:"),
+ ("; deaths within 20 years:", "; óbitos em 20 anos:"),
+ ("# 4. The treatment threshold from the harm of 0.04 of treating a patient without the condition and the benefit of 0.08, and the test threshold", "# 4. O limiar de tratamento a partir do dano de 0,04 de tratar um paciente sem a condição e do benefício de 0,08, e o limiar de teste"),
+ ("Treatment threshold:", "Limiar de tratamento:"),
+ ("; test threshold with a likelihood ratio of 6:", "; limiar de teste com razão de verossimilhança 6:"),
+ ("\"; with 0.2:\"", "\"; com 0,2:\""),
 ]
 
 
@@ -75,180 +119,221 @@ def tr(code):
     return code
 
 
-LOAD = '''# 1. Read the population of 24,000 operations in 12 hospitals (blank registry fields are kept as empty text, not as missing values)
+TABLE = '''# 1. Read the accuracy cohort: 1,200 follow-up visits, with the rapid test (index test) and the true infection (reference standard)
+import pandas as pd
+from statsmodels.stats.proportion import proportion_confint
+
+d = pd.read_csv("data/accuracy_cohort.csv")
+inf = d["ssi"] == "yes"
+pos = d["rapid_test"] == "positive"
+
+# 2. The four cells of the two-by-two table: a Boolean column summed is a count
+tp = (pos & inf).sum()
+fn = (~pos & inf).sum()
+fp = (pos & ~inf).sum()
+tn = (~pos & ~inf).sum()
+print("True positives:", tp, "; false positives:", fp, "; false negatives:", fn, "; true negatives:", tn)
+
+# 3. Sensitivity, specificity, and the predictive values
+se = tp / (tp + fn)
+sp = tn / (tn + fp)
+ppv = tp / (tp + fp)
+npv = tn / (tn + fn)
+print("Sensitivity:", round(se, 3), "; specificity:", round(sp, 3), "; positive predictive value:", round(ppv, 3), "; negative predictive value:", round(npv, 3))
+
+# 4. Wilson 95% intervals of the four proportions
+for name, k, n in [("Sensitivity", tp, tp + fn), ("Specificity", tn, tn + fp), ("Positive predictive value", tp, tp + fp), ("Negative predictive value", tn, tn + fn)]:
+    lo, hi = proportion_confint(k, n, alpha=0.05, method="wilson")
+    print(name + ":", round(k / n, 3), "(95% CI", round(lo, 3), "to", round(hi, 3), ")")
+'''
+
+PRED = '''# 1. Predictive values of the rapid test at different prevalences, from its sensitivity and specificity
+for prev in [0.01, 0.03, 0.078, 0.20, 0.40]:
+    ppv_prev = prev * se / (prev * se + (1 - prev) * (1 - sp))
+    npv_prev = (1 - prev) * sp / ((1 - prev) * sp + prev * (1 - se))
+    print("Prevalence", prev, ": positive predictive value", round(ppv_prev, 3), "; negative predictive value", round(npv_prev, 3))
+'''
+
+LR = '''# 1. The likelihood ratios of the binary test
+lr_pos = se / (1 - sp)
+lr_neg = (1 - se) / sp
+print("Positive likelihood ratio:", round(lr_pos, 2), "; negative likelihood ratio:", round(lr_neg, 2))
+
+# 2. The likelihood ratio of each band of the biomarker (ng/mL), from the counts of infected and not infected patients in the band
+bands = [(0, 20), (20, 40), (40, 80), (80, float("inf"))]
+n_inf = inf.sum()
+n_not = (~inf).sum()
+for lo, hi in bands:
+    in_band = (d["marker_ng_ml"] >= lo) & (d["marker_ng_ml"] < hi)
+    a = (in_band & inf).sum()
+    b = (in_band & ~inf).sum()
+    print("Band", lo, "to", hi, ": infected", a, "; not infected", b, "; proportions", round(a / n_inf, 3), round(b / n_not, 3), "; likelihood ratio", round((a / n_inf) / (b / n_not), 2))
+'''
+
+POST1 = '''# 1. Natural frequencies: 1,000 patients at a pre-test probability of 7.8%
+n = 1000
+infected = round(n * 0.078)
+print("Infected:", infected, "; true positives:", round(infected * se), "; false positives:", round((n - infected) * (1 - sp)))
+
+# 2. Post-test probability from the pre-test probability and a likelihood ratio, in the odds form
+cases = [("7.8%, positive strip", 0.078, lr_pos), ("7.8%, negative strip", 0.078, lr_neg),
+         ("7.8%, top band", 0.078, 39.22), ("7.8%, bottom band", 0.078, 0.18),
+         ("30%, positive strip", 0.30, lr_pos), ("30%, negative strip", 0.30, lr_neg)]
+for label, prev, lr in cases:
+    pre_odds = prev / (1 - prev)
+    post_odds = pre_odds * lr
+    print("Pre-test", label + ": post-test probability", round(post_odds / (1 + post_odds), 3))
+'''
+
+POST2 = '''# 3. A simulation of 12 months of admissions screened for MRSA (seed 8): carriers, true positives, and false positives each month
+import numpy as np
+
+rng = np.random.default_rng(8)
+adm = 2000
+prev_mrsa = 0.03
+se_m = 0.90
+sp_m = 0.97
+carriers = rng.binomial(adm, prev_mrsa, size=12)
+true_pos = rng.binomial(carriers, se_m)
+false_pos = rng.binomial(adm - carriers, 1 - sp_m)
+positives = true_pos + false_pos
+print("Monthly means - carriers:", round(carriers.mean(), 1), "; true positives:", round(true_pos.mean(), 1), "; false positives:", round(false_pos.mean(), 1), "; positives:", round(positives.mean(), 1))
+print("Positives range from", positives.min(), "to", positives.max(), "; share of the positives that are true carriers:", round((true_pos / positives).mean(), 3))
+
+# 4. Isolation bed-days: 7 days for a true carrier, 2 days for a false positive (until the culture result)
+iso_days = true_pos * 7 + false_pos * 2
+print("Isolation bed-days per month - mean:", round(iso_days.mean(), 1), "; maximum:", iso_days.max(), "=", round(iso_days.max() / 30, 1), "beds in a 30-day month")
+'''
+
+ROC = '''# 1. Sensitivity and specificity of the biomarker at four cutoffs
+from sklearn.metrics import roc_curve, roc_auc_score
+from scipy import stats
+
+x = d["marker_ng_ml"].to_numpy()
+y = inf.to_numpy()
+for c in [15, 30, 45, 60]:
+    print("Cutoff", c, ": sensitivity", round((x[y] >= c).mean(), 3), "; specificity", round((x[~y] < c).mean(), 3))
+
+# 2. The ROC curve, the area under it, and the Mann-Whitney count divided by n1 times n0
+fpr, tpr, thr = roc_curve(y, x)
+auc = roc_auc_score(y, x)
+u = stats.mannwhitneyu(x[y], x[~y], alternative="two-sided").statistic
+n1 = y.sum()
+n0 = (~y).sum()
+print("Retained thresholds:", len(thr), "; area under the curve:", round(auc, 3), "; Mann-Whitney count over n1 times n0:", round(u / (n1 * n0), 3))
+
+# 3. The Hanley-McNeil standard error and the 95% interval of the area
+q1 = auc / (2 - auc)
+q2 = 2 * auc ** 2 / (1 + auc)
+se_auc = np.sqrt((auc * (1 - auc) + (n1 - 1) * (q1 - auc ** 2) + (n0 - 1) * (q2 - auc ** 2)) / (n1 * n0))
+print("Standard error of the area:", round(se_auc, 4), "; 95% interval:", round(auc - 1.96 * se_auc, 3), "to", round(auc + 1.96 * se_auc, 3))
+'''
+
+EX3 = '''# 1. Wilson 95% intervals for the dipstick: 204 of 240 and 312 of 400
+for k, n in [(204, 240), (312, 400)]:
+    lo, hi = proportion_confint(k, n, alpha=0.05, method="wilson")
+    print(k, "of", n, ":", round(k / n, 3), "(95% CI", round(lo, 3), "to", round(hi, 3), ")")
+'''
+
+EX4 = '''# 1. The dipstick (sensitivity 0.85, specificity 0.78) in two settings with different prevalence
+for prev in [0.55, 0.10]:
+    ppv_prev = prev * 0.85 / (prev * 0.85 + (1 - prev) * (1 - 0.78))
+    npv_prev = (1 - prev) * 0.78 / ((1 - prev) * 0.78 + prev * (1 - 0.85))
+    print("Prevalence", prev, ": positive predictive value", round(ppv_prev, 3), "; negative predictive value", round(npv_prev, 3))
+'''
+
+EX7 = '''# 1. Screening 1,500 admissions a month for a resistant organism (seed 8): carriers, true positives, false positives
+rng = np.random.default_rng(8)
+adm = 1500
+prev_c = 0.02
+se_c = 0.92
+sp_c = 0.95
+carriers = rng.binomial(adm, prev_c, size=12)
+true_pos = rng.binomial(carriers, se_c)
+false_pos = rng.binomial(adm - carriers, 1 - sp_c)
+
+# 2. Isolation bed-days: 5 days for a true carrier, 2 days for a false positive
+iso_days = true_pos * 5 + false_pos * 2
+print("Monthly means - true positives:", round(true_pos.mean(), 1), "; false positives:", round(false_pos.mean(), 1), "; isolation bed-days:", round(iso_days.mean(), 1), "; worst month:", iso_days.max())
+print("Share of the bed-days generated by false positives:", round((false_pos * 2).sum() / iso_days.sum(), 3))
+'''
+
+EX8 = '''# 1. Sensitivity and specificity of the biomarker at cutoffs of 25 and 40 ng/mL (counts and proportions)
+for c in [25, 40]:
+    print("Cutoff", c, ": sensitivity", (x[inf] >= c).sum(), round((x[inf] >= c).mean(), 3), "; specificity", (x[~inf] < c).sum(), round((x[~inf] < c).mean(), 3))
+
+# 2. The area under the ROC curve in patients with and without diabetes, with the Mann-Whitney check and the 95% interval
+for g in ["yes", "no"]:
+    m = (d["diabetes"] == g).to_numpy()
+    yy = inf[m]
+    xx = x[m]
+    auc_g = roc_auc_score(yy, xx)
+    n1_g = yy.sum()
+    n0_g = (~yy).sum()
+    u_g = stats.mannwhitneyu(xx[yy], xx[~yy]).statistic
+    q1_g = auc_g / (2 - auc_g)
+    q2_g = 2 * auc_g ** 2 / (1 + auc_g)
+    se_g = np.sqrt((auc_g * (1 - auc_g) + (n1_g - 1) * (q1_g - auc_g ** 2) + (n0_g - 1) * (q2_g - auc_g ** 2)) / (n1_g * n0_g))
+    print("Diabetes", g + ": infected", n1_g, "; not infected", n0_g, "; area", round(auc_g, 3), "; Mann-Whitney", round(u_g / (n1_g * n0_g), 3), "; 95% interval", round(auc_g - 1.96 * se_g, 3), "to", round(auc_g + 1.96 * se_g, 3))
+'''
+
+EX9 = '''# 1. The cutoff that maximizes the weighted sensitivity when a false positive costs one fifth of a missed case
+fpr, tpr, thr = roc_curve(inf, x)
+prev = inf.mean()
+w = (1 - prev) / (prev * 5)
+k = np.argmax(tpr - w * fpr)
+j = np.argmax(tpr - fpr)
+print("Weight:", round(w, 2), "; cutoff:", round(thr[k], 1), "; sensitivity:", round(tpr[k], 3), "; specificity:", round(1 - fpr[k], 3))
+
+# 2. The Youden cutoff (equal costs)
+print("Youden cutoff:", round(thr[j], 1), "; sensitivity:", round(tpr[j], 3), "; specificity:", round(1 - fpr[j], 3))
+
+# 3. The same with a prevalence of 30%
+w2 = 0.70 / (0.30 * 5)
+k2 = np.argmax(tpr - w2 * fpr)
+print("Weight:", round(w2, 3), "; cutoff:", round(thr[k2], 1), "; sensitivity:", round(tpr[k2], 3), "; specificity:", round(1 - fpr[k2], 3))
+'''
+
+EX11 = '''# 1. Sample size for a rapid influenza test: patients with influenza for the sensitivity, and the enrollment at 12% prevalence
+z = 1.96
+n_inf = z ** 2 * 0.85 * 0.15 / 0.06 ** 2
+print("Patients with influenza:", round(n_inf, 1), "->", int(np.ceil(n_inf)), "; febrile patients to enroll at 12% prevalence:", int(np.ceil(np.ceil(n_inf) / 0.12)))
+
+# 2. Patients without influenza for the specificity, and the enrollment
+n_not = z ** 2 * 0.95 * 0.05 / 0.03 ** 2
+print("Patients without influenza:", round(n_not, 1), "->", int(np.ceil(n_not)), "; febrile patients to enroll:", int(np.ceil(np.ceil(n_not) / 0.88)))
+
+# 3. In a mild season at 6% prevalence
+print("Febrile patients to enroll at 6% prevalence:", int(np.ceil(np.ceil(n_inf) / 0.06)))
+'''
+
+EX12A = '''# 1. Annual screening in the synthetic cohort of 10,000 women followed for 20 years (seed 8): each year, 85% of the tumors in their detectable phase are found
 import pandas as pd
 
-df = pd.read_csv("data/population.csv", keep_default_na=False)
-print("Operations:", len(df), "; share followed by infection within 30 days:", round((df["ssi_30d"] == "yes").mean(), 4))
+s = pd.read_csv("data/screening_cohort.csv")
+c = s[s["cancer"] == "yes"].copy()
+rng = np.random.default_rng(8)
+onset = c["t_onset"].to_numpy()
+t_clin = c["t_clinical"].to_numpy()
+t_death = c["t_death"].to_numpy()
+t_screen = np.full(len(c), np.nan)
+for sc in np.arange(1.0, 20.1, 1.0):
+    in_phase = (onset <= sc) & (sc < t_clin) & np.isnan(t_screen)
+    hit = in_phase & (rng.random(len(c)) < 0.85)
+    t_screen[hit] = sc
 
-# 2. The 12 hospitals: share of contaminated operations and month of adoption of the bundle (empty when it was never adopted)
-hosp = pd.read_csv("data/hospitals.csv", keep_default_na=False)
-print(hosp.to_string(index=False))
+# 2. Detected tumors, their share, and the mean lead time (years)
+det = ~np.isnan(t_screen)
+t_dx = np.where(det, t_screen, t_clin)
+print("Screen-detected tumors:", det.sum(), "; share:", round(det.mean(), 3), "; mean lead time:", round((t_clin - t_screen)[det].mean(), 2), "years")
+
+# 3. Survival beyond 5 years from diagnosis among the screen-detected and the clinically detected, and deaths within 20 years
+print("Survival beyond 5 years - screen-detected:", round(((t_death - t_dx) > 5)[det].mean(), 3), "; clinically detected:", round(((t_death - t_dx) > 5)[~det].mean(), 3), "; deaths within 20 years:", int((t_death <= 20).sum()))
 '''
 
-ECO = '''# 1. One row per hospital: the share of contaminated operations, of patients with the bundle, and of infections (in %)
-flags = pd.DataFrame({"hospital": df["hospital"],
-                      "contaminated": df["surgery_class"] == "contaminated",
-                      "bundle": df["bundle"] == "yes",
-                      "infection": df["ssi_30d"] == "yes"})
-by_hospital = flags.groupby("hospital").mean()
-print((100 * by_hospital).round(1).head(3))
-
-# 2. The correlation across hospitals between the bundle share and the infection share
-print("Correlation between the bundle share and the infection share:", round(by_hospital["bundle"].corr(by_hospital["infection"]), 2))
-'''
-
-COHORT1 = '''# 1. The cohort: the operations on or after the month each hospital adopted the bundle (99 for the three that never did)
-adopt = {}
-for row in hosp.itertuples():
-    if row.bundle_adoption_month:
-        adopt[row.hospital] = int(row.bundle_adoption_month)
-    else:
-        adopt[row.hospital] = 99
-cohort = df[df["month"] >= df["hospital"].map(adopt)]
-
-# 2. The two-by-two table of the bundle and infection in the cohort, and the risk ratio of the bundle
-t = pd.crosstab(cohort["bundle"], cohort["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-a, b = t.loc["yes"]
-c, d = t.loc["no"]
-risk_ratio = (a / (a + b)) / (c / (c + d))
-print("Operations in the cohort:", len(cohort), "; cells a, b, c, d:", int(a), int(b), int(c), int(d), "; risk ratio:", round(risk_ratio, 2))
-
-# 3. The risk ratio of the bundle within each combination of surgery class and diabetes
-for cls in ["clean", "contaminated"]:
-    for dm in ["yes", "no"]:
-        stratum = cohort[(cohort["surgery_class"] == cls) & (cohort["diabetes"] == dm)]
-        t = pd.crosstab(stratum["bundle"], stratum["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-        a, b = t.loc["yes"]
-        c, d = t.loc["no"]
-        print("Class", cls, "; diabetes", dm, ": risk ratio", round((a / (a + b)) / (c / (c + d)), 2))
-'''
-
-COHORT2 = '''# 4. Only the patients with complete follow-up: the cells and the risk ratio
-complete = cohort[cohort["followup_complete"] == "yes"]
-t = pd.crosstab(complete["bundle"], complete["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-a, b = t.loc["yes"]
-c, d = t.loc["no"]
-print("Complete records:", len(complete), "; cells a, b, c, d:", int(a), int(b), int(c), int(d), "; risk ratio:", round((a / (a + b)) / (c / (c + d)), 2))
-
-# 5. The share of patients with and without complete follow-up, by bundle and infection
-lost = pd.crosstab([cohort["bundle"], cohort["ssi_30d"]], cohort["followup_complete"], normalize="index")
-print(lost.round(3))
-'''
-
-CC = '''# 1. All the cases of infection in the cohort, and two controls per case drawn from the cohort patients without infection (seed 8)
-cases = cohort[cohort["ssi_30d"] == "yes"]
-controls = cohort[cohort["ssi_30d"] == "no"].sample(n=2 * len(cases), random_state=8)
-sample = pd.concat([cases, controls])
-t = pd.crosstab(sample["bundle"], sample["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-a, b = t.loc["yes"]
-c, d = t.loc["no"]
-print("Cases:", len(cases), "; cells a, b, c, d:", int(a), int(b), int(c), int(d), "; odds ratio:", round(a * d / (b * c), 2))
-
-# 2. The invalid comparison: the same number of controls drawn from the whole population, hospitals that never adopted the bundle included
-wrong = df[df["ssi_30d"] == "no"].sample(n=2 * len(cases), random_state=8)
-sample = pd.concat([cases, wrong])
-t = pd.crosstab(sample["bundle"], sample["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-a, b = t.loc["yes"]
-c, d = t.loc["no"]
-print("Invalid controls - cells a, b, c, d:", int(a), int(b), int(c), int(d), "; odds ratio:", round(a * d / (b * c), 2))
-'''
-
-REG = '''# 1. Recode every blank of the registry bundle field as "no", and count the blanks first (the silent decision made visible)
-registry = cohort.copy()
-registry["bundle_registry"] = registry["bundle_recorded"].replace("", "no")
-print("Blank fields:", (cohort["bundle_recorded"] == "").sum(), "; share of blanks among the patients who did receive the bundle:", round((cohort.loc[cohort["bundle"] == "yes", "bundle_recorded"] == "").mean(), 3))
-
-# 2. The risk ratio of the bundle with the registry field
-t = pd.crosstab(registry["bundle_registry"], registry["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-a, b = t.loc["yes"]
-c, d = t.loc["no"]
-print("Risk ratio with the registry field:", round((a / (a + b)) / (c / (c + d)), 2))
-'''
-
-BIAS = '''# 1. The risk ratio of smoking for infection in the whole population, with true smoking and with reported smoking
-for column in ["smoker", "smoker_reported"]:
-    t = pd.crosstab(df[column], df["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-    a, b = t.loc["yes"]
-    c, d = t.loc["no"]
-    print("Risk ratio of smoking, using", column + ":", round((a / (a + b)) / (c / (c + d)), 2))
-
-# 2. True against reported smoking: the misclassification table that an investigator does not see
-print(pd.crosstab(df["smoker"], df["smoker_reported"]))
-
-# 3. The risk ratio of the bundle in the cohort with the infection classified by assessor A
-assessed = cohort.assign(ssi_30d=cohort["ssi_assessor_a"])
-t = pd.crosstab(assessed["bundle"], assessed["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-a, b = t.loc["yes"]
-c, d = t.loc["no"]
-print("Risk ratio of the bundle with assessor A:", round((a / (a + b)) / (c / (c + d)), 2))
-'''
-
-KAPPA = '''# 1. The table of the two assessors, and the observed agreement
-t = pd.crosstab(df["ssi_assessor_a"], df["ssi_assessor_b"]).loc[["yes", "no"], ["yes", "no"]]
-print(t)
-n = len(df)
-p_o = (t.loc["yes", "yes"] + t.loc["no", "no"]) / n
-
-# 2. The agreement expected by chance from the marginal proportions of each assessor, and kappa
-row = t.sum(axis=1) / n
-col = t.sum(axis=0) / n
-p_e = row["yes"] * col["yes"] + row["no"] * col["no"]
-print("Observed agreement:", round(p_o, 3), "; expected by chance:", round(p_e, 3), "; kappa:", round((p_o - p_e) / (1 - p_e), 2))
-
-# 3. The validity of assessor A against the known infection status: sensitivity and specificity
-v = pd.crosstab(df["ssi_assessor_a"], df["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-print("Sensitivity of assessor A:", round(v.loc["yes", "yes"] / v["yes"].sum(), 3), "; specificity:", round(v.loc["no", "no"] / v["no"].sum(), 3))
-'''
-
-BA = '''# 1. Paired glucose readings: the meter and the laboratory
-g = pd.read_csv("data/glucose_pairs.csv")
-diff = g["glucose_meter"] - g["glucose_lab"]
-print("Correlation between the laboratory and the meter:", round(g["glucose_lab"].corr(g["glucose_meter"]), 2))
-
-# 2. Bland-Altman: the mean difference and the limits of agreement (mean plus or minus 1.96 standard deviations)
-print("Mean difference:", round(diff.mean(), 1), "; standard deviation:", round(diff.std(), 1), "; limits:", round(diff.mean() - 1.96 * diff.std(), 1), "to", round(diff.mean() + 1.96 * diff.std(), 1))
-'''
-
-EX3 = '''# 1. Across hospitals: the correlation between the diabetes share and the infection share
-flags = pd.DataFrame({"hospital": df["hospital"], "diabetes": df["diabetes"] == "yes", "infection": df["ssi_30d"] == "yes"})
-by_h = flags.groupby("hospital").mean()
-print("Correlation across hospitals:", round(by_h["diabetes"].corr(by_h["infection"]), 2))
-
-# 2. Within patients: the risk ratio of diabetes for infection
-t = pd.crosstab(df["diabetes"], df["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-print("Risk ratio of diabetes:", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
-'''
-
-EX4 = '''# 1. The risk ratio of the bundle within each hospital of the cohort
-for h in sorted(cohort["hospital"].unique()):
-    sub = cohort[cohort["hospital"] == h]
-    t = pd.crosstab(sub["bundle"], sub["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-    print("Hospital", h + ": risk ratio", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
-'''
-
-EX5 = '''# 1. Trace half of the patients lost to follow-up (seed 8) and add them to the complete records
-lost = cohort[cohort["followup_complete"] == "no"]
-traced = lost.sample(frac=0.5, random_state=8)
-known = pd.concat([cohort[cohort["followup_complete"] == "yes"], traced])
-
-# 2. The risk ratio of the bundle among the known records
-t = pd.crosstab(known["bundle"], known["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-print("Known records:", len(known), "; risk ratio:", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
-'''
-
-EX7 = '''# 1. Recode the blank registry field as "no" and then as "yes", and compare the risk ratios of the bundle
-registry = cohort.copy()
-for value in ["no", "yes"]:
-    registry["b"] = registry["bundle_recorded"].replace("", value)
-    t = pd.crosstab(registry["b"], registry["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-    print("Blanks recoded as", value + ": risk ratio", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
-'''
-
-EX10 = '''# 1. Forty milligrams added to every meter reading: the correlation, the mean difference, and the limits of agreement
-meter = g["glucose_meter"] + 40
-diff = meter - g["glucose_lab"]
-print("Correlation:", round(g["glucose_lab"].corr(meter), 2), "; mean difference:", round(diff.mean(), 1), "; standard deviation:", round(diff.std(), 1), "; limits:", round(diff.mean() - 1.96 * diff.std(), 1), "to", round(diff.mean() + 1.96 * diff.std(), 1))
+EX12B = '''# 4. The treatment threshold from the harm of 0.04 of treating a patient without the condition and the benefit of 0.08, and the test threshold
+treat_thr = 0.04 / (0.04 + 0.08)
+print("Treatment threshold:", round(treat_thr, 3), "; test threshold with a likelihood ratio of 6:", round(treat_thr / (treat_thr + (1 - treat_thr) * 6), 3), "; with 0.2:", round(treat_thr / (treat_thr + (1 - treat_thr) * 0.2), 3))
 '''
 
 
@@ -264,22 +349,16 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("7.3", "The population we built", "A população que construímos", "How many operations, how many infections, and when did each hospital adopt the bundle?", "Quantas operações, quantas infecções e quando cada hospital adotou o pacote?")
-    cell(LOAD)
-    sec("7.5", "The ecological study", "O estudo ecológico", "Do the hospitals that adopted the bundle have more or fewer infections?", "Os hospitais que adotaram o pacote têm mais ou menos infecções?")
-    cell(ECO)
-    sec("7.6", "The cohort study", "O estudo de coorte", "Among the patients followed from the adoption of the bundle, is it associated with fewer infections?", "Entre os pacientes acompanhados desde a adoção do pacote, ele se associa a menos infecções?")
-    cell(COHORT1)
-    cell(COHORT2)
-    sec("7.7", "The case-control study", "O estudo de caso-controle", "What does a case-control study of the same data give, and what if the controls come from the wrong source?", "O que um estudo de caso-controle dos mesmos dados fornece, e e se os controles vierem da fonte errada?")
-    cell(CC)
-    sec("7.8", "Real-world data and registries", "Dados do mundo real e registros", "What happens when the blanks of a registry are read as no treatment?", "O que acontece quando os brancos de um registro são lidos como ausência de tratamento?")
-    cell(REG)
-    sec("7.9", "The three families of systematic error", "As três famílias de erro sistemático", "How do selection, information, and confounding change the estimate?", "Como seleção, informação e confusão mudam a estimativa?")
-    cell(BIAS)
-    sec("7.11", "Agreement between raters: percent agreement and kappa", "Concordância entre avaliadores: concordância percentual e kappa", "How well do two assessors agree, and how valid is each?", "Quão bem dois avaliadores concordam, e quão válido é cada um?")
-    cell(KAPPA)
-    sec("7.12", "Agreement between methods: Bland-Altman analysis", "Concordância entre métodos: análise de Bland-Altman", "Do the glucose meter and the laboratory agree?", "O glicosímetro e o laboratório concordam?")
-    cell(BA)
-    exs = [(3, "", EX3), (4, "", EX4), (5, "", EX5), (7, "", EX7), (10, "", EX10)]
+    sec("8.3", "The two-by-two table of a test: sensitivity and specificity", "A tabela dois por dois de um teste: sensibilidade e especificidade", "How well does the rapid test detect infection and rule it out?", "Quão bem o teste rápido detecta a infecção e a descarta?")
+    cell(TABLE)
+    sec("8.4", "Predictive values and prevalence", "Valores preditivos e prevalência", "What does a positive or a negative result mean at different prevalences?", "O que significa um resultado positivo ou negativo em diferentes prevalências?")
+    cell(PRED)
+    sec("8.5", "Likelihood ratios", "Razões de verossimilhança", "How much does each result change the odds of infection?", "Quanto cada resultado muda as chances de infecção?")
+    cell(LR)
+    sec("8.6", "From pre-test to post-test probability: natural frequencies and odds", "Da probabilidade pré-teste à pós-teste: frequências naturais e chances", "What is the probability of infection after the test, starting from the probability before it?", "Qual é a probabilidade de infecção depois do teste, partindo da probabilidade antes dele?")
+    cell(POST1)
+    cell(POST2)
+    sec("8.7", "Choosing a cutoff: the ROC curve and the area under it", "Escolhendo um ponto de corte: a curva ROC e a área sob ela", "How does a continuous biomarker perform across cutoffs?", "Como um biomarcador contínuo se comporta ao longo dos pontos de corte?")
+    cell(ROC)
+    exs = [(3, "", EX3), (4, "", EX4), (7, "", EX7), (8, "", EX8), (9, "", EX9), (11, "", EX11), (12, "", EX12A + "\n" + EX12B)]
     return S, [(k, title, code(block)) for k, title, block in exs]

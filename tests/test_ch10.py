@@ -1,43 +1,33 @@
-"""Check the key numbers quoted in the Chapter 9 text against the data. Run: python tests/test_ch10.py"""
+"""Check the key numbers quoted in the Chapter 10 notebook against the data. Run: python tests/test_ch10.py"""
+import json
+from math import comb
 from pathlib import Path
 import pandas as pd
 
-d = pd.read_csv(Path(__file__).resolve().parents[1] / "chapters/ch10/data/clinic_patients.csv")
-d["y"] = d["uncontrolled_12w"].eq("yes")
-trial = d[d.period == "trial"]
-roll = d[d.month.between(13, 18)]
-early = d.clinic_start_month.eq(13)
-def pooled(rows):
-    return int(rows.y.sum()), len(rows)
-sp, st = trial[trial.allocated == "single pill"], trial[trial.allocated == "separate tablets"]
-risk = lambda e, lo, hi: d[e & d.month.between(lo, hi)].y.mean()
+ROOT = Path(__file__).resolve().parents[1]
+df = pd.read_csv(ROOT / "chapters/ch10/data/deliveries.csv")
+C, H, I = (df[c].eq("yes") for c in ["cesarean", "hemorrhage", "infection"])
 checks = {
-    "rows": (len(d), 6744),
-    "trial": (pooled(trial), (478, 1716)),
-    "arms": (pooled(sp) + pooled(st), (199, 857, 279, 859)),
-    "stage 2 baseline": ((int(sp.baseline_sbp.ge(160).sum()), int(st.baseline_sbp.ge(160).sum())), (341, 331)),
-    "receipt": ((int((sp.received == "no").sum()), int((st.received == "yes").sum())), (75, 31)),
-    "cluster arms": (pooled(roll[roll.allocated == "single pill"]) + pooled(roll[roll.allocated == "separate tablets"]), (179, 819, 236, 852)),
-    "clinics per arm": (tuple(roll.groupby("allocated").clinic.nunique()), (5, 5)),
-    "before-after, adopters": (pooled(d[early & d.month.between(1, 6)]) + pooled(d[early & d.month.between(13, 18)]), (311, 830, 179, 819)),
-    "comparison clinics": (pooled(d[~early & d.month.between(1, 6)]) + pooled(d[~early & d.month.between(13, 18)]), (310, 868, 236, 852)),
-    "stepped-wedge contrast": (round(100*((risk(~early, 19, 24)-risk(~early, 13, 18))-(risk(early, 19, 24)-risk(early, 13, 18))), 1), -4.3),
-    "did": (round(100*((risk(early, 13, 18)-risk(early, 1, 6))-(risk(~early, 13, 18)-risk(~early, 1, 6))), 1), -7.6),
-    "first adopter month": (pooled(d[early & d.month.eq(1)]), (54, 134)),
-    "whole service": (pooled(d[d.month.between(1, 6)]) + pooled(d[d.month.between(19, 24)]), (621, 1698, 336, 1659)),
+    "rows": (len(df), 5000), "cesarean": (int(C.sum()), 1313), "hemorrhage": (int(H.sum()), 290), "infection": (int(I.sum()), 130),
+    "H and I": (int((H & I).sum()), 19), "H or I": (int((H | I).sum()), 401), "neither": (int((~(H | I)).sum()), 4599),
+    "I|C": ((int((I & C).sum()), int(C.sum())), (87, 1313)), "I|notC": ((int((I & ~C).sum()), int((~C).sum())), (43, 3687)),
+    "C,H,I": ((int((C & H).sum()), int((C & H & I).sum())), (95, 14)),
+    "running 10": (round(C.iloc[:10].mean(), 4), 0.5), "running 100": (round(C.iloc[:100].mean(), 4), 0.27),
+    "P20": (round(1 - comb(4870, 20) / comb(5000, 20), 4), 0.4102),
+    "min sample": (next(m for m in range(1, 5001) if 10 * comb(4870, m) <= comb(5000, m)), 87),
 }
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
 # The executed notebook outputs must carry the numbers quoted in the book
-import json
-expected = ["27.9 %", "-9.3", "0.71", "0.66", "-6.0", "-4.3", "-7.6", "0.75", "40.3 %", "-5.8", "36.6 %", "92.0 %"]
-for name in ("ch10_experimental_designs_en.ipynb", "ch10_delineamentos_experimentais_pt.ipynb"):
-    path = Path(__file__).resolve().parents[1] / "chapters/ch10" / name
+expected = ["26.26 %", "5.8 %", "= 8.02 %", "66.92 %", "2432902008176640000", "0.0494", "0.4102", "0.0086", "0.0174", "0.2318"]
+expected_pt = list(expected)
+for name, items in (("ch10_probability_en.ipynb", expected), ("ch10_probabilidade_pt.ipynb", expected_pt)):
+    path = ROOT / "chapters/ch10" / name
     if not path.exists():
         continue
     text = " ".join("".join(o.get("text", "")) for c in json.load(open(path))["cells"] if c["cell_type"] == "code" for o in c.get("outputs", []))
-    missing = [x for x in expected if x not in text]
+    missing = [i for i in items if i not in text]
     assert not missing, (name, missing)
-    print(name, "carries all", len(expected), "numbers of the book")
+print("notebook outputs carry the expected numbers")

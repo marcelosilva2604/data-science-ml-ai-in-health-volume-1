@@ -1,38 +1,38 @@
-"""Check the key numbers quoted in the Chapter 5 text against the data. Run: python tests/test_ch06.py"""
+"""Check the key numbers quoted in the Chapter 6 text against the data. Run: python tests/test_ch06.py"""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-from scipy.stats import chi2_contingency
 
 ROOT = Path(__file__).resolve().parents[1]
-df = pd.read_csv(ROOT / "chapters/ch06/data/triage_month.csv")
-observed = pd.crosstab(df["arrival_route"], df["admitted"])
-chi2 = chi2_contingency(observed, correction=False)[0]
-chi2_levels = chi2_contingency(pd.crosstab(df["triage_level"], df["admitted"]), correction=False)[0]
+df = pd.read_csv(ROOT / "chapters/ch06/data/surgery_cohort.csv")
+t = pd.crosstab(df["diabetes"], df["ssi_30d"]).reindex(index=["yes", "no"], columns=["yes", "no"])
+p1, p0 = t.loc["yes", "yes"] / t.loc["yes"].sum(), t.loc["no", "yes"] / t.loc["no"].sum()
+b = pd.crosstab(df["bundle"], df["ssi_30d"]).reindex(index=["yes", "no"], columns=["yes", "no"])
 checks = {
-    "rows": (len(df), 1263),
-    "route by admission": (observed.to_numpy().tolist(), [[722, 199], [152, 81], [74, 35]]),
-    "chi-square": ((round(chi2, 2), round((chi2 / len(df)) ** 0.5, 3), round(chi2_levels, 1), round((chi2_levels / len(df)) ** 0.5, 3)), (20.47, 0.127, 388.2, 0.554)),
-    "heart rate temperature": ((round(df["heart_rate"].cov(df["temp_c"]), 2), round(df["heart_rate"].corr(df["temp_c"]), 3)), (6.25, 0.427)),
-    "first eight": ((round(df.head(8)["heart_rate"].cov(df.head(8)["temp_c"]), 2), round(df.head(8)["heart_rate"].corr(df.head(8)["temp_c"]), 2)), (4.61, 0.18)),
-    "age by admission": ((round(df.groupby("admitted")["age_years"].mean()["no"], 1), round(df.groupby("admitted")["age_years"].mean()["yes"], 1)), (51.7, 55.2)),
+    "rows": (len(df), 2400),
+    "diabetes table": (t.to_numpy().tolist(), [[81, 519], [111, 1689]]),
+    "risks": ((round(p1, 4), round(p0, 4), round(p1 / p0, 3)), (0.135, 0.0617, 2.189)),
+    "odds ratio": (round((81 * 1689) / (519 * 111), 3), 2.375),
+    "bundle table": (b.to_numpy().tolist(), [[67, 1147], [125, 1061]]),
+    "bundle risks": ((round(67 / 1214, 4), round(125 / 1186, 4)), (0.0552, 0.1054)),
+    "readmissions": ((int(df.loc[df["diabetes"] == "yes", "readmitted_90d"].eq("yes").sum()), int(df.loc[df["diabetes"] == "yes", "followup_days"].sum())), (153, 40615)),
 }
 
 
-def same(a, b):
+def same(a, c):
     try:
-        return bool(np.allclose(np.array(a, dtype=float), np.array(b, dtype=float)))
+        return bool(np.allclose(np.array(a, dtype=float), np.array(c, dtype=float)))
     except (TypeError, ValueError):
-        return a == b
+        return a == c
 
 
 bad = {k: v for k, v in checks.items() if not same(v[0], v[1])}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["1263", "722", "199", "921", "948", "315", "78.4", "21.6", "34.8", "32.1", "691.3", "20.47", "0.127", "388.2", "0.554", "0.871", "0.11867", "97.4", "2.6", "51.7", "55.2", "84.0", "93.0", "102.0", "87.5", "97.0", "107.5", "123, 76, 0, 1", "4.61", "6.25", "0.18", "0.427", "-0.47", "-0.25", "-0.27", "16.7", "33.1", "22.0", "0.132", "37.25", "37.47", "0.82", "-0.22", "-0.14", "11.25", "0.444", "0.5, 12.1, 42.3, 83.8"]
-for name in ("ch06_describing_two_variables_en.ipynb", "ch06_descrevendo_duas_variaveis_pt.ipynb"):
+expected = ["81", "519", "111", "1689", "0.135", "0.0617", "0.0733", "7.33", "73.3", "2.189", "118.9", "67 1147 125 1061", "0.524", "47.6", "2.0", "2.375", "1.847", "2.882", "153", "40615", "3.77", "253", "136144", "1.86", "2.027", "0.0502", "20", "105", "100", "37", "44", "54.3", "22.9", "32 570 10 458", "2.49", "29 128 121 1052", "1.79", "5.6", "11.0", "12.2", "8.0", "81 179 111 589", "2.401", "0.312", "0.159", "7.53", "8.48", "-0.953", "192", "90760", "214", "85999", "0.85", "2.129", "2.158", "43.2", "45.1", "81 98 111 286", "2.13", "0.453", "0.28"]
+for name in ("ch06_association_and_impact_en.ipynb", "ch06_associacao_e_impacto_pt.ipynb"):
     path = ROOT / "chapters/ch06" / name
     if not path.exists():
         continue

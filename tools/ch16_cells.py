@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 15 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
 Written once in English; the Portuguese cell is the same code with every comment and printed text translated whole through
 the PT table in tools/ch16_pt.py (added with the Portuguese edition)."""
@@ -27,378 +27,404 @@ def tr(code):
     return re.sub(r'"([^"\n]*)"', literal, code)
 
 
-LOAD = '''# 1. Read the knee file: one row is one patient
+LOAD = '''# 1. Read the diabetes file: one row is one patient
 import numpy as np
 import pandas as pd
-from math import sqrt, ceil
-from scipy import stats, integrate, optimize
-import statsmodels.api as sm
-import statsmodels.formula.api as smf
-from statsmodels.stats.multicomp import pairwise_tukeyhsd
-from statsmodels.stats.oneway import anova_oneway
-from statsmodels.stats.power import FTestAnovaPower
+from math import sqrt, log2
+from scipy import stats
 
-df = pd.read_csv("data/knee.csv")
+df = pd.read_csv("data/diabetes.csv")
+education = df[df["group"] == "education"]
+usual = df[df["group"] == "usual"]
 
 # 2. Count rows and columns
 rows, columns = df.shape
-print("The knee file has", rows, "rows (one per patient) and", columns, "columns.")
+print("The diabetes file has", rows, "rows (one per patient) and", columns, "columns.")
 df.head()                                      # The first five rows
 '''
 
-C_MULTI = '''# 1. Pain at week 12 in each program: sizes, means, and standard deviations
-programs = ["land", "water", "home"]
-groups = {}
-for program in programs:
-    groups[program] = df[df["program"] == program]["pain_w12"].values
-    print(program, ": n =", len(groups[program]), "; mean", round(groups[program].mean(), 2), "; standard deviation", round(groups[program].std(ddof=1), 2))
-
-# 2. 4,000 simulated trials with equal means: three t-tests against one F test
-pooled_sd = sqrt(sum((len(groups[p]) - 1) * groups[p].var(ddof=1) for p in programs) / (len(df) - 3))
-rng = np.random.default_rng(16)
-any_t = 0
-any_f = 0
+C_ASSUME = '''# 1. Samples of 20 from a skewed (lognormal) distribution: equal populations, then a shift of 0.8 on the log scale (4,000 pairs each)
+rng = np.random.default_rng(17)
+t_null = 0
+mw_null = 0
+t_shift = 0
+mw_shift = 0
 for repetition in range(4000):
-    s = [rng.normal(0, pooled_sd, n) for n in (70, 62, 48)]
-    p_pairs = [stats.ttest_ind(s[0], s[1]).pvalue, stats.ttest_ind(s[0], s[2]).pvalue, stats.ttest_ind(s[1], s[2]).pvalue]
-    any_t = any_t + (min(p_pairs) < 0.05)
-    any_f = any_f + (stats.f_oneway(s[0], s[1], s[2]).pvalue < 0.05)
-print("Pooled standard deviation:", round(pooled_sd, 2), "; some pair significant:", round(100 * any_t / 4000, 1), "%; F test significant:", round(100 * any_f / 4000, 1), "%")
-print("Independent tests: 3 pairs", round(1 - 0.95 ** 3, 3), "; 10 groups (45 pairs)", round(1 - 0.95 ** 45, 3))
+    a = rng.lognormal(0, 1.0, 20)
+    b = rng.lognormal(0, 1.0, 20)
+    c = rng.lognormal(0.8, 1.0, 20)
+    t_null = t_null + (stats.ttest_ind(a, b).pvalue < 0.05)
+    mw_null = mw_null + (stats.mannwhitneyu(a, b).pvalue < 0.05)
+    t_shift = t_shift + (stats.ttest_ind(a, c).pvalue < 0.05)
+    mw_shift = mw_shift + (stats.mannwhitneyu(a, c).pvalue < 0.05)
+print("Equal populations: t-test rejects", round(100 * t_null / 4000, 1), "%; Mann-Whitney rejects", round(100 * mw_null / 4000, 1), "%")
+print("Shifted population: t-test power", round(100 * t_shift / 4000, 1), "%; Mann-Whitney power", round(100 * mw_shift / 4000, 1), "%")
 '''
 
-C_PART = '''# 1. Six patients of each program: values, group means, and the grand mean
-small = {}
-for program in programs:
-    small[program] = df[df["program"] == program]["pain_w12"].values[:6]
-    print(program, small[program].tolist(), "; mean", round(small[program].mean(), 2), "; variance", round(small[program].var(ddof=1), 1))
-everyone = np.concatenate([small[p] for p in programs])
-grand = everyone.mean()
+C_CHECK = '''# 1. Skewness and the Shapiro-Wilk test for HbA1c at enrollment, events, and cost
+for name in ("hba1c_0", "events", "cost"):
+    w, p = stats.shapiro(df[name])
+    print(name, ": skewness", round(stats.skew(df[name]), 2), "; Shapiro-Wilk W =", round(w, 3), ", p =", p)
+w, p = stats.shapiro(np.log(df["cost"]))
+print("log of cost : Shapiro-Wilk W =", round(w, 3), ", p =", round(p, 2))
 
-# 2. Sums of squares: between, within, and total
-ss_b = sum(6 * (small[p].mean() - grand) ** 2 for p in programs)
-ss_w = sum(((small[p] - small[p].mean()) ** 2).sum() for p in programs)
-ss_t = ((everyone - grand) ** 2).sum()
-print("Grand mean:", round(grand, 2), "; SS between:", round(ss_b, 2), "; SS within:", round(ss_w, 2), "; SS total:", round(ss_t, 2), "; sum of the two:", round(ss_b + ss_w, 2))
-print("Share between:", round(ss_b / ss_t, 3))
+# 2. The change in HbA1c in the education arm
+change = education["hba1c_6"] - education["hba1c_0"]
+print("Change in HbA1c (education): mean", round(change.mean(), 3), "; median", round(change.median(), 2), "; skewness", round(stats.skew(change), 2), "; Shapiro-Wilk p =", round(stats.shapiro(change).pvalue, 3))
 '''
 
-C_F = '''# 1. Mean squares, F, critical value, and p-value for the 18 patients
-ms_b = ss_b / 2
-ms_w = ss_w / 15
-f_small = ms_b / ms_w
-print("MS between:", round(ms_b, 2), "; MS within:", round(ms_w, 2), "; F =", round(f_small, 3), "; critical value:", round(stats.f.ppf(0.95, 2, 15), 3), "; p =", round(stats.f.sf(f_small, 2, 15), 4))
+C_LOG = '''# 1. Cost on the original and on the log scale
+log_cost = np.log(df["cost"])
+print("Cost: mean", round(df["cost"].mean(), 1), "; median", df["cost"].median(), "; skewness", round(stats.skew(df["cost"]), 2))
+print("Log cost: skewness", round(stats.skew(log_cost), 2), "; Shapiro-Wilk p =", round(stats.shapiro(log_cost).pvalue, 3))
 
-# 2. The same test with scipy
-print("scipy f_oneway:", round(stats.f_oneway(small["land"], small["water"], small["home"]).statistic, 3), round(stats.f_oneway(small["land"], small["water"], small["home"]).pvalue, 4))
+# 2. Geometric mean and its 95% interval (t-interval on the log scale)
+se_log = log_cost.std(ddof=1) / sqrt(len(log_cost))
+t_mult = stats.t.ppf(0.975, len(log_cost) - 1)
+print("Geometric mean:", round(np.exp(log_cost.mean()), 1), "; 95% CI", round(np.exp(log_cost.mean() - t_mult * se_log), 1), "to", round(np.exp(log_cost.mean() + t_mult * se_log), 1))
 
-# 3. With two groups, F is the square of Student's t
-two = stats.ttest_ind(small["land"], small["water"])
-print("Two groups: t squared =", round(two.statistic ** 2, 4), "; F =", round(stats.f_oneway(small["land"], small["water"]).statistic, 4), "; same p:", round(two.pvalue, 4), round(stats.f_oneway(small["land"], small["water"]).pvalue, 4))
+# 3. Ratio of geometric means, education over usual care, with Welch's t-test on the log scale
+log_e = np.log(education["cost"])
+log_u = np.log(usual["cost"])
+diff_log = log_e.mean() - log_u.mean()
+se_diff = sqrt(log_e.var(ddof=1) / len(log_e) + log_u.var(ddof=1) / len(log_u))
+welch = stats.ttest_ind(log_e, log_u, equal_var=False)
+margin = stats.t.ppf(0.975, welch.df) * se_diff
+print("Ratio of geometric means:", round(np.exp(diff_log), 3), "; 95% CI", round(np.exp(diff_log - margin), 3), "to", round(np.exp(diff_log + margin), 3), "; Welch p =", round(welch.pvalue, 3))
 '''
 
-C_TABLE = '''# 1. The analysis of variance table for the 180 patients
-model = smf.ols("pain_w12 ~ C(program)", df).fit()
-table = sm.stats.anova_lm(model, typ=2)
-print(table.round(4))
+C_SIGN = '''# 1. Direction of the change in HbA1c in the education arm
+change = education["hba1c_6"] - education["hba1c_0"]
+n_dec = int((change < 0).sum())
+n_inc = int((change > 0).sum())
+n_zero = int((change == 0).sum())
+print("Decreases:", n_dec, "; increases:", n_inc, "; no change (dropped):", n_zero)
 
-# 2. The same analysis as a regression with home as the reference
-reg = smf.ols("pain_w12 ~ C(program, Treatment('home'))", df).fit()
-print("Coefficients:", reg.params.round(2).tolist(), "; regression F =", round(reg.fvalue, 2), "; R squared =", round(reg.rsquared, 3))
+# 2. Sign test: binomial test of p = 1/2 among the non-zero changes
+result = stats.binomtest(n_dec, n_dec + n_inc, 0.5)
+print("Sign test: p =", result.pvalue, "; exact 95% CI for the share of decreases:", round(result.proportion_ci(method="exact").low, 2), "to", round(result.proportion_ci(method="exact").high, 2))
 
-# 3. Pooled standard deviation, critical value, and the share of variation between programs
-ss_between = table["sum_sq"]["C(program)"]
-ss_within = table["sum_sq"]["Residual"]
-ms_within = ss_within / 177
-print("MS within:", round(ms_within, 2), "; pooled standard deviation:", round(sqrt(ms_within), 2), "; critical F(2, 177):", round(stats.f.ppf(0.95, 2, 177), 3), "; share between:", round(ss_between / (ss_between + ss_within), 3))
+# 3. Ties counted half and half (Dixon and Mood): the three unchanged pairs split between the signs
+for k in (47, 48):
+    print("Ties split,", k, "decreases of 60: p =", stats.binomtest(k, 60, 0.5).pvalue)
 '''
 
-C_ASSUME = '''# 1. Residual skewness, the ratio of variances, and Levene's test (around the median)
-print("Residual skewness:", round(stats.skew(model.resid), 2), "; variance ratio:", round((max(g.std(ddof=1) for g in groups.values()) / min(g.std(ddof=1) for g in groups.values())) ** 2, 2))
-print("Levene (median): p =", round(stats.levene(groups["land"], groups["water"], groups["home"], center="median").pvalue, 3))
+C_MCNEMAR = '''# 1. Hypoglycemia before and after enrollment in the education arm
+table = pd.crosstab(education["hypo_before"], education["hypo_after"])
+print(table)
+print("Any event before:", int((education["hypo_before"] == "yes").sum()), "; after:", int((education["hypo_after"] == "yes").sum()))
 
-# 2. Welch's F
-welch = anova_oneway([groups["land"], groups["water"], groups["home"]], use_var="unequal", welch_correction=True)
-print("Welch F =", round(welch.statistic, 3), "; degrees of freedom", welch.df_num, round(welch.df_denom, 1), "; p =", round(welch.pvalue, 5))
-
-# 3. Type I error with equal means, the observed spreads and sizes (2,000 trials)
-rng = np.random.default_rng(16)
-sds = [groups[p].std(ddof=1) for p in programs]
-sizes = [len(groups[p]) for p in programs]
-classical = 0
-welch_rej = 0
-for repetition in range(2000):
-    s = [rng.normal(0, sds[i], sizes[i]) for i in range(3)]
-    classical = classical + (stats.f_oneway(s[0], s[1], s[2]).pvalue < 0.05)
-    welch_rej = welch_rej + (anova_oneway(s, use_var="unequal", welch_correction=True).pvalue < 0.05)
-print("Observed pattern: classical", round(100 * classical / 2000, 1), "%; Welch", round(100 * welch_rej / 2000, 1), "%")
-
-# 4. A stylized pattern: standard deviations 3, 2, 1 in groups of 10, 20, 40
-classical = 0
-welch_rej = 0
-for repetition in range(2000):
-    s = [rng.normal(0, sd, n) for sd, n in ((3, 10), (2, 20), (1, 40))]
-    classical = classical + (stats.f_oneway(s[0], s[1], s[2]).pvalue < 0.05)
-    welch_rej = welch_rej + (anova_oneway(s, use_var="unequal", welch_correction=True).pvalue < 0.05)
-print("Stylized pattern: classical", round(100 * classical / 2000, 1), "%; Welch", round(100 * welch_rej / 2000, 1), "%")
+# 2. McNemar's test from the discordant pairs
+b = table.loc["yes", "no"]
+c = table.loc["no", "yes"]
+print("Discordant pairs: b =", b, "; c =", c, "; exact p =", round(stats.binomtest(b, b + c, 0.5).pvalue, 5))
+chi2 = (abs(b - c) - 1) ** 2 / (b + c)
+print("Chi-square with continuity correction:", round(chi2, 2), "; p =", round(stats.chi2.sf(chi2, 1), 5), "; paired odds ratio:", round(b / c, 1))
 '''
 
-C_POSTHOC = '''# 1. A planned contrast: the average of land and water against home
-contrast = (groups["land"].mean() + groups["water"].mean()) / 2 - groups["home"].mean()
-se_contrast = sqrt(ms_within * (0.25 / 70 + 0.25 / 62 + 1 / 48))
-t_contrast = contrast / se_contrast
-margin = stats.t.ppf(0.975, 177) * se_contrast
-print("Contrast:", round(contrast, 2), "; standard error:", round(se_contrast, 2), "; t =", round(t_contrast, 2), "; p =", round(2 * stats.t.sf(abs(t_contrast), 177), 5), "; 95% CI", round(contrast - margin, 2), "to", round(contrast + margin, 2))
+C_WILCOXON = '''# 1. Ranks of the absolute non-zero changes and the sums of ranks
+# HbA1c has one decimal: work in tenths of a point so that equal changes are exactly tied
+change = (education["hba1c_6"] * 10).round().astype(int) - (education["hba1c_0"] * 10).round().astype(int)
+nonzero = change[change != 0]
+ranks = stats.rankdata(np.abs(nonzero))
+w_plus = ranks[nonzero.values > 0].sum()
+w_minus = ranks[nonzero.values < 0].sum()
+n = len(nonzero)
+print("n =", n, "; W+ =", w_plus, "; W- =", w_minus)
 
-# 2. Tukey's honestly significant difference
-tukey = pairwise_tukeyhsd(df["pain_w12"], df["program"])
-print(tukey.summary())
-print("Studentized range, 3 groups, 177 df:", round(stats.studentized_range.ppf(0.95, 3, 177), 3))
+# 2. Null mean, standard deviation, and the normal approximation
+mean_w = n * (n + 1) / 4
+sd_w = sqrt(n * (n + 1) * (2 * n + 1) / 24)
+print("Null mean:", mean_w, "; null standard deviation:", round(sd_w, 1), "; z =", round((w_plus - mean_w) / sd_w, 2))
+print("scipy wilcoxon p =", stats.wilcoxon(change, method="approx", correction=False).pvalue, "; paired t-test p =", stats.ttest_1samp(change, 0).pvalue, "; t =", round(stats.ttest_1samp(change, 0).statistic, 2))
 
-# 3. Bonferroni and Holm p-values for the three pairs, using the within mean square
-pairs = (("water", "land"), ("water", "home"), ("land", "home"))
-raw = []
-for a, b in pairs:
-    diff = groups[a].mean() - groups[b].mean()
-    se_pair = sqrt(ms_within * (1 / len(groups[a]) + 1 / len(groups[b])))
-    raw.append(2 * stats.t.sf(abs(diff / se_pair), 177))
-order = np.argsort(raw)
-holm = [0, 0, 0]
-running = 0
-for rank, i in enumerate(order):
-    running = max(running, min(1, (3 - rank) * raw[i]))
-    holm[i] = running
-for i, (a, b) in enumerate(pairs):
-    print(a, "minus", b, ": raw p =", round(raw[i], 5), "; Bonferroni", round(min(1, 3 * raw[i]), 5), "; Holm", round(holm[i], 5))
+# 3. Hodges-Lehmann estimate: median of the Walsh averages
+values = nonzero.values
+walsh = []
+for i in range(len(values)):
+    for j in range(i, len(values)):
+        walsh.append((values[i] + values[j]) / 20)
+print("Hodges-Lehmann shift:", round(float(np.median(walsh)), 2), "points")
 
-# 4. Scheffe's method for the same contrast: threshold (k - 1) F and the simultaneous interval
-threshold = 2 * stats.f.ppf(0.95, 2, 177)
-print("Scheffe: t squared =", round(t_contrast ** 2, 2), "; threshold:", round(threshold, 2), "; simultaneous 95% CI", round(contrast - sqrt(threshold) * se_contrast, 2), "to", round(contrast + sqrt(threshold) * se_contrast, 2))
-
-# 5. Dunnett's test against the home program: p-values from scipy, interval from the exact critical value
-dunnett = stats.dunnett(groups["land"], groups["water"], control=groups["home"])
-print("Dunnett p-values (land, water):", np.round(dunnett.pvalue, 5))
-lam = [sqrt(70 / (70 + 48)), sqrt(62 / (62 + 48))]
-nodes, wts = np.polynomial.hermite_e.hermegauss(80)
-def coverage(c):
-    def inner(s):
-        prob = np.ones_like(nodes)
-        for l in lam:
-            r = sqrt(1 - l * l)
-            prob = prob * (stats.norm.cdf((c * s - l * nodes) / r) - stats.norm.cdf((-c * s - l * nodes) / r))
-        return (wts * prob).sum() / sqrt(2 * np.pi) * stats.chi.pdf(s * sqrt(177), 177) * sqrt(177)
-    return integrate.quad(inner, 0.5, 1.6, epsabs=1e-10)[0]
-c_dunnett = optimize.brentq(lambda c: coverage(c) - 0.95, 1.5, 3.5, xtol=1e-8)
-diff_wh = groups["water"].mean() - groups["home"].mean()
-se_wh = sqrt(ms_within * (1 / 62 + 1 / 48))
-print("Dunnett critical value:", round(c_dunnett, 4), "; water minus home: 95% CI", round(diff_wh - c_dunnett * se_wh, 2), "to", round(diff_wh + c_dunnett * se_wh, 2))
-
-# 6. Games-Howell intervals (no pooled variance): water - land, water - home, land - home
-gh = stats.tukey_hsd(groups["water"], groups["land"], groups["home"], equal_var=False)
-print("Games-Howell lower limits:", np.round(gh.confidence_interval().low[np.triu_indices(3, 1)], 2), "; upper limits:", np.round(gh.confidence_interval().high[np.triu_indices(3, 1)], 2))
+# 4. Exact test for the first 8 non-zero changes: list all 2^8 sign assignments of the ranks 1 to 8
+import itertools
+first8 = nonzero.values[:8]
+ranks8 = stats.rankdata(np.abs(first8))
+w8 = ranks8[first8 > 0].sum()
+all_w = [sum(rank for rank, sign in zip(range(1, 9), signs) if sign) for signs in itertools.product([0, 1], repeat=8)]
+exact_p = 2 * np.mean(np.array(all_w) <= min(w8, 36 - w8))
+print("First 8 changes: W+ =", w8, "; exact two-sided p =", round(exact_p, 4), "; normal approximation p =", round(2 * stats.norm.cdf((min(w8, 36 - w8) - 18) / sqrt(8 * 9 * 17 / 24)), 4))
 '''
 
-C_EFFECT = '''# 1. Eta squared, omega squared, and Cohen's f
-ss_total = ss_between + ss_within
-eta2 = ss_between / ss_total
-omega2 = (ss_between - 2 * ms_within) / (ss_total + ms_within)
-print("Eta squared:", round(eta2, 3), "; omega squared:", round(omega2, 3), "; Cohen's f:", round(sqrt(ss_between / ss_within), 3))
+C_MW = '''# 1. Events in each arm
+print("Education: mean", round(education["events"].mean(), 2), "; median", education["events"].median(), "; usual: mean", round(usual["events"].mean(), 2), "; median", usual["events"].median())
+print("Distinct values of events:", df["events"].nunique())
+
+# 2. Ranks of all 120 observations and the Mann-Whitney test
+rank_all = stats.rankdata(df["events"])
+n1 = len(education)
+n2 = len(usual)
+rank_edu = rank_all[(df["group"] == "education").values]
+rank_usual = rank_all[(df["group"] == "usual").values]
+u_edu = rank_edu.sum() - n1 * (n1 + 1) / 2
+print("Mean rank: education", round(rank_edu.mean(), 1), "; usual", round(rank_usual.mean(), 1), "; U (education) =", u_edu, "; null mean:", n1 * n2 / 2)
+mw = stats.mannwhitneyu(education["events"], usual["events"], alternative="two-sided")
+print("Mann-Whitney: U =", mw.statistic, "; p =", round(mw.pvalue, 4), "; Welch t-test p =", round(stats.ttest_ind(education["events"], usual["events"], equal_var=False).pvalue, 4))
+
+# 3. Probability of superiority from U
+print("P(education > usual) + half the ties:", round(u_edu / (n1 * n2), 3), "; the other way:", round(1 - u_edu / (n1 * n2), 3))
+
+# 4. Variance of U with the tie correction
+values, counts = np.unique(df["events"], return_counts=True)
+tie_sum = (counts ** 3 - counts).sum()
+var_u = n1 * n2 / 12 * ((n1 + n2 + 1) - tie_sum / ((n1 + n2) * (n1 + n2 - 1)))
+z_u = (u_edu - n1 * n2 / 2 + 0.5) / sqrt(var_u)
+print("Tie sum:", tie_sum, "; standard deviation with ties:", round(sqrt(var_u), 1), "; without ties:", round(sqrt(n1 * n2 * (n1 + n2 + 1) / 12), 1), "; z =", round(z_u, 2), "; p =", round(2 * stats.norm.sf(abs(z_u)), 4))
 '''
 
-C_TWOWAY = '''# 1. Cell means and sizes
-print(df.groupby(["age_group", "program"])["pain_w12"].agg(["size", "mean"]).round(1))
+C_MEDIANS = '''# 1. Exponential against normal with the same median (0.69), 100 each, 4,000 trials
+rng = np.random.default_rng(17)
+rejected = 0
+for repetition in range(4000):
+    a = rng.exponential(1, 100)
+    b = rng.normal(np.log(2), 0.2, 100)
+    rejected = rejected + (stats.mannwhitneyu(a, b).pvalue < 0.05)
+print("Medians equal (0.69), shapes different: Mann-Whitney rejects in", round(100 * rejected / 4000, 1), "% of the trials")
 
-# 2. Two-way table (type II sums of squares) and partial eta squared
-model2 = smf.ols("pain_w12 ~ C(program) * C(age_group)", df).fit()
-table2 = sm.stats.anova_lm(model2, typ=2)
-print(table2.round(4))
-for source in table2.index[:-1]:
-    print(source, ": partial eta squared", round(table2["sum_sq"][source] / (table2["sum_sq"][source] + table2["sum_sq"]["Residual"]), 3))
-
-# 3. Simple effects: a one-way analysis within each age group
-for age in ("under65", "65plus"):
-    part = df[df["age_group"] == age]
-    result = stats.f_oneway(part[part["program"] == "land"]["pain_w12"], part[part["program"] == "water"]["pain_w12"], part[part["program"] == "home"]["pain_w12"])
-    print(age, ": n =", len(part), "; F =", round(result.statistic, 2), "; p =", round(result.pvalue, 5))
+# 2. Brunner-Munzel test for the events of the two arms
+bm = stats.brunnermunzel(education["events"], usual["events"])
+print("Brunner-Munzel: statistic", round(bm.statistic, 2), "; p =", round(bm.pvalue, 4))
 '''
 
-C_REPEAT = '''# 1. Mean pain at each week and the partition of the within-patient variation
-weeks = ["pain_w0", "pain_w4", "pain_w8", "pain_w12"]
-Y = df[weeks].values
-N, k = Y.shape
-grand_y = Y.mean()
-print("Mean pain by week:", np.round(Y.mean(axis=0), 2).tolist())
-ss_within_patients = ((Y - Y.mean(axis=1, keepdims=True)) ** 2).sum()
-ss_time = N * ((Y.mean(axis=0) - grand_y) ** 2).sum()
-ss_error = ss_within_patients - ss_time
-f_time = (ss_time / (k - 1)) / (ss_error / ((N - 1) * (k - 1)))
-print("SS time:", round(ss_time, 1), "; SS error:", round(ss_error, 1), "; F =", round(f_time, 2), "; degrees of freedom", k - 1, (N - 1) * (k - 1), "; p =", stats.f.sf(f_time, k - 1, (N - 1) * (k - 1)))
+C_KW = '''# 1. Kruskal-Wallis test of events by clinic
+groups = [df[df["clinic"] == c]["events"].values for c in ("A", "B", "C")]
+kw = stats.kruskal(*groups)
+rank_events = stats.rankdata(df["events"])
+mean_ranks = [round(rank_events[(df["clinic"] == c).values].mean(), 1) for c in ("A", "B", "C")]
+print("Medians:", [float(np.median(g)) for g in groups], "; mean ranks:", mean_ranks, "; H =", round(kw.statistic, 2), "; p =", round(kw.pvalue, 4), "; epsilon squared:", round(kw.statistic / (len(df) - 1), 3))
 
-# 2. Covariance of the weeks and Mauchly's test of sphericity (Helmert contrasts)
-S = np.cov(Y.T)
-print("Variances by week:", np.round(np.diag(S), 1).tolist())
-H = np.zeros((k - 1, k))
-for i in range(1, k):
-    H[i - 1, :i] = 1
-    H[i - 1, i] = -i
-    H[i - 1] = H[i - 1] / np.linalg.norm(H[i - 1])
-Sy = H @ S @ H.T
-W = np.linalg.det(Sy) / (np.trace(Sy) / (k - 1)) ** (k - 1)
-chi2 = -(N - 1) * (1 - (2 * (k - 1) ** 2 + (k - 1) + 2) / (6 * (k - 1) * (N - 1))) * np.log(W)
-print("Mauchly W =", round(W, 3), "; chi-square =", round(chi2, 2), "; degrees of freedom", k * (k - 1) // 2 - 1, "; p =", stats.chi2.sf(chi2, k * (k - 1) // 2 - 1))
-
-# 3. Greenhouse-Geisser and Huynh-Feldt epsilons and the corrected test
-eps_gg = np.trace(Sy) ** 2 / ((k - 1) * np.trace(Sy @ Sy))
-eps_hf = min(1, (N * (k - 1) * eps_gg - 2) / ((k - 1) * (N - 1 - (k - 1) * eps_gg)))
-print("Greenhouse-Geisser epsilon:", round(eps_gg, 3), "; Huynh-Feldt:", round(eps_hf, 3), "; corrected degrees of freedom", round((k - 1) * eps_gg, 2), round((N - 1) * (k - 1) * eps_gg, 1), "; p =", stats.f.sf(f_time, (k - 1) * eps_gg, (N - 1) * (k - 1) * eps_gg))
-
-# 4. Time by program interaction (mixed design)
-ss_tg = 0
-for program in programs:
-    mask = (df["program"] == program).values
-    gm_program = Y[mask].mean()
-    for t in range(k):
-        ss_tg = ss_tg + mask.sum() * (Y[mask][:, t].mean() - gm_program - Y[:, t].mean() + grand_y) ** 2
-df_tg = (k - 1) * 2
-df_err = (N - 3) * (k - 1)
-f_tg = (ss_tg / df_tg) / ((ss_error - ss_tg) / df_err)
-print("Time by program: F =", round(f_tg, 2), "; degrees of freedom", df_tg, df_err, "; p =", stats.f.sf(f_tg, df_tg, df_err))
-print(df.groupby("program")[weeks].mean().round(1))
-
-# 5. Mixed design: epsilon from the covariance after removing each program's mean profile
-Rmat = Y.astype(float)
-for program in programs:
-    mask = (df["program"] == program).values
-    Rmat[mask] = Y[mask] - Y[mask].mean(axis=0)
-Sy_mixed = H @ (Rmat.T @ Rmat / (N - 3)) @ H.T
-eps_mixed = np.trace(Sy_mixed) ** 2 / ((k - 1) * np.trace(Sy_mixed @ Sy_mixed))
-print("Mixed epsilon:", round(eps_mixed, 3), "; corrected degrees of freedom", round(df_tg * eps_mixed, 2), round(df_err * eps_mixed, 1), "; p =", stats.f.sf(f_tg, df_tg * eps_mixed, df_err * eps_mixed))
-print("Correlations between weeks:", np.round(np.corrcoef(Y.T)[np.triu_indices(k, 1)], 2).tolist())
-
-# 6. A summary measure: change from week 0 to week 12
-change = df["pain_w0"] - df["pain_w12"]
-print("Mean change:", round(change.mean(), 2), "; paired t =", round(stats.ttest_rel(df["pain_w0"], df["pain_w12"]).statistic, 2))
+# 2. Dunn's pairwise comparisons with Bonferroni
+N = len(df)
+sizes = {c: int((df["clinic"] == c).sum()) for c in ("A", "B", "C")}
+ranks = {c: rank_events[(df["clinic"] == c).values].mean() for c in ("A", "B", "C")}
+tie_sum = sum(t ** 3 - t for t in np.unique(df["events"], return_counts=True)[1])
+print("Tie sum:", tie_sum)
+for a, b in (("A", "B"), ("A", "C"), ("B", "C")):
+    z = (ranks[a] - ranks[b]) / sqrt((N * (N + 1) / 12 - tie_sum / (12 * (N - 1))) * (1 / sizes[a] + 1 / sizes[b]))
+    print(a, "against", b, ": z =", round(z, 2), "; raw p =", round(2 * stats.norm.sf(abs(z)), 4), "; Bonferroni p =", round(min(1, 6 * stats.norm.sf(abs(z))), 4))
 '''
 
-C_POWER = '''# 1. Power of the F test for a medium effect, f = 0.25, with 180 patients and three groups
-f_crit = stats.f.ppf(0.95, 2, 177)
-lam = 0.25 ** 2 * 180
-print("Noncentrality:", lam, "; power:", round(stats.ncf.sf(f_crit, 2, 177, lam), 3))
+C_FRIEDMAN = '''# 1. Friedman test of distress at the three visits
+scores = df[["distress_0", "distress_3", "distress_6"]]
+fr = stats.friedmanchisquare(scores["distress_0"], scores["distress_3"], scores["distress_6"])
+within_ranks = np.apply_along_axis(stats.rankdata, 1, scores.values)
+print("Means:", scores.mean().round(2).tolist(), "; mean ranks:", within_ranks.mean(axis=0).round(2).tolist(), "; Q =", round(fr.statistic, 1), "; p =", fr.pvalue)
+print("Kendall's W:", round(fr.statistic / (len(df) * 2), 2))
 
-# 2. Total sample size for 80% power for small, medium, and large effects
-analysis = FTestAnovaPower()
-for f_effect in (0.10, 0.25, 0.40):
-    total = ceil(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.8, k_groups=3))
-    print("f =", f_effect, ": total patients", total, "; equal groups:", 3 * ceil(total / 3))
+# 2. Pairwise Wilcoxon tests with Bonferroni (three pairs)
+for a, b in (("distress_0", "distress_3"), ("distress_0", "distress_6"), ("distress_3", "distress_6")):
+    p = stats.wilcoxon(scores[a], scores[b]).pvalue
+    print(a, "against", b, ": p =", p, "; Bonferroni p =", min(1, 3 * p))
 '''
 
-EX1 = '''# 1. The first ten patients of each program
-ten = {}
-for program in programs:
-    ten[program] = df[df["program"] == program]["pain_w12"].values[:10]
-all_ten = np.concatenate([ten[p] for p in programs])
-g10 = all_ten.mean()
-b10 = sum(10 * (ten[p].mean() - g10) ** 2 for p in programs)
-w10 = sum(((ten[p] - ten[p].mean()) ** 2).sum() for p in programs)
-t10 = ((all_ten - g10) ** 2).sum()
-f10 = (b10 / 2) / (w10 / 27)
-print("SS between:", round(b10, 1), "; within:", round(w10, 1), "; total:", round(t10, 1), "; sum:", round(b10 + w10, 1), "; F =", round(f10, 3), "; p =", round(stats.f.sf(f10, 2, 27), 4))
+C_CORR = '''# 1. Spearman, Kendall, and Pearson between cost and events
+sp = stats.spearmanr(df["cost"], df["events"])
+kd = stats.kendalltau(df["cost"], df["events"])
+pe = stats.pearsonr(df["cost"], df["events"])
+print("Spearman:", round(sp.statistic, 3), "; p =", round(sp.pvalue, 4), "; Kendall:", round(kd.statistic, 3), "; p =", round(kd.pvalue, 4), "; Pearson:", round(pe.statistic, 3), "; p =", round(pe.pvalue, 4))
+
+# 2. Approximate 95% interval for Spearman's rho (Fisher transformation with standard error sqrt(1.06 / (n - 3)))
+z_r = np.arctanh(sp.statistic)
+se_r = sqrt(1.06 / (len(df) - 3))
+print("Spearman 95% CI:", round(np.tanh(z_r - 1.96 * se_r), 2), "to", round(np.tanh(z_r + 1.96 * se_r), 2))
+
+# 3. Spearman as the Pearson correlation of the ranks
+print("Pearson of the ranks:", round(stats.pearsonr(stats.rankdata(df["cost"]), stats.rankdata(df["events"])).statistic, 3))
+
+# 4. A small example: the first 8 patients, with ties
+small = df.head(8)
+rank_cost = stats.rankdata(small["cost"])
+rank_events = stats.rankdata(small["events"])
+d2 = ((rank_cost - rank_events) ** 2).sum()
+print("Sum of squared rank differences:", d2, "; shortcut formula:", round(1 - 6 * d2 / (8 * 63), 2), "; Spearman:", round(stats.spearmanr(small["cost"], small["events"]).statistic, 2), "; Kendall (adjusted for ties):", round(stats.kendalltau(small["cost"], small["events"]).statistic, 2))
+concordant = 0
+discordant = 0
+tied = 0
+for i in range(8):
+    for j in range(i + 1, 8):
+        product = np.sign(small["cost"].iloc[i] - small["cost"].iloc[j]) * np.sign(small["events"].iloc[i] - small["events"].iloc[j])
+        concordant = concordant + (product > 0)
+        discordant = discordant + (product < 0)
+        tied = tied + (product == 0)
+print("Concordant:", concordant, "; discordant:", discordant, "; tied:", tied, "; (C - D) / 28 =", round((concordant - discordant) / 28, 2))
 '''
-EX2 = '''# 1. The ANOVA table for pain at week 4
-table4 = sm.stats.anova_lm(smf.ols("pain_w4 ~ C(program)", df).fit(), typ=2)
-print(table4.round(4))
-ssb4 = table4["sum_sq"]["C(program)"]
-ssw4 = table4["sum_sq"]["Residual"]
-print("Eta squared:", round(ssb4 / (ssb4 + ssw4), 4), "; omega squared:", round((ssb4 - 2 * ssw4 / 177) / (ssb4 + ssw4 + ssw4 / 177), 4))
+
+C_PERM = '''# 1. Clinic C: events by arm
+clinic_c = df[df["clinic"] == "C"]
+ce = clinic_c[clinic_c["group"] == "education"]["events"].values
+cu = clinic_c[clinic_c["group"] == "usual"]["events"].values
+print("Clinic C: n =", len(ce), "and", len(cu), "; means", round(ce.mean(), 2), "and", round(cu.mean(), 2), "; difference", round(ce.mean() - cu.mean(), 2))
+print("Welch p =", round(stats.ttest_ind(ce, cu, equal_var=False).pvalue, 3), "; Mann-Whitney p =", round(stats.mannwhitneyu(ce, cu).pvalue, 3))
+
+# 2. Exact permutation test: count the assignments of 15 of the 30 patients to education by dynamic programming over the sums
+from math import comb
+pooled = np.concatenate([ce, cu])
+observed = ce.mean() - cu.mean()
+counts = [dict() for k in range(len(ce) + 1)]
+counts[0][0] = 1
+for value in pooled:
+    for k in range(len(ce), 0, -1):
+        for total, ways in list(counts[k - 1].items()):
+            counts[k][total + int(value)] = counts[k].get(total + int(value), 0) + ways
+center = pooled.sum() * len(ce) / len(pooled)
+extreme = sum(ways for total, ways in counts[len(ce)].items() if abs(total - center) >= abs(ce.sum() - center) - 1e-9)
+print("Assignments:", comb(len(pooled), len(ce)), "; at least as extreme:", extreme, "; exact permutation p =", round(extreme / comb(len(pooled), len(ce)), 4))
+
+# 2b. Monte Carlo version: shuffle the labels 20,000 times
+rng = np.random.default_rng(17)
+pooled = np.concatenate([ce, cu])
+observed = ce.mean() - cu.mean()
+count = 0
+for repetition in range(20000):
+    shuffled = rng.permutation(pooled)
+    if abs(shuffled[:len(ce)].mean() - shuffled[len(ce):].mean()) >= abs(observed) - 1e-12:
+        count = count + 1
+print("Permutation p =", round((count + 1) / 20001, 3))
+
+# 3. The whole sample: the trial was randomized within clinic, so permute the labels within each clinic
+events_all = df["events"].values
+is_edu = (df["group"] == "education").values
+clinic_rows = [np.where((df["clinic"] == c).values)[0] for c in ("A", "B", "C")]
+obs_all = education["events"].mean() - usual["events"].mean()
+count = 0
+for repetition in range(20000):
+    labels = is_edu.copy()
+    for rows_c in clinic_rows:
+        labels[rows_c] = rng.permutation(is_edu[rows_c])
+    if abs(events_all[labels].mean() - events_all[~labels].mean()) >= abs(obs_all) - 1e-12:
+        count = count + 1
+print("Whole sample, within clinics: permutation p =", round((count + 1) / 20001, 4), "; Welch p =", round(stats.ttest_ind(education["events"], usual["events"], equal_var=False).pvalue, 4))
 '''
-EX3 = '''# 1. Land and water only: F equals t squared
-res_t = stats.ttest_ind(groups["land"], groups["water"])
-res_f = stats.f_oneway(groups["land"], groups["water"])
-print("t =", round(res_t.statistic, 3), "; t squared =", round(res_t.statistic ** 2, 3), "; F =", round(res_f.statistic, 3), "; p-values:", round(res_t.pvalue, 5), round(res_f.pvalue, 5))
+
+C_BOOT = '''# 1. Bootstrap the difference in mean and median events (usual minus education), 5,000 samples
+rng = np.random.default_rng(17)
+e_ev = education["events"].values
+u_ev = usual["events"].values
+boot_mean = []
+boot_median = []
+for repetition in range(5000):
+    u_s = rng.choice(u_ev, len(u_ev))
+    e_s = rng.choice(e_ev, len(e_ev))
+    boot_mean.append(u_s.mean() - e_s.mean())
+    boot_median.append(np.median(u_s) - np.median(e_s))
+print("Mean difference:", round(u_ev.mean() - e_ev.mean(), 2), "; percentile 95% CI:", np.round(np.percentile(boot_mean, [2.5, 97.5]), 2).tolist())
+print("t-based 95% CI:", round(stats.ttest_ind(u_ev, e_ev, equal_var=False).confidence_interval().low, 2), "to", round(stats.ttest_ind(u_ev, e_ev, equal_var=False).confidence_interval().high, 2))
+print("Median difference:", np.median(u_ev) - np.median(e_ev), "; percentile 95% CI:", np.round(np.percentile(boot_median, [2.5, 97.5]), 2).tolist())
 '''
-EX4 = '''# 1. Pain at week 8: Levene, classical F, and Welch F
-g8 = [df[df["program"] == p]["pain_w8"].values for p in programs]
-print("Levene (mean): p =", round(stats.levene(*g8, center="mean").pvalue, 4), "; (median): p =", round(stats.levene(*g8, center="median").pvalue, 4))
-print("Classical F =", round(stats.f_oneway(*g8).statistic, 3), "; p =", round(stats.f_oneway(*g8).pvalue, 5))
-w8 = anova_oneway(g8, use_var="unequal", welch_correction=True)
-print("Welch F =", round(w8.statistic, 3), "; degrees of freedom", round(w8.df_denom, 1), "; p =", round(w8.pvalue, 5), "; standard deviations:", [round(g.std(ddof=1), 2) for g in g8])
+
+C_EFFECT = '''# 1. Probability of superiority, rank-biserial correlation (Cliff's delta), and the Hodges-Lehmann shift
+greater = np.sum(u_ev[:, None] > e_ev[None, :])
+ties = np.sum(u_ev[:, None] == e_ev[None, :])
+less = np.sum(u_ev[:, None] < e_ev[None, :])
+pairs = len(u_ev) * len(e_ev)
+print("P(usual > education):", round(greater / pairs, 3), "; ties:", round(ties / pairs, 3), "; probability of superiority A:", round((greater + 0.5 * ties) / pairs, 3), "; Cliff's delta:", round((greater - less) / pairs, 3))
+print("Hodges-Lehmann shift (usual minus education):", np.median((u_ev[:, None] - e_ev[None, :]).ravel()), "events")
+
+# 2. Bootstrap interval for the probability of superiority
+boot_a = []
+for repetition in range(5000):
+    u_s = rng.choice(u_ev, len(u_ev))
+    e_s = rng.choice(e_ev, len(e_ev))
+    boot_a.append((np.sum(u_s[:, None] > e_s[None, :]) + 0.5 * np.sum(u_s[:, None] == e_s[None, :])) / pairs)
+print("Probability of superiority: 95% CI", np.round(np.percentile(boot_a, [2.5, 97.5]), 2).tolist())
 '''
-EX5 = '''# 1. Five groups of 30 with equal means (2,000 trials): some pair significant, F, and Tukey
-rng = np.random.default_rng(16)
-any_pair = 0
-any_f = 0
-any_tukey = 0
-for repetition in range(2000):
-    s = [rng.normal(0, 14.3, 30) for g in range(5)]
-    pair_p = []
-    for i in range(5):
-        for j in range(i + 1, 5):
-            pair_p.append(stats.ttest_ind(s[i], s[j]).pvalue)
-    any_pair = any_pair + (min(pair_p) < 0.05)
-    any_f = any_f + (stats.f_oneway(*s).pvalue < 0.05)
-    tukey_result = stats.tukey_hsd(*s)
-    any_tukey = any_tukey + (tukey_result.pvalue[np.triu_indices(5, 1)].min() < 0.05)
-print("Some pair significant:", round(100 * any_pair / 2000, 1), "%; F:", round(100 * any_f / 2000, 1), "%; Tukey:", round(100 * any_tukey / 2000, 1), "%")
+
+EX1 = '''# 1. Skewness and Shapiro-Wilk for three variables
+for name in ("hba1c_0", "events", "cost"):
+    print(name, ": skewness", round(stats.skew(df[name]), 2), "; Shapiro-Wilk p =", stats.shapiro(df[name]).pvalue)
 '''
-EX6 = '''# 1. Pain at week 8: Tukey intervals, Bonferroni and Holm
-tukey8 = pairwise_tukeyhsd(df["pain_w8"], df["program"])
-print(tukey8.summary())
-ms8 = sm.stats.anova_lm(smf.ols("pain_w8 ~ C(program)", df).fit(), typ=2)["sum_sq"]["Residual"] / 177
-raw8 = []
-for a, b in (("water", "land"), ("water", "home"), ("land", "home")):
-    ga = df[df["program"] == a]["pain_w8"]
-    gb = df[df["program"] == b]["pain_w8"]
-    raw8.append(2 * stats.t.sf(abs((ga.mean() - gb.mean()) / sqrt(ms8 * (1 / len(ga) + 1 / len(gb)))), 177))
-order8 = np.argsort(raw8)
-holm8 = [0, 0, 0]
-running = 0
-for rank, i in enumerate(order8):
-    running = max(running, min(1, (3 - rank) * raw8[i]))
-    holm8[i] = running
-print("Raw p:", np.round(raw8, 5), "; Bonferroni:", np.round(np.minimum(1, 3 * np.array(raw8)), 5), "; Holm:", np.round(holm8, 5))
+EX2 = '''# 1. Cost by arm on the log scale and on the original scale
+print("Geometric means: education", round(np.exp(log_e.mean()), 1), "; usual", round(np.exp(log_u.mean()), 1), "; ratio", round(np.exp(diff_log), 3), "; 95% CI", round(np.exp(diff_log - margin), 3), "to", round(np.exp(diff_log + margin), 3))
+print("Arithmetic means: education", round(education["cost"].mean(), 1), "; usual", round(usual["cost"].mean(), 1), "; Welch p =", round(stats.ttest_ind(education["cost"], usual["cost"], equal_var=False).pvalue, 4))
 '''
-EX7 = '''# 1. Dunnett with land as the control, compared with Tukey for the same pairs
-dun2 = stats.dunnett(groups["water"], groups["home"], control=groups["land"])
-print("Dunnett p-values (water, home):", np.round(dun2.pvalue, 5), "; lower limits:", np.round(dun2.confidence_interval().low, 2), "; upper limits:", np.round(dun2.confidence_interval().high, 2))
-print("Tukey intervals for the same pairs (water - land, land - home):", "(-13.32, -1.53) and (-11.22, 1.46)")
+EX3 = '''# 1. Sign test in each arm
+for name, arm in (("Usual", usual), ("Education", education)):
+    ch = arm["hba1c_6"] - arm["hba1c_0"]
+    dec = int((ch < 0).sum())
+    inc = int((ch > 0).sum())
+    print(name, ": decreases", dec, "; increases", inc, "; ties dropped", int((ch == 0).sum()), "; sign test p =", stats.binomtest(dec, dec + inc, 0.5).pvalue)
 '''
-EX8 = '''# 1. Planned contrast: water against the average of land and home
-con2 = groups["water"].mean() - (groups["land"].mean() + groups["home"].mean()) / 2
-se2 = sqrt(ms_within * (1 / 62 + 0.25 / 70 + 0.25 / 48))
-m2 = stats.t.ppf(0.975, 177) * se2
-print("Contrast:", round(con2, 2), "; standard error:", round(se2, 2), "; t =", round(con2 / se2, 2), "; p =", round(2 * stats.t.sf(abs(con2 / se2), 177), 6), "; 95% CI", round(con2 - m2, 2), "to", round(con2 + m2, 2))
+EX4 = '''# 1. McNemar's test in the usual-care arm
+table_u = pd.crosstab(usual["hypo_before"], usual["hypo_after"])
+print(table_u)
+b_u = table_u.loc["yes", "no"]
+c_u = table_u.loc["no", "yes"]
+print("Before:", int((usual["hypo_before"] == "yes").sum()), "; after:", int((usual["hypo_after"] == "yes").sum()), "; b =", b_u, "; c =", c_u, "; exact p =", round(stats.binomtest(b_u, b_u + c_u, 0.5).pvalue, 4), "; paired odds ratio:", round(b_u / c_u, 1))
 '''
-EX9 = '''# 1. Effect sizes for pain at week 8
-tab8 = sm.stats.anova_lm(smf.ols("pain_w8 ~ C(program)", df).fit(), typ=2)
-sb8 = tab8["sum_sq"]["C(program)"]
-sw8 = tab8["sum_sq"]["Residual"]
-print("Eta squared:", round(sb8 / (sb8 + sw8), 3), "; omega squared:", round((sb8 - 2 * sw8 / 177) / (sb8 + sw8 + sw8 / 177), 3), "; Cohen's f:", round(sqrt(sb8 / sw8), 3))
+EX5 = '''# 1. Wilcoxon signed-rank test in the usual-care arm
+ch_u = (usual["hba1c_6"] * 10).round().astype(int) - (usual["hba1c_0"] * 10).round().astype(int)
+nz = ch_u[ch_u != 0]
+rk = stats.rankdata(np.abs(nz))
+print("n =", len(nz), "; W+ =", rk[nz.values > 0].sum(), "; W- =", rk[nz.values < 0].sum(), "; p =", round(stats.wilcoxon(ch_u, method="approx", correction=False).pvalue, 4))
+walsh_u = [(nz.values[i] + nz.values[j]) / 20 for i in range(len(nz)) for j in range(i, len(nz))]
+print("Hodges-Lehmann shift:", round(float(np.median(walsh_u)), 2), "; mean change:", round(ch_u.mean() / 10, 2))
 '''
-EX10 = '''# 1. Two-way analysis of the change in pain (week 0 minus week 12)
-df["change"] = df["pain_w0"] - df["pain_w12"]
-tab_c = sm.stats.anova_lm(smf.ols("change ~ C(program) * C(age_group)", df).fit(), typ=2)
-print(tab_c.round(4))
-print(df.groupby(["age_group", "program"])["change"].mean().round(1))
+EX6 = '''# 1. Mann-Whitney test of cost, probability of superiority, and Cliff's delta
+mw_c = stats.mannwhitneyu(education["cost"], usual["cost"])
+n_e = len(education)
+n_u = len(usual)
+a_cost = mw_c.statistic / (n_e * n_u)
+print("U (education) =", mw_c.statistic, "; p =", round(mw_c.pvalue, 4), "; P(education > usual) =", round(a_cost, 3), "; P(usual > education) =", round(1 - a_cost, 3), "; Cliff's delta (usual minus education):", round(1 - 2 * a_cost, 3))
 '''
-EX11 = '''# 1. Water program only: repeated measures over four weeks
-Yw = df[df["program"] == "water"][weeks].values
-nw, kw = Yw.shape
-ss_w_pat = ((Yw - Yw.mean(axis=1, keepdims=True)) ** 2).sum()
-ss_t_w = nw * ((Yw.mean(axis=0) - Yw.mean()) ** 2).sum()
-ss_e_w = ss_w_pat - ss_t_w
-f_w = (ss_t_w / (kw - 1)) / (ss_e_w / ((nw - 1) * (kw - 1)))
-Sw = np.cov(Yw.T)
-Syw = H @ Sw @ H.T
-Ww = np.linalg.det(Syw) / (np.trace(Syw) / (kw - 1)) ** (kw - 1)
-chi_w = -(nw - 1) * (1 - (2 * (kw - 1) ** 2 + (kw - 1) + 2) / (6 * (kw - 1) * (nw - 1))) * np.log(Ww)
-eps_w = np.trace(Syw) ** 2 / ((kw - 1) * np.trace(Syw @ Syw))
-print("Water: n =", nw, "; means", np.round(Yw.mean(axis=0), 1).tolist(), "; F =", round(f_w, 2), "; p =", stats.f.sf(f_w, kw - 1, (nw - 1) * (kw - 1)))
-print("Mauchly W =", round(Ww, 3), "; p =", round(stats.chi2.sf(chi_w, 5), 4), "; Greenhouse-Geisser epsilon:", round(eps_w, 3), "; corrected p =", stats.f.sf(f_w, (kw - 1) * eps_w, (nw - 1) * (kw - 1) * eps_w))
+EX7 = '''# 1. Brunner-Munzel and Mann-Whitney for events
+print("Brunner-Munzel p =", round(stats.brunnermunzel(education["events"], usual["events"]).pvalue, 4), "; Mann-Whitney p =", round(stats.mannwhitneyu(education["events"], usual["events"]).pvalue, 4))
 '''
-EX12 = '''# 1. Power for several f with 180 patients, and total sample size for 80% and 90% power
-for f_effect in (0.15, 0.25, 0.35):
-    lam_f = f_effect ** 2 * 180
-    print("f =", f_effect, ": power with 180 patients", round(stats.ncf.sf(f_crit, 2, 177, lam_f), 3), "; total for 80%:", ceil(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.8, k_groups=3)), "; for 90%:", ceil(analysis.solve_power(effect_size=f_effect, alpha=0.05, power=0.9, k_groups=3)))
+EX8 = '''# 1. Kruskal-Wallis and Dunn-Bonferroni for cost by clinic
+cost_groups = [df[df["clinic"] == c]["cost"].values for c in ("A", "B", "C")]
+kw_c = stats.kruskal(*cost_groups)
+rank_cost = stats.rankdata(df["cost"])
+ranks_c = {c: rank_cost[(df["clinic"] == c).values].mean() for c in ("A", "B", "C")}
+print("H =", round(kw_c.statistic, 2), "; p =", round(kw_c.pvalue, 4), "; epsilon squared:", round(kw_c.statistic / (len(df) - 1), 3), "; mean ranks:", {k: round(v, 1) for k, v in ranks_c.items()})
+for a, b in (("A", "B"), ("A", "C"), ("B", "C")):
+    z = (ranks_c[a] - ranks_c[b]) / sqrt(N * (N + 1) / 12 * (1 / sizes[a] + 1 / sizes[b]))
+    print(a, "against", b, ": raw p =", round(2 * stats.norm.sf(abs(z)), 4), "; Bonferroni p =", round(min(1, 6 * stats.norm.sf(abs(z))), 4))
+'''
+EX9 = '''# 1. Friedman test in the education arm
+scores_e = education[["distress_0", "distress_3", "distress_6"]]
+fr_e = stats.friedmanchisquare(scores_e["distress_0"], scores_e["distress_3"], scores_e["distress_6"])
+print("Means:", scores_e.mean().round(2).tolist(), "; Q =", round(fr_e.statistic, 1), "; p =", fr_e.pvalue, "; Kendall's W =", round(fr_e.statistic / (len(scores_e) * 2), 2))
+for a, b in (("distress_0", "distress_3"), ("distress_0", "distress_6"), ("distress_3", "distress_6")):
+    p = stats.wilcoxon(scores_e[a], scores_e[b]).pvalue
+    print(a, "against", b, ": p =", p, "; Bonferroni p =", min(1, 3 * p))
+'''
+EX10 = '''# 1. HbA1c and distress at enrollment
+sp2 = stats.spearmanr(df["hba1c_0"], df["distress_0"])
+kd2 = stats.kendalltau(df["hba1c_0"], df["distress_0"])
+pe2 = stats.pearsonr(df["hba1c_0"], df["distress_0"])
+print("Spearman:", round(sp2.statistic, 3), "; p =", round(sp2.pvalue, 3), "; Kendall:", round(kd2.statistic, 3), "; p =", round(kd2.pvalue, 3), "; Pearson:", round(pe2.statistic, 3), "; p =", round(pe2.pvalue, 3))
+'''
+EX11 = '''# 1. Clinic B: permutation test of the difference in mean events, 20,000 shuffles
+clinic_b = df[df["clinic"] == "B"]
+be = clinic_b[clinic_b["group"] == "education"]["events"].values
+bu = clinic_b[clinic_b["group"] == "usual"]["events"].values
+rng = np.random.default_rng(17)
+pooled_b = np.concatenate([be, bu])
+obs_b = be.mean() - bu.mean()
+count = 0
+for repetition in range(20000):
+    shuffled = rng.permutation(pooled_b)
+    if abs(shuffled[:len(be)].mean() - shuffled[len(be):].mean()) >= abs(obs_b) - 1e-12:
+        count = count + 1
+print("Clinic B: n =", len(be), "and", len(bu), "; means", round(be.mean(), 2), "and", round(bu.mean(), 2), "; permutation p =", round((count + 1) / 20001, 3), "; Welch p =", round(stats.ttest_ind(be, bu, equal_var=False).pvalue, 3), "; Mann-Whitney p =", round(stats.mannwhitneyu(be, bu).pvalue, 3))
+'''
+EX12 = '''# 1. Bootstrap interval for the ratio of geometric means of cost (education over usual), 5,000 samples
+rng = np.random.default_rng(17)
+cost_e = education["cost"].values
+cost_u = usual["cost"].values
+ratios = []
+for repetition in range(5000):
+    ratios.append(np.exp(np.log(rng.choice(cost_e, len(cost_e))).mean() - np.log(rng.choice(cost_u, len(cost_u))).mean()))
+print("Ratio:", round(np.exp(diff_log), 3), "; bootstrap 95% CI:", np.round(np.percentile(ratios, [2.5, 97.5]), 3).tolist(), "; t-based 95% CI:", round(np.exp(diff_log - margin), 3), "to", round(np.exp(diff_log + margin), 3))
 '''
 
 
@@ -414,27 +440,31 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("15.1", "Introduction: the data", "Introdução: os dados")
+    sec("16.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
     plan = [
-     ("15.2", "Why not several t-tests", "Por que não vários testes t", C_MULTI, "Why not compare the programs two by two with three t-tests?", "Por que não comparar os programas dois a dois com três testes t?"),
-     ("15.3", "The partition of the total sum of squares", "A partição da soma de quadrados total", C_PART, "Do the programs differ in pain at week 12?", "Os programas diferem na dor na semana 12?"),
-     ("15.4", "Mean squares, degrees of freedom, and the F statistic", "Quadrados médios, graus de liberdade e a estatística F", C_F, "Is that share more than chance would produce?", "Essa parcela é mais do que o acaso produziria?"),
-     ("15.5", "The analysis of variance table on the 180 patients", "A tabela da análise de variância nos 180 pacientes", C_TABLE, "Do the programs differ in pain at week 12 in the whole trial?", "Os programas diferem na dor na semana 12 no ensaio inteiro?"),
-     ("15.6", "Assumptions: independence, normality, and equal variances", "Pressupostos: independência, normalidade e variâncias iguais", C_ASSUME, "Can the test be trusted when the home group varies more than the others?", "O teste é confiável quando o grupo domiciliar varia mais que os outros?"),
-     ("15.7", "Planned contrasts and post hoc comparisons", "Contrastes planejados e comparações post hoc", C_POSTHOC, "Which programs differ, and by how much?", "Quais programas diferem, e em quanto?"),
-     ("15.8", "Effect size: eta squared, omega squared, and Cohen's f", "Tamanho de efeito: eta quadrado, ômega quadrado e f de Cohen", C_EFFECT, "How large is the effect of the program?", "Qual é o tamanho do efeito do programa?"),
-     ("15.9", "Two-way analysis of variance and interaction", "Análise de variância de duas vias e interação", C_TWOWAY, "Does the effect of the program depend on the age group?", "O efeito do programa depende da faixa etária?"),
-     ("15.10", "Repeated-measures analysis of variance", "Análise de variância de medidas repetidas", C_REPEAT, "How does pain change over the weeks in the same patients?", "Como a dor muda ao longo das semanas nos mesmos pacientes?"),
-     ("15.11", "Sample size and power for several groups", "Tamanho da amostra e poder para vários grupos", C_POWER, "How many patients are needed to detect a medium effect?", "Quantos pacientes são necessários para detectar um efeito médio?"),
+     ("16.2", "What the assumptions do and how they fail", "O que os pressupostos fazem e como falham", C_ASSUME, "What do the assumptions of the t-test do, and how do they fail here?", "O que os pressupostos do teste t fazem, e como falham aqui?"),
+     ("16.3", "Checking assumptions: describing, not deciding", "Verificar pressupostos: descrever, não decidir", C_CHECK, "How should the committee look at the assumptions of the data it has?", "Como o comitê deve olhar os pressupostos dos dados que tem?"),
+     ("16.4", "Transforming the scale", "Transformar a escala", C_LOG, "Can the skewed cost be analyzed on a different scale?", "O custo assimétrico pode ser analisado em outra escala?"),
+     ("16.5", "The binomial test and the sign test", "O teste binomial e o teste do sinal", C_SIGN, "Did HbA1c fall in the education arm?", "A HbA1c caiu no braço educação?"),
+     ("16.6", "McNemar's test for paired proportions", "O teste de McNemar para proporções pareadas", C_MCNEMAR, "Did hypoglycemia fall in the education arm?", "A hipoglicemia caiu no braço educação?"),
+     ("16.7", "The Wilcoxon signed-rank test", "O teste de postos sinalizados de Wilcoxon", C_WILCOXON, "Did HbA1c fall, using the size of the changes?", "A HbA1c caiu, usando o tamanho das variações?"),
+     ("16.8", "The Mann-Whitney U test", "O teste U de Mann-Whitney", C_MW, "Do the two arms differ in hypoglycemic events?", "Os dois braços diferem nos eventos hipoglicêmicos?"),
+     ("16.9", "What the Mann-Whitney test tests: the medians myth and the choice of test", "O que o teste de Mann-Whitney testa: o mito das medianas e a escolha do teste", C_MEDIANS, "Is the Mann-Whitney test a test of medians?", "O teste de Mann-Whitney é um teste de medianas?"),
+     ("16.10", "The Kruskal-Wallis test", "O teste de Kruskal-Wallis", C_KW, "Do the clinics differ in events?", "Os centros diferem nos eventos?"),
+     ("16.11", "The Friedman test", "O teste de Friedman", C_FRIEDMAN, "Did distress fall over the three visits?", "O sofrimento caiu nas três consultas?"),
+     ("16.12", "Testing a rank correlation: Spearman and Kendall", "Testar uma correlação de postos: Spearman e Kendall", C_CORR, "Are cost and events associated?", "Custo e eventos estão associados?"),
+     ("16.13", "Permutation tests", "Testes de permutação", C_PERM, "Can an exact answer be given in a small clinic?", "Pode-se dar uma resposta exata em um centro pequeno?"),
+     ("16.14", "The bootstrap confidence interval", "O intervalo de confiança por bootstrap", C_BOOT, "What is a confidence interval for the difference in events?", "Qual é um intervalo de confiança para a diferença nos eventos?"),
+     ("16.15", "Effect sizes for rank comparisons", "Tamanhos de efeito para comparações de postos", C_EFFECT, "How large is the difference between the arms?", "Qual é o tamanho da diferença entre os braços?"),
     ]
     for num, te, tp, c, qe, qp in plan:
         sec(num, te, tp, qe, qp)
         cell(c)
-    exs = [("Sums of squares by hand", "Somas de quadrados à mão", EX1), ("ANOVA table at week 4", "Tabela da ANOVA na semana 4", EX2),
-           ("F equals t squared", "F é igual a t ao quadrado", EX3), ("Levene and Welch at week 8", "Levene e Welch na semana 8", EX4),
-           ("Five groups: false positives", "Cinco grupos: falsos positivos", EX5), ("Tukey, Bonferroni, and Holm at week 8", "Tukey, Bonferroni e Holm na semana 8", EX6),
-           ("Dunnett against land", "Dunnett contra o solo", EX7), ("A planned contrast for water", "Um contraste planejado para a água", EX8),
-           ("Effect sizes at week 8", "Tamanhos de efeito na semana 8", EX9), ("Two-way analysis of the change", "Análise de duas vias da variação", EX10),
-           ("Repeated measures in the water program", "Medidas repetidas no programa na água", EX11), ("Power and sample size", "Poder e tamanho da amostra", EX12)]
+    exs = [("Skewness and normality", "Assimetria e normalidade", EX1), ("Cost on the log scale", "Custo na escala logarítmica", EX2),
+           ("Sign test in each arm", "Teste do sinal em cada braço", EX3), ("McNemar in the usual-care arm", "McNemar no braço cuidado usual", EX4),
+           ("Signed-rank in the usual-care arm", "Postos sinalizados no braço cuidado usual", EX5), ("Mann-Whitney for cost", "Mann-Whitney para custo", EX6),
+           ("Brunner-Munzel", "Brunner-Munzel", EX7), ("Kruskal-Wallis for cost by clinic", "Kruskal-Wallis para custo por centro", EX8),
+           ("Friedman in the education arm", "Friedman no braço educação", EX9), ("Rank correlations", "Correlações de postos", EX10),
+           ("Permutation test in clinic B", "Teste de permutação no centro B", EX11), ("Bootstrap for the cost ratio", "Bootstrap para a razão dos custos", EX12)]
     return S, [(i + 1, T(a, b), code(c)) for i, (a, b, c) in enumerate(exs)]

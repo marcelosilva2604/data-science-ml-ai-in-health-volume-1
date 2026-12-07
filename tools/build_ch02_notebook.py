@@ -1,4 +1,4 @@
-"""Build the Chapter 1 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 2 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -14,31 +14,31 @@ from ch02_solutions import SOL
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "chapters" / "ch02"
-FILES = {"en": "ch02_populations_samples_data_en.ipynb", "pt": "ch02_populacoes_amostras_dados_pt.ipynb"}
+FILES = {"en": "ch02_variables_scales_en.ipynb", "pt": "ch02_variaveis_escalas_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 1 · Populations, Samples, and Data: companion notebook
+ "en": """# Chapter 2 · Variables and Measurement Scales: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
 
-**Part A** follows the chapter's case, the January register of discharges to home of a 500-bed hospital, through the manager's questions; only the sections with a calculation appear (1.1, 1.7, 1.9, and 1.10). **Part B** gives the written solution of every chapter exercise (1 to 9; statements are in the book) and, for the exercises whose solution needs a calculation (7, 8, and 9), its code and result. The code is plain Python 3 with its standard library only. Run the cells in order.
+**Part A** follows the chapter's case, one synthetic day of the triage log of an adult emergency department, through the clinical team's questions; only the sections with a calculation appear (2.1 and 2.7). **Part B** gives the written solution of every chapter exercise (1 to 13; statements are in the book) and, for the exercises whose solution needs a calculation (12 and 13), its code and result. The code is plain Python 3 with its standard library only. Run the cells in order.
 
 ## Part A. The case
 
-**Data.** `data/register.csv`: 1,200 rows, one per discharge episode of January 2026, and five columns: `episode_id`, `patient_id`, `formalized_at` (when the discharge was formalized), `departed_at` (when the patient left), and `delayed` (already computed from the two times; the first cell computes it again). Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 1 · Populações, amostras e dados: caderno complementar
+**Data.** `data/triage.csv`: 200 rows, one per visit of March 9, 2026, and 12 columns: `visit_id`, `arrived_at`, `seen_at` (empty when the patient left before being seen), `arrival_route` (1 walk-in, 2 ambulance, 3 transfer), `sex`, `age_years`, `triage_level` (1 most urgent to 5 least urgent), `pain` (none, mild, moderate, severe), `temp_c` (empty when not recorded), `heart_rate`, `prior_visits`, and `admitted`. `data/triage_check.csv`: the first 12 visits as they were first typed, with three recording problems planted for the validation step. Each cell carries the number of the book section it belongs to.""",
+ "pt": """# Capítulo 2 · Variáveis e escalas de medida: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
 
-A **Parte A** percorre o caso do capítulo, a base de altas para casa de janeiro de um hospital de 500 leitos, pelas perguntas do gestor; aparecem só as seções com cálculo (1.1, 1.7, 1.9 e 1.10). A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 9; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (7, 8 e 9), o código e o resultado. O código é Python 3 simples, só com a biblioteca padrão. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, um dia sintético do registro de triagem de um pronto-socorro de adultos, pelas perguntas da equipe clínica; aparecem só as seções com cálculo (2.1 e 2.7). A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 13; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (12 e 13), o código e o resultado. O código é Python 3 simples, só com a biblioteca padrão. Execute as células em ordem.
 
 ## Parte A. O caso
 
-**Dados.** `data/register.csv`: 1.200 linhas, uma por episódio de alta de janeiro de 2026, e cinco colunas: `episode_id`, `patient_id`, `formalized_at` (quando a alta foi formalizada), `departed_at` (quando o paciente saiu) e `delayed` (já calculada a partir dos dois horários; a primeira célula a calcula de novo). Cada célula traz o número da seção do livro a que pertence."""}
-FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, no random numbers). Teaching values only; nothing here is an estimate for a real hospital.*",
-        "pt": "---\n*Dados sintéticos (`generate_data.py`, sem números aleatórios). Valores apenas didáticos; nada aqui é estimativa para um hospital real.*"}
+**Dados.** `data/triage.csv`: 200 linhas, uma por atendimento de 9 de março de 2026, e 12 colunas: `visit_id`, `arrived_at`, `seen_at` (vazio quando o paciente saiu antes de ser atendido), `arrival_route` (1 demanda espontânea, 2 ambulância, 3 transferência), `sex`, `age_years`, `triage_level` (1 mais urgente a 5 menos urgente), `pain` (nenhuma, leve, moderada, intensa), `temp_c` (vazia quando não registrada), `heart_rate`, `prior_visits` e `admitted`. `data/triage_check.csv`: os 12 primeiros atendimentos como foram digitados pela primeira vez, com três problemas de registro plantados para a etapa de validação. Cada célula traz o número da seção do livro a que pertence."""}
+FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 3). Teaching values only; nothing here is an estimate for a real department.*",
+        "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 3). Valores apenas didáticos; nada aqui é estimativa para um departamento real.*"}
 
 
 def build(lang):
@@ -53,7 +53,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        md(f"### 1.12 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 2.9 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

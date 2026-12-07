@@ -1,32 +1,43 @@
-"""Generate the Chapter 15 record: a randomized trial of 7 versus 14 days of antibiotic therapy for bloodstream infection with a urinary source.
+"""Generate the Chapter 16 record: 180 adults with knee osteoarthritis in a physiotherapy service, randomized to three exercise programs.
 
-One row is one enrolled adult. Columns: patient_id (P0001 to P1200, in order of enrollment), site (S01 to S12), month (month of enrollment,
-1 to 24), allocated (short = 7 days, standard = 14 days), received (the course actually given), failure_30d (yes/no, clinical failure within
-30 days). Patients who did not receive the course they were allocated (5% of the short arm, 6% of the standard arm) have a 1.6 times higher
-risk of failure. Teaching values, not estimates for a real trial. Seed 1964. Running time: about one second.
+One row is one patient. Columns: patient_id, program (land, water, home), age_group (under65, 65plus), and the pain score (WOMAC pain, 0 to 100,
+higher is worse) at week 0, 4, 8, and 12: pain_w0, pain_w4, pain_w8, pain_w12. Group sizes are 70 (land), 62 (water), 48 (home). The home program has
+the largest spread. Teaching values, not estimates for a real service. Seed 16. Running time: about one second.
 """
 from pathlib import Path
 import csv
 import random
 
+SIZES = {"land": 70, "water": 62, "home": 48}
+SD_NOISE = {"land": 8.0, "water": 7.5, "home": 11.5}
+REDUCTION = {"land": 15.0, "water": 17.0, "home": 8.0}
+AGE_SHIFT = {"land": -4.0, "water": 6.0, "home": 0.0}   # extra reduction at week 12 in the 65 plus group
+FRACTION = {0: 0.0, 4: 0.40, 8: 0.75, 12: 1.0}
+
 
 def generate(output_dir=None):
     output_dir = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parent / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
-    rng = random.Random(1964)
+    rng = random.Random(16)
     rows = []
-    for i in range(1, 1201):
-        site = 1 + (i - 1) % 12
-        allocated = "short" if rng.random() < 0.5 else "standard"
-        deviates = rng.random() < (0.05 if allocated == "short" else 0.06)
-        received = ("standard" if allocated == "short" else "short") if deviates else allocated
-        p = 0.095 if received == "standard" else 0.115
-        if deviates:
-            p *= 1.6
-        failure = "yes" if rng.random() < p else "no"
-        rows.append({"patient_id": f"P{i:04d}", "site": f"S{site:02d}", "month": 1 + (i - 1) * 24 // 1200, "allocated": allocated,
-                     "received": received, "failure_30d": failure})
-    with open(output_dir / "trial.csv", "w", newline="") as f:
+    pid = 0
+    for program, n in SIZES.items():
+        for _ in range(n):
+            pid += 1
+            age = "65plus" if rng.random() < 0.45 else "under65"
+            base = rng.gauss(62, 9)
+            subject = rng.gauss(0, 5)
+            red = REDUCTION[program] + (AGE_SHIFT[program] if age == "65plus" else 0.0)
+            row = {"patient_id": f"P{pid:03d}", "program": program, "age_group": age}
+            for w, f in FRACTION.items():
+                noise = 0.0 if w == 0 else rng.gauss(0, SD_NOISE[program] * (0.6 + 0.4 * f))
+                v = base - red * f + subject * (0 if w == 0 else 1) + noise
+                row[f"pain_w{w}"] = int(min(100, max(0, round(v))))
+            rows.append(row)
+    rng.shuffle(rows)
+    for i, r in enumerate(rows, 1):
+        r["patient_id"] = f"P{i:03d}"
+    with open(output_dir / "knee.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)

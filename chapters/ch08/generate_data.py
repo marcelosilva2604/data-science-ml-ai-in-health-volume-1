@@ -1,103 +1,103 @@
-"""Regenerate the original synthetic data without changing its random sequence.
+"""Chapter 9: synthetic data with a planted truth (seed 8).
 
-Chapter analyses are in chapter8.py. Regeneration is opt-in.
+Three files in data/:
+  accuracy_cohort.csv   1,200 consecutive 30-day follow-up visits drawn from the
+                        Chapter 8 surgical population, with a synthetic wound biomarker
+                        (ng/mL), the rapid test read at the device cutoff of 30 ng/mL,
+                        a clinical sign, the true infection status (reference standard),
+                        the Chapter 8 assessor A as an imperfect reference, and a flag
+                        for the partial-verification study.
+  two_gate.csv          100 deep infections and 100 healthy volunteers (a two-gate,
+                        case-control accuracy study of the same biomarker).
+  screening_cohort.csv  10,000 women followed 20 years; preclinical onset, sojourn time,
+                        clinical diagnosis, death, and screen detection under a biennial
+                        program whose only effect is to move the date of diagnosis.
+The accuracy cohort draws visits from the population of Chapter 8 (chapters/ch07/data/population.csv), so that file must exist to regenerate it.
+Regeneration is opt-in. Seed 8. Run: python generate_data.py
 """
 from pathlib import Path
-import csv
-import random
+import numpy as np
+import pandas as pd
 
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "data"
+OUT.mkdir(exist_ok=True)
+rng = np.random.default_rng(8)
 
-def generate(output_dir=None):
-    output_dir = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parent / "data"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    rng_primary = random.Random(8)
-    N = 24000
-    HOSPITALS = [f"H{i:02d}" for i in range(1, 13)]
-    # hospital case-mix (share of contaminated surgery) and month of bundle adoption
-    contaminated_share = {h: 0.25 + 0.05 * i for i, h in enumerate(HOSPITALS)}   # 0.25 .. 0.80
-    # hospitals with more contaminated surgery (more infections) adopted the bundle EARLIER
-    adoption_month = {h: m for h, m in zip(HOSPITALS, [99, 99, 99, 21, 19, 17, 15, 13, 13, 11, 9, 7])}
-    hospital_effect = {h: rng_primary.uniform(0.85, 1.15) for h in HOSPITALS}
+pop = pd.read_csv(HERE / "../ch07/data/population.csv")
 
-    rows = []
-    for i in range(1, N + 1):
-        hospital = rng_primary.choice(HOSPITALS)
-        month = rng_primary.randint(1, 24)
-        age = min(95, max(18, int(rng_primary.gauss(58, 15))))
-        sex = rng_primary.choice(["F", "M"])
-        diabetes = rng_primary.random() < 0.25
-        smoker = rng_primary.random() < 0.30
-        # self-reported smoking: 20% of smokers deny, 2% of non-smokers affirm
-        smoker_reported = (smoker and rng_primary.random() > 0.20) or ((not smoker) and rng_primary.random() < 0.02)
-        contaminated = rng_primary.random() < contaminated_share[hospital]
-        surgery_class = "contaminated" if contaminated else "clean"
-        # bundle: only after the hospital adopted it; then given preferentially to high-risk patients
-        if month >= adoption_month[hospital]:
-            p_bundle = 0.85 if (contaminated or diabetes) else 0.35
-        else:
-            p_bundle = 0.0
-        bundle = rng_primary.random() < p_bundle
-        # registry documentation of the bundle: 12% of bundle recipients have the field blank
-        bundle_recorded = ("yes" if bundle else "no") if (not bundle or rng_primary.random() > 0.12) else ""
-        # TRUE 30-day SSI risk: base by class, x2.5 diabetes, x2 smoking, hospital effect,
-        # secular decline of 0.8% per month, and the bundle halves it
-        base = 0.030 if contaminated is False else 0.110
-        p = base * (2.5 if diabetes else 1.0) * (2.0 if smoker else 1.0) * hospital_effect[hospital]
-        p *= (1 - 0.008) ** (month - 1)
-        if bundle:
-            p *= 0.50
-        ssi = rng_primary.random() < min(p, 0.95)
-        # two wound assessors: sensitivity 0.85/0.80, specificity 0.97/0.98, errors independent conditional on true status
-        a = (ssi and rng_primary.random() < 0.85) or ((not ssi) and rng_primary.random() < 0.03)
-        b = (ssi and rng_primary.random() < 0.80) or ((not ssi) and rng_primary.random() < 0.02)
-        # follow-up: infected patients WITHOUT the bundle are more often lost; no reason for loss is recorded
-        p_lost = 0.05
-        if ssi and not bundle:
-            p_lost = 0.30
-        elif ssi and bundle:
-            p_lost = 0.08
-        followup_complete = rng_primary.random() > p_lost
-        los = max(1, int(rng_primary.lognormvariate(1.3 if not ssi else 2.2, 0.5)))
-        rows.append({
-            "patient_id": f"P{i:05d}", "hospital": hospital, "month": month,
-            "age_years": age, "sex": sex,
-            "diabetes": "yes" if diabetes else "no",
-            "smoker": "yes" if smoker else "no",
-            "smoker_reported": "yes" if smoker_reported else "no",
-            "surgery_class": surgery_class,
-            "bundle": "yes" if bundle else "no",
-            "bundle_recorded": bundle_recorded,
-            "ssi_30d": "yes" if ssi else "no",
-            "ssi_assessor_a": "yes" if a else "no",
-            "ssi_assessor_b": "yes" if b else "no",
-            "followup_complete": "yes" if followup_complete else "no",
-            "los_days": los,
-        })
+# ---- 1. Accuracy cohort: consecutive follow-up visits, months 19-24, follow-up complete
+elig = pop[(pop["month"] >= 19) & (pop["followup_complete"] == "yes")]
+idx = rng.choice(elig.index.to_numpy(), size=1200, replace=False)
+coh = elig.loc[np.sort(idx)].copy()
+inf = (coh["ssi_30d"] == "yes").to_numpy()
+# depth of infection among the infected: 30% deep or organ-space, 70% superficial
+depth = np.where(inf, np.where(rng.random(len(coh)) < 0.30, "deep", "superficial"), "none")
+# planted biomarker: log-normal, sd 0.6 on the log scale, means 2.8 / 3.7 / 4.4
+mu = np.select([depth == "none", depth == "superficial", depth == "deep"], [2.8, 3.7, 4.4])
+logm = rng.normal(mu, 0.6)
+marker = np.round(np.exp(logm), 1)
+# clinical sign (purulent discharge), more likely with a higher marker
+p_sign = np.where(inf, 1 / (1 + np.exp(-(-4.0 + 1.2 * logm))), 1 / (1 + np.exp(-(-7.0 + 1.0 * logm))))
+sign = rng.random(len(coh)) < p_sign
+rapid = marker >= 30.0
+# partial verification: every positive is verified; a 30% random sample of negatives
+verified = rapid | (rng.random(len(coh)) < 0.30)
+out = pd.DataFrame({
+    "patient_id": coh["patient_id"].to_numpy(),
+    "hospital": coh["hospital"].to_numpy(),
+    "age_years": coh["age_years"].to_numpy(),
+    "sex": coh["sex"].to_numpy(),
+    "diabetes": coh["diabetes"].to_numpy(),
+    "surgery_class": coh["surgery_class"].to_numpy(),
+    "ssi": np.where(inf, "yes", "no"),
+    "ssi_depth": depth,
+    "assessor_a": coh["ssi_assessor_a"].to_numpy(),
+    "marker_ng_ml": marker,
+    "rapid_test": np.where(rapid, "positive", "negative"),
+    "discharge_sign": np.where(sign, "yes", "no"),
+    "verified": np.where(verified, "yes", "no"),
+})
+out.to_csv(OUT / "accuracy_cohort.csv", index=False)
 
-    with open(output_dir / "population.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-    with open(output_dir / "hospitals.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["hospital", "contaminated_share", "bundle_adoption_month"])
-        for h in HOSPITALS:
-            w.writerow([h, round(contaminated_share[h], 2), adoption_month[h] if adoption_month[h] < 99 else ""])
-    print(len(rows), "operations written")
+# ---- 2. Two-gate study: deep infections from outside the cohort, healthy volunteers
+others = pop[(pop["ssi_30d"] == "yes") & (~pop["patient_id"].isin(out["patient_id"]))]
+cases = others.loc[np.sort(rng.choice(others.index.to_numpy(), size=100, replace=False))]
+case_marker = np.round(np.exp(rng.normal(4.4, 0.6, 100)), 1)
+ctrl_marker = np.round(np.exp(rng.normal(2.5, 0.5, 100)), 1)
+tg = pd.DataFrame({
+    "subject_id": list(cases["patient_id"]) + [f"V{i:03d}" for i in range(1, 101)],
+    "group": ["deep infection"] * 100 + ["healthy volunteer"] * 100,
+    "ssi": ["yes"] * 100 + ["no"] * 100,
+    "marker_ng_ml": np.concatenate([case_marker, ctrl_marker]),
+})
+tg["rapid_test"] = np.where(tg["marker_ng_ml"] >= 30.0, "positive", "negative")
+tg.to_csv(OUT / "two_gate.csv", index=False)
 
-    # --- Measurement sub-study (its own random stream, so the population above is unchanged) ---
-    # 400 patients of the network had capillary blood glucose measured at admission by the
-    # ward's point-of-care meter and, from the same sample, by the central laboratory.
-    rng = random.Random(82)
-    with open(output_dir / "glucose_pairs.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["patient_id", "glucose_lab", "glucose_meter"])
-        for i in range(1, 401):
-            lab = max(60, rng.gauss(118, 32))
-            meter = lab + 6 + rng.gauss(0, 9)          # the meter reads 6 mg/dL high on average
-            w.writerow([f"G{i:03d}", round(lab), round(meter)])
-    print("400 glucose pairs written")
-
-
-if __name__ == "__main__":
-    generate()
+# ---- 3. Screening cohort: 10,000 women, 20 years, a program that only moves diagnosis
+n = 10000
+develops = rng.random(n) < 0.12
+onset = np.where(develops, rng.uniform(0, 20, n), np.nan)
+ttype = np.where(develops, np.where(rng.random(n) < 0.5, "slow", "fast"), "none")
+sojourn = np.where(ttype == "slow", rng.exponential(4.0, n), rng.exponential(1.0, n))
+sojourn = np.where(develops, sojourn, np.nan)
+t_clin = onset + sojourn
+surv = np.where(ttype == "slow", rng.exponential(12.0, n), rng.exponential(4.0, n))
+t_death = t_clin + surv                     # unchanged by screening
+# biennial screens at years 2, 4, ..., 20; sensitivity 0.85 per screen in the preclinical phase
+t_screen = np.full(n, np.nan)
+for s in np.arange(2.0, 20.1, 2.0):
+    in_phase = develops & (onset <= s) & (s < t_clin) & np.isnan(t_screen)
+    hit = in_phase & (rng.random(n) < 0.85)
+    t_screen[hit] = s
+sc = pd.DataFrame({
+    "woman_id": np.arange(1, n + 1),
+    "cancer": np.where(develops, "yes", "no"),
+    "tumor_type": ttype,
+    "t_onset": np.round(onset, 2),
+    "t_clinical": np.round(t_clin, 2),
+    "t_death": np.round(t_death, 2),
+    "t_screen_detected": t_screen,
+})
+sc.to_csv(OUT / "screening_cohort.csv", index=False)
+print(out["ssi"].value_counts().to_dict(), tg.shape, sc["cancer"].value_counts().to_dict())

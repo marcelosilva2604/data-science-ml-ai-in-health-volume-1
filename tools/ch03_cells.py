@@ -1,64 +1,99 @@
-"""All code cells of the Chapter 2 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. Only the standard
-library is used (csv, datetime). The cells are written once in English; the Portuguese cell is the same code with the comments and printed text
-translated through the TR table (exact substrings, longest first)."""
+"""All code cells of the Chapter 3 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The chapter
+teaches pandas, so pandas is used; the book draws the figures and the notebook prints the same numbers. The Portuguese cell is the same code with the
+comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
- ("# 1. Read the log: every cell arrives as text, the age included", "# 1. Ler o registro: toda célula chega como texto, inclusive a idade"),
- ("The log has", "O arquivo tem"),
- ("records (one per visit) and", "registros (um por atendimento) e"),
- ("fields.", "campos."),
- ("Type of age_years as read:", "Tipo de age_years ao ler:"),
- ("# 2. The identifier distinguishes the records and finds any of them; it measures nothing", "# 2. O identificador distingue os registros e encontra qualquer um deles; ele não mede nada"),
- ("Distinct visit_id:", "visit_id distintos:"),
- ("# 3. The report's average: what the system did with the arrival route codes (two numberings of the same categories)", "# 3. A média do relatório: o que o sistema fez com os códigos da via de chegada (duas numerações das mesmas categorias)"),
- ("Average route with the numbering", "Média da via com a numeração"),
- ("# 4. The same for triage level, which is ordinal: the order is kept, the spacing changes", "# 4. O mesmo para o nível de triagem, que é ordinal: a ordem é mantida, o espaçamento muda"),
- ("Average level with the spacing", "Média do nível com o espaçamento"),
- ("# 5. Derived variables: time to be seen (minutes) and fever; a visit with no time seen left before being seen", "# 5. Variáveis derivadas: tempo até ser atendido (minutos) e febre; um atendimento sem horário de atendimento é de quem saiu antes de ser atendido"),
- ("Time to be seen, V0001:", "Tempo até ser atendido, V0001:"),
- ("\"minutes; V0002:\"", "\"minutos; V0002:\""),
+ ("# 1. The route of the standard library: a dictionary collects the stays of each ward, and every value is converted from text to a whole number", "# 1. O caminho da biblioteca padrão: um dicionário reúne as permanências de cada enfermaria, e cada valor é convertido de texto para número inteiro"),
+ ("# 2. A loop averages each list", "# 2. Um laço calcula a média de cada lista"),
+ ("Ward", "Enfermaria"),
+ ("\"patients, mean length of stay\"", "\"pacientes, permanência média\""),
+ ("\"days\")", "\"dias\")"),
+ ("# 3. The route of pandas: the whole table in one object (a DataFrame), one row per patient and one column per variable", "# 3. O caminho do pandas: a tabela inteira em um objeto (um DataFrame), uma linha por paciente e uma coluna por variável"),
+ ("The cohort has", "A coorte tem"),
+ ("rows (one per patient) and", "linhas (uma por paciente) e"),
+ ("columns.", "colunas."),
+ ("Storage type of los_days:", "Tipo de armazenamento de los_days:"),
+ ("; of severity:", "; de severity:"),
+ ("# 4. The first three records", "# 4. Os três primeiros registros"),
+ ("# 1. Frequency distribution of severity, in the order of the scale: absolute (F), relative in % (Fr), cumulative (Fac), and cumulative relative in % (Frac)", "# 1. Distribuição de frequências da gravidade, na ordem da escala: absoluta (F), relativa em % (Fr), acumulada (Fac) e relativa acumulada em % (Frac)"),
+ ("# 2. Ages grouped into ten-year classes, closed on the left: 30-39, 40-49, and so on", "# 2. Idades agrupadas em classes de dez anos, fechadas à esquerda: 30-39, 40-49 e assim por diante"),
+ ("Patients in each age class:", "Pacientes em cada classe de idade:"),
+ ("# 1. The heights of the bars of the severity chart are the counts of each class, in the order of the scale (the book draws them)", "# 1. As alturas das barras do gráfico de gravidade são as contagens de cada classe, na ordem da escala (o livro as desenha)"),
+ ("Bar heights:", "Alturas das barras:"),
+ ("# 1. The bars of the wards, from the most to the least frequent (the book draws them)", "# 1. As barras das enfermarias, da mais à menos frequente (o livro as desenha)"),
+ ("Patients by ward, from the most to the least frequent:", "Pacientes por enfermaria, da mais à menos frequente:"),
+ ("# 1. Reasons for delay, from the most to the least frequent, and their cumulative percentages (the book draws the chart)", "# 1. Motivos de atraso, do mais ao menos frequente, e suas porcentagens acumuladas (o livro desenha o gráfico)"),
+ ("Cumulative percentages:", "Porcentagens acumuladas:"),
+ ("# 1. Counts of length of stay in classes of five days: 1-5, 6-10, and so on up to 66 (the book draws the histogram)", "# 1. Contagens da permanência em classes de cinco dias: 1-5, 6-10 e assim por diante até 66 (o livro desenha o histograma)"),
+ ("Counts of the first six classes:", "Contagens das seis primeiras classes:"),
+ ("# 1. Stem-and-leaf display of the first 30 systolic pressures: the stem is the tens, the leaf is the units", "# 1. Diagrama de ramo e folhas das 30 primeiras pressões sistólicas: o ramo é a dezena, a folha é a unidade"),
+ ("# 2. One line per stem", "# 2. Uma linha por ramo"),
+ ("# 1. Mean length of stay: the first ten patients (hand calculation) and the 300 patients", "# 1. Permanência média: os dez primeiros pacientes (cálculo manual) e os 300 pacientes"),
+ ("Mean of the first ten stays:", "Média das dez primeiras permanências:"),
+ ("\"days; of the 300 stays:\"", "\"dias; das 300 permanências:\""),
+ ("# 2. By ward: the simple mean of the ward means against the weighted mean (the mean of the cohort)", "# 2. Por enfermaria: a média simples das médias das enfermarias contra a média ponderada (a média da coorte)"),
+ ("Simple mean of the ward means:", "Média simples das médias das enfermarias:"),
+ ("\"days; weighted mean:\"", "\"dias; média ponderada:\""),
+ ("# 1. Median length of stay: the first ten patients (hand calculation) and the 300 patients", "# 1. Mediana da permanência: os dez primeiros pacientes (cálculo manual) e os 300 pacientes"),
+ ("Median of the first ten stays:", "Mediana das dez primeiras permanências:"),
+ ("# 2. A typing error in a copy of the column: 620 days typed instead of 62", "# 2. Um erro de digitação em uma cópia da coluna: 620 dias digitados no lugar de 62"),
+ ("With the typing error: mean", "Com o erro de digitação: média"),
+ ("\"days; median\"", "\"dias; mediana\""),
+ ("# 3. Patients whose stays are shorter than the mean", "# 3. Pacientes cujas permanências são menores que a média"),
+ ("Patients with stays shorter than the mean:", "Pacientes com permanência menor que a média:"),
+ ("# 1. Admissions in each month of 2025 and their median (the book draws the line chart)", "# 1. Internações em cada mês de 2025 e sua mediana (o livro desenha o gráfico de linhas)"),
+ ("Admissions by month, January to December:", "Internações por mês, de janeiro a dezembro:"),
+ ("Median of the twelve monthly counts:", "Mediana das doze contagens mensais:"),
+ ("# 1. The mode of the ward and of the stay (a method that returns every value tied for the highest frequency)", "# 1. A moda da enfermaria e da permanência (um método que devolve todos os valores empatados na maior frequência)"),
+ ("Modal ward:", "Enfermaria modal:"),
+ ("; modal length of stay:", "; permanência modal:"),
+ ("# 2. The mode of a finely measured variable against its median", "# 2. A moda de uma variável medida com precisão contra a sua mediana"),
+ ("Modal systolic pressure:", "Pressão sistólica modal:"),
+ ("\"mmHg; median:\"", "\"mmHg; mediana:\""),
+ ("\"mmHg\")", "\"mmHg\")"),
+ ("# 1. Quartiles and the 90th percentile of the first ten stays (hand calculation)", "# 1. Quartis e percentil 90 das dez primeiras permanências (cálculo manual)"),
+ ("First ten stays - quartile 1, quartile 3, and 90th percentile:", "Dez primeiras permanências - quartil 1, quartil 3 e percentil 90:"),
+ ("# 2. The 10th, 25th, 50th, 75th, and 90th percentiles of the 300 stays", "# 2. Os percentis 10, 25, 50, 75 e 90 das 300 permanências"),
+ ("300 stays - percentiles 10, 25, 50, 75, and 90:", "300 permanências - percentis 10, 25, 50, 75 e 90:"),
+ ("# 1. Quartiles, interquartile range, and the two fences (1.5 and 3 times the interquartile range above the third quartile)", "# 1. Quartis, intervalo interquartil e as duas cercas (1,5 e 3 vezes o intervalo interquartil acima do terceiro quartil)"),
+ ("Interquartile range:", "Intervalo interquartil:"),
+ ("\"days; lower fence:\"", "\"dias; cerca inferior:\""),
+ ("\"days; upper fence:\"", "\"dias; cerca superior:\""),
+ ("\"days; extreme fence:\"", "\"dias; cerca extrema:\""),
+ ("# 2. The upper whisker and the flagged stays", "# 2. O bigode superior e as permanências sinalizadas"),
+ ("Longest stay inside the fence:", "Maior permanência dentro da cerca:"),
+ ("Stays beyond the upper fence:", "Permanências além da cerca superior:"),
+ ("; beyond the extreme fence:", "; além da cerca extrema:"),
+ ("# 1. Skewness (adjusted for samples) of three variables: positive for a longer right tail, negative for a longer left tail", "# 1. Assimetria (ajustada para amostras) de três variáveis: positiva para cauda direita mais longa, negativa para cauda esquerda mais longa"),
+ ("Skewness of", "Assimetria de"),
+ ("# 1. Excess kurtosis (adjusted for samples) of the same three variables: zero for the normal distribution", "# 1. Curtose em excesso (ajustada para amostras) das mesmas três variáveis: zero para a distribuição normal"),
+ ("Excess kurtosis of", "Curtose em excesso de"),
+ ("# 1. Non-missing values and summary of the numeric columns of Table 1", "# 1. Valores não faltantes e resumo das colunas numéricas da Tabela 1"),
+ ("Non-missing values of each column:", "Valores não faltantes de cada coluna:"),
+ ("# 2. Counts and percentages of the categories", "# 2. Contagens e porcentagens das categorias"),
+ ("Sex (F, M): counts", "Sexo (F, M): contagens"),
+ ("; percentages", "; porcentagens"),
+ ("Severity (low, moderate, high): counts", "Gravidade (baixa, moderada, alta): contagens"),
+ ("# 1. C-reactive protein: summary, adjusted skewness, upper fence, and values beyond it", "# 1. Proteína C reativa: resumo, assimetria ajustada, cerca superior e valores além dela"),
+ ("Adjusted skewness:", "Assimetria ajustada:"),
+ ("Upper fence:", "Cerca superior:"),
+ ("\"; upper fence:\"", "\"; cerca superior:\""),
+ ("\"mg/L; values beyond it:\"", "\"mg/L; valores além dela:\""),
+ ("# 1. Waiting times of the triage log of Chapter 2 (a copy of the file is in data/triage.csv), in minutes; visits with no time seen are left out", "# 1. Tempos de espera do registro de triagem do Capítulo 2 (há uma cópia do arquivo em data/triage.csv), em minutos; atendimentos sem horário de atendimento ficam de fora"),
+ ("Known waiting times:", "Tempos de espera conhecidos:"),
+ ("\"minutes; median:\"", "\"minutos; mediana:\""),
+ ("\"; mean:\"", "\"; média:\""),
  ("\"minutes\")", "\"minutos\")"),
- ("Left before being seen:", "Saíram antes de ser atendidos:"),
- ("\"visits\"", "\"atendimentos\""),
- ("\"Visit\"", "\"Atendimento\""),
- ("\"- temperature\"", "\"- temperatura\""),
- ("\"- fever:\"", "\"- febre:\""),
- ("# 6. The scale of each variable decides the summary: counts for categories", "# 6. A escala de cada variável decide o resumo: contagens para categorias"),
- ("# The counts of the nominal and ordinal variables, in the order of the scale (missing values are counted apart)", "# As contagens das variáveis nominais e ordinais, na ordem da escala (valores faltantes são contados à parte)"),
- ("Counts of", "Contagens de"),
- ("# 7. Interval and ratio: the same three temperatures in three units, and the same two ages in two units", "# 7. Intervalar e razão: as mesmas três temperaturas em três unidades e as mesmas duas idades em duas unidades"),
- ("- ratio of the last to the first:", "- razão do último para o primeiro:"),
- ("Age ratio, 80 years against 40 years:", "Razão de idades, 80 anos contra 40 anos:"),
- ("\"; in months:\"", "\"; em meses:\""),
- ("# 8. The dictionary's rules, applied to a small file typed by hand", "# 8. As regras do dicionário, aplicadas a um arquivo pequeno digitado à mão"),
- ("\"missing\"", "\"faltante\""),
- ("\"identifier\"", "\"identificador\""),
- ("\"interval\"", "\"intervalar\""),
- ("\"ratio\"", "\"razão\""),
- ("not allowed:", "não permitido:"),
- ("For review:", "Para revisão:"),
- ("V0004 triage level after validation:", "Nível de triagem de V0004 após a validação:"),
- ("# 9. The summaries that the next section reports", "# 9. Os resumos que a próxima seção relata"),
- ("Triage levels 1 and 2:", "Níveis de triagem 1 e 2:"),
- ("Direct ambulance:", "Ambulância direta:"),
- ("Admitted:", "Internados:"),
- ("\"of\"", "\"de\""),
- ("\"visits =\"", "\"atendimentos =\""),
- ("Fever:", "Febre:"),
- ("\"visits with a recorded temperature =\"", "\"atendimentos com temperatura registrada =\""),
- ("# 1. Count the pain categories in the order of the scale and the visits of patients with three or more prior visits", "# 1. Contar as categorias de dor na ordem da escala e os atendimentos de pacientes com três ou mais atendimentos anteriores"),
- ("Pain counts:", "Contagens de dor:"),
- ("# 2. The two proportions", "# 2. As duas proporções"),
- ("At least moderate pain:", "Dor pelo menos moderada:"),
- ("Three or more visits in the preceding 12 months:", "Três ou mais atendimentos nos 12 meses anteriores:"),
- ("# 1. The rule for heart rate: limits that trigger review (plausibility limits, not the boundaries of possible heart rates)", "# 1. A regra para a frequência cardíaca: limites que acionam revisão (limites de plausibilidade, não as fronteiras das frequências possíveis)"),
- ("\"convert\"", "\"converter\""),
- ("\"low\"", "\"minimo\""),
- ("\"high\"", "\"maximo\""),
- ("# 2. Apply it to the 200 records", "# 2. Aplicá-la aos 200 registros"),
- ("Missing heart rates:", "Frequências cardíacas faltantes:"),
- ("Heart rates not allowed:", "Frequências cardíacas não permitidas:"),
+ ("# 2. Quartiles, upper fence, candidate outliers, and the 90th percentile", "# 2. Quartis, cerca superior, possíveis outliers e percentil 90"),
+ ("Quartiles:", "Quartis:"),
+ ("\"and\"", "\"e\""),
+ ("\"minutes; waits beyond it:\"", "\"minutos; esperas além dela:\""),
+ ("\"; 90th percentile:\"", "\"; percentil 90:\""),
+ ("# 1. Counts and percentages of the wards, and the number of missing ward values", "# 1. Contagens e porcentagens das enfermarias e o número de valores faltantes de enfermaria"),
+ ("Patients by ward:", "Pacientes por enfermaria:"),
+ ("Percentages:", "Porcentagens:"),
+ ("Missing ward values:", "Valores faltantes de enfermaria:"),
 ]
 
 
@@ -68,210 +103,193 @@ def tr(code):
     return code
 
 
-LOAD = '''# 1. Read the log: every cell arrives as text, the age included
+LOAD1 = '''# 1. The route of the standard library: a dictionary collects the stays of each ward, and every value is converted from text to a whole number
 import csv
-from datetime import datetime
 
-with open("data/triage.csv", newline="") as stream:
-    visits = list(csv.DictReader(stream))
-print("The log has", len(visits), "records (one per visit) and", len(visits[0]), "fields.")
-print("Type of age_years as read:", type(visits[0]["age_years"]).__name__)
+stays = {}
+with open("data/cohort.csv", newline="") as file:
+    for row in csv.DictReader(file):
+        if row["ward"] not in stays:
+            stays[row["ward"]] = []
+        stays[row["ward"]].append(int(row["los_days"]))
 
-# 2. The identifier distinguishes the records and finds any of them; it measures nothing
-by_id = {}
-for row in visits:
-    by_id[row["visit_id"]] = row
-print("Distinct visit_id:", len(by_id))
+# 2. A loop averages each list
+for ward in stays:
+    days = stays[ward]
+    print("Ward", ward + ":", len(days), "patients, mean length of stay", round(sum(days) / len(days), 2), "days")
 '''
 
-AVG = '''# 3. The report's average: what the system did with the arrival route codes (two numberings of the same categories)
-route_a = {"1": 1, "2": 2, "3": 3}
-route_b = {"1": 3, "2": 1, "3": 2}
-total_a = 0
-total_b = 0
-for row in visits:
-    total_a = total_a + route_a[row["arrival_route"]]
-    total_b = total_b + route_b[row["arrival_route"]]
-print("Average route with the numbering 1-2-3:", total_a / len(visits))
-print("Average route with the numbering 3-1-2:", total_b / len(visits))
+LOAD2 = '''# 3. The route of pandas: the whole table in one object (a DataFrame), one row per patient and one column per variable
+import pandas as pd
 
-# 4. The same for triage level, which is ordinal: the order is kept, the spacing changes
-level_a = {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5}
-level_b = {"1": 1, "2": 2, "3": 4, "4": 8, "5": 16}
-total_a = 0
-total_b = 0
-for row in visits:
-    total_a = total_a + level_a[row["triage_level"]]
-    total_b = total_b + level_b[row["triage_level"]]
-print("Average level with the spacing 1-2-3-4-5:", total_a / len(visits))
-print("Average level with the spacing 1-2-4-8-16:", total_b / len(visits))
+df = pd.read_csv("data/cohort.csv")
+print("The cohort has", df.shape[0], "rows (one per patient) and", df.shape[1], "columns.")
+print("Storage type of los_days:", df.dtypes["los_days"], "; of severity:", df.dtypes["severity"])
+
+# 4. The first three records
+print(df.head(3))
 '''
 
-DERIVED = '''# 5. Derived variables: time to be seen (minutes) and fever; a visit with no time seen left before being seen
-for row in visits:
-    row["wait_min"] = None
-    if row["seen_at"] != "":
-        arrived = datetime.fromisoformat(row["arrived_at"])
-        seen = datetime.fromisoformat(row["seen_at"])
-        row["wait_min"] = (seen - arrived).total_seconds() / 60
-    row["fever"] = None
-    if row["temp_c"] != "":
-        if float(row["temp_c"]) >= 38.0:
-            row["fever"] = "yes"
-        else:
-            row["fever"] = "no"
-print("Time to be seen, V0001:", by_id["V0001"]["wait_min"], "minutes; V0002:", by_id["V0002"]["wait_min"], "minutes")
-left = []
-for row in visits:
-    if row["wait_min"] is None:
-        left.append(row["visit_id"])
-print("Left before being seen:", len(left), "visits", left)
-for visit_id in ["V0074", "V0026", "V0174"]:
-    print("Visit", visit_id, "- temperature", by_id[visit_id]["temp_c"], "- fever:", by_id[visit_id]["fever"])
+FREQ = '''# 1. Frequency distribution of severity, in the order of the scale: absolute (F), relative in % (Fr), cumulative (Fac), and cumulative relative in % (Frac)
+order = ["low", "moderate", "high"]
+table = pd.DataFrame({"F": df["severity"].value_counts().reindex(order)})
+table["Fr"] = (100 * table["F"] / len(df)).round(2)
+table["Fac"] = table["F"].cumsum()
+table["Frac"] = (100 * table["Fac"] / len(df)).round(2)
+print(table)
+
+# 2. Ages grouped into ten-year classes, closed on the left: 30-39, 40-49, and so on
+limits = [30, 40, 50, 60, 70, 80, 90, 100]
+age_class = pd.cut(df["age_years"], bins=limits, right=False)
+print("Patients in each age class:", age_class.value_counts().sort_index().tolist())
 '''
 
-SCALES = '''# 6. The scale of each variable decides the summary: counts for categories
-SCALE = {"visit_id": "identifier", "arrival_route": "nominal", "sex": "nominal",
-         "admitted": "nominal", "fever": "nominal", "triage_level": "ordinal",
-         "pain": "ordinal", "arrived_at": "interval", "seen_at": "interval",
-         "temp_c": "interval", "age_years": "ratio", "heart_rate": "ratio",
-         "prior_visits": "ratio", "wait_min": "ratio"}
-for scale in ["identifier", "nominal", "ordinal", "interval", "ratio"]:
-    names = []
-    for name in SCALE:
-        if SCALE[name] == scale:
-            names.append(name)
-    print(scale + ":", ", ".join(names))
-
-# The counts of the nominal and ordinal variables, in the order of the scale (missing values are counted apart)
-ORDER = {"arrival_route": ["1", "2", "3"], "sex": ["F", "M"],
-         "admitted": ["yes", "no"], "fever": ["yes", "no"],
-         "triage_level": ["1", "2", "3", "4", "5"],
-         "pain": ["none", "mild", "moderate", "severe"]}
-for variable in SCALE:
-    if SCALE[variable] in ("nominal", "ordinal"):
-        counts = {}
-        for value in ORDER[variable]:
-            counts[value] = 0
-        counts["missing"] = 0
-        for row in visits:
-            value = row[variable]
-            if value is None or value == "":
-                value = "missing"
-            counts[value] = counts[value] + 1
-        shown = {}
-        for value in counts:
-            if counts[value] > 0:
-                shown[value] = counts[value]
-        print("Counts of", variable, "(" + SCALE[variable] + "):", shown)
+DRAW = '''# 1. The heights of the bars of the severity chart are the counts of each class, in the order of the scale (the book draws them)
+counts = df["severity"].value_counts().reindex(order)
+print("Bar heights:", counts.tolist())
 '''
 
-INTERVAL = '''# 7. Interval and ratio: the same three temperatures in three units, and the same two ages in two units
-celsius = [37.0, 38.0, 39.0]
-fahrenheit = []
-kelvin = []
-for c in celsius:
-    fahrenheit.append(round(1.8 * c + 32, 1))
-    kelvin.append(round(c + 273.15, 2))
-print("Celsius", celsius, "- ratio of the last to the first:", round(celsius[2] / celsius[0], 3))
-print("Fahrenheit", fahrenheit, "- ratio of the last to the first:", round(fahrenheit[2] / fahrenheit[0], 3))
-print("Kelvin", kelvin, "- ratio of the last to the first:", round(kelvin[2] / kelvin[0], 3))
-print("Age ratio, 80 years against 40 years:", 80 / 40, "; in months:", (80 * 12) / (40 * 12))
+BAR = '''# 1. The bars of the wards, from the most to the least frequent (the book draws them)
+wards_count = df["ward"].value_counts()
+print("Patients by ward, from the most to the least frequent:", wards_count.tolist())
 '''
 
-VALID = '''# 8. The dictionary's rules, applied to a small file typed by hand
-rules = {
-    "age_years": {"convert": int, "low": 18, "high": 110},
-    "triage_level": {"convert": int, "low": 1, "high": 5},
-    "temp_c": {"convert": float, "low": 30.0, "high": 43.0},
-}
-with open("data/triage_check.csv", newline="") as stream:
-    check = list(csv.DictReader(stream))
-
-validated = []
-issues = []
-for row in check:
-    clean = {"visit_id": row["visit_id"]}
-    for name in rules:
-        rule = rules[name]
-        text = row[name]
-        clean[name] = None
-        if text == "":
-            print(row["visit_id"], name, "missing")
-        else:
-            value = rule["convert"](text)
-            if rule["low"] <= value <= rule["high"]:
-                clean[name] = value
-            else:
-                issues.append((row["visit_id"], name, text))
-                print(row["visit_id"], name, "not allowed:", value)
-    validated.append(clean)
-print("For review:", issues)
-checked = {}
-for record in validated:
-    checked[record["visit_id"]] = record
-print("V0004 triage level after validation:", checked["V0004"]["triage_level"])
+PARETO = '''# 1. Reasons for delay, from the most to the least frequent, and their cumulative percentages (the book draws the chart)
+reasons = pd.Series({"radiograph": 31, "not suspected": 19,
+                     "late assessment": 14, "drug unavailable": 9,
+                     "venous access": 6, "other": 3})
+cumulative = 100 * reasons.cumsum() / reasons.sum()
+print("Cumulative percentages:", cumulative.round(1).tolist())
 '''
 
-SUMMARY = '''# 9. The summaries that the next section reports
-n = len(visits)
-urgent = 0
-ambulance = 0
-admitted = 0
-fever_yes = 0
-fever_no = 0
-for row in visits:
-    if row["triage_level"] == "1" or row["triage_level"] == "2":
-        urgent = urgent + 1
-    if row["arrival_route"] == "2":
-        ambulance = ambulance + 1
-    if row["admitted"] == "yes":
-        admitted = admitted + 1
-    if row["fever"] == "yes":
-        fever_yes = fever_yes + 1
-    if row["fever"] == "no":
-        fever_no = fever_no + 1
-known = fever_yes + fever_no
-print("Triage levels 1 and 2:", urgent, "of", n, "visits =", round(100 * urgent / n, 1), "%")
-print("Direct ambulance:", ambulance, "of", n, "visits =", round(100 * ambulance / n, 1), "%")
-print("Admitted:", admitted, "of", n, "visits =", round(100 * admitted / n, 1), "%")
-print("Fever:", fever_yes, "of", known, "visits with a recorded temperature =", round(100 * fever_yes / known, 1), "%")
+HIST = '''# 1. Counts of length of stay in classes of five days: 1-5, 6-10, and so on up to 66 (the book draws the histogram)
+import numpy as np
+
+counts, limits = np.histogram(df["los_days"], bins=range(1, 67, 5))
+print("Counts of the first six classes:", counts[:6].tolist())
 '''
 
-EX12 = '''# 1. Count the pain categories in the order of the scale and the visits of patients with three or more prior visits
-order = ["none", "mild", "moderate", "severe"]
-pain_counts = {}
-for category in order:
-    pain_counts[category] = 0
-frequent = 0
-for row in visits:
-    pain_counts[row["pain"]] = pain_counts[row["pain"]] + 1
-    if int(row["prior_visits"]) >= 3:
-        frequent = frequent + 1
-print("Pain counts:", pain_counts)
+STEM = '''# 1. Stem-and-leaf display of the first 30 systolic pressures: the stem is the tens, the leaf is the units
+values = sorted(df["sbp_mmhg"].head(30))
+stems = {}
+for value in values:
+    stem = value // 10
+    if stem not in stems:
+        stems[stem] = []
+    stems[stem].append(value % 10)
 
-# 2. The two proportions
-at_least_moderate = pain_counts["moderate"] + pain_counts["severe"]
-print("At least moderate pain:", at_least_moderate, "of", len(visits), "visits =", round(100 * at_least_moderate / len(visits), 1), "%")
-print("Three or more visits in the preceding 12 months:", frequent, "of", len(visits), "visits =", round(100 * frequent / len(visits), 1), "%")
+# 2. One line per stem
+for stem in sorted(stems):
+    leaves = ""
+    for leaf in stems[stem]:
+        leaves = leaves + str(leaf) + " "
+    print(str(stem).rjust(3), "|", leaves)
 '''
 
-EX13 = '''# 1. The rule for heart rate: limits that trigger review (plausibility limits, not the boundaries of possible heart rates)
-rule = {"convert": int, "low": 30, "high": 220}
+MEAN = '''# 1. Mean length of stay: the first ten patients (hand calculation) and the 300 patients
+print("Mean of the first ten stays:", df["los_days"].head(10).mean(), "days; of the 300 stays:", round(df["los_days"].mean(), 2), "days")
 
-# 2. Apply it to the 200 records
-missing = 0
-flagged = []
-for row in visits:
-    text = row["heart_rate"]
-    if text == "":
-        missing = missing + 1
-    else:
-        value = rule["convert"](text)
-        if not (rule["low"] <= value <= rule["high"]):
-            flagged.append(row["visit_id"])
-print("Missing heart rates:", missing)
-print("Heart rates not allowed:", len(flagged))
+# 2. By ward: the simple mean of the ward means against the weighted mean (the mean of the cohort)
+wards = df.groupby("ward")["los_days"].agg(["count", "mean"])
+weighted = (wards["count"] * wards["mean"]).sum() / wards["count"].sum()
+print("Simple mean of the ward means:", round(wards["mean"].mean(), 2), "days; weighted mean:", round(weighted, 2), "days")
+'''
+
+MEDIAN = '''# 1. Median length of stay: the first ten patients (hand calculation) and the 300 patients
+print("Median of the first ten stays:", df["los_days"].head(10).median(), "days; of the 300 stays:", df["los_days"].median(), "days")
+
+# 2. A typing error in a copy of the column: 620 days typed instead of 62
+typo = df["los_days"].replace(62, 620)
+print("With the typing error: mean", round(typo.mean(), 2), "days; median", typo.median(), "days")
+
+# 3. Patients whose stays are shorter than the mean
+print("Patients with stays shorter than the mean:", (df["los_days"] < df["los_days"].mean()).sum())
+'''
+
+LINE = '''# 1. Admissions in each month of 2025 and their median (the book draws the line chart)
+month = pd.to_datetime(df["admitted_on"]).dt.month
+monthly = month.value_counts().sort_index()
+print("Admissions by month, January to December:", monthly.tolist())
+print("Median of the twelve monthly counts:", monthly.median())
+'''
+
+MODE = '''# 1. The mode of the ward and of the stay (a method that returns every value tied for the highest frequency)
+print("Modal ward:", df["ward"].mode().tolist(), "; modal length of stay:", df["los_days"].mode().tolist(), "days")
+
+# 2. The mode of a finely measured variable against its median
+print("Modal systolic pressure:", df["sbp_mmhg"].mode().tolist(), "mmHg; median:", df["sbp_mmhg"].median(), "mmHg")
+'''
+
+QUANT = '''# 1. Quartiles and the 90th percentile of the first ten stays (hand calculation)
+print("First ten stays - quartile 1, quartile 3, and 90th percentile:", df["los_days"].head(10).quantile([0.25, 0.75, 0.90]).tolist())
+
+# 2. The 10th, 25th, 50th, 75th, and 90th percentiles of the 300 stays
+print("300 stays - percentiles 10, 25, 50, 75, and 90:", df["los_days"].quantile([0.10, 0.25, 0.50, 0.75, 0.90]).tolist())
+'''
+
+BOX = '''# 1. Quartiles, interquartile range, and the two fences (1.5 and 3 times the interquartile range above the third quartile)
+los = df["los_days"]
+q1 = los.quantile(0.25)
+q3 = los.quantile(0.75)
+iqr = q3 - q1
+upper = q3 + 1.5 * iqr
+extreme = q3 + 3 * iqr
+print("Interquartile range:", iqr, "days; lower fence:", q1 - 1.5 * iqr, "days; upper fence:", upper, "days; extreme fence:", extreme, "days")
+
+# 2. The upper whisker and the flagged stays
+print("Longest stay inside the fence:", los[los <= upper].max(), "days")
+print("Stays beyond the upper fence:", (los > upper).sum(), "; beyond the extreme fence:", (los > extreme).sum())
+'''
+
+SKEW = '''# 1. Skewness (adjusted for samples) of three variables: positive for a longer right tail, negative for a longer left tail
+for name in ["los_days", "spo2_pct", "sbp_mmhg"]:
+    print("Skewness of", name + ":", round(df[name].skew(), 2))
+'''
+
+KURT = '''# 1. Excess kurtosis (adjusted for samples) of the same three variables: zero for the normal distribution
+for name in ["los_days", "spo2_pct", "sbp_mmhg"]:
+    print("Excess kurtosis of", name + ":", round(df[name].kurt(), 2))
+'''
+
+TABLE1 = '''# 1. Non-missing values and summary of the numeric columns of Table 1
+cols = ["age_years", "sex", "severity", "comorbidities", "sbp_mmhg", "spo2_pct", "crp_mg_l"]
+print("Non-missing values of each column:", df[cols].count().tolist())
+print(df[cols].describe().round(1))
+
+# 2. Counts and percentages of the categories
+sex_counts = df["sex"].value_counts().reindex(["F", "M"])
+print("Sex (F, M): counts", sex_counts.tolist(), "; percentages", (100 * sex_counts / len(df)).round(1).tolist())
+severity_counts = df["severity"].value_counts().reindex(["low", "moderate", "high"])
+print("Severity (low, moderate, high): counts", severity_counts.tolist(), "; percentages", (100 * severity_counts / len(df)).round(1).tolist())
+'''
+
+EX16 = '''# 1. C-reactive protein: summary, adjusted skewness, upper fence, and values beyond it
+crp = df["crp_mg_l"]
+print(crp.describe().round(1))
+print("Adjusted skewness:", round(crp.skew(), 2))
+q1 = crp.quantile(0.25)
+q3 = crp.quantile(0.75)
+upper = q3 + 1.5 * (q3 - q1)
+print("Upper fence:", upper, "mg/L; values beyond it:", (crp > upper).sum())
+'''
+
+EX17 = '''# 1. Waiting times of the triage log of Chapter 2 (a copy of the file is in data/triage.csv), in minutes; visits with no time seen are left out
+log = pd.read_csv("data/triage.csv", parse_dates=["arrived_at", "seen_at"])
+wait = ((log["seen_at"] - log["arrived_at"]).dt.total_seconds() / 60).dropna()
+print("Known waiting times:", len(wait), "; mean:", round(wait.mean(), 1), "minutes; median:", wait.median(), "minutes")
+
+# 2. Quartiles, upper fence, candidate outliers, and the 90th percentile
+q1 = wait.quantile(0.25)
+q3 = wait.quantile(0.75)
+upper = q3 + 1.5 * (q3 - q1)
+print("Quartiles:", q1, "and", q3, "; upper fence:", upper, "minutes; waits beyond it:", (wait > upper).sum(), "; 90th percentile:", round(wait.quantile(0.9), 1), "minutes")
+'''
+
+EX19 = '''# 1. Counts and percentages of the wards, and the number of missing ward values
+ward_counts = df["ward"].value_counts()
+print("Patients by ward:", ward_counts.tolist())
+print("Percentages:", (100 * ward_counts / len(df)).round(1).tolist())
+print("Missing ward values:", len(df) - df["ward"].count())
 '''
 
 
@@ -287,16 +305,41 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("2.1", "Introduction: the data", "Introdução: os dados")
-    cell(LOAD)
-    sec("2.7", "The triage log and its dictionary", "O registro de triagem e seu dicionário",
-        "What does the report's average of codes mean, and how is each variable's scale recorded so that a program can apply it?",
-        "O que significa a média de códigos do relatório, e como a escala de cada variável é registrada para que um programa possa aplicá-la?")
-    cell(AVG)
-    cell(DERIVED)
-    cell(SCALES)
-    cell(INTERVAL)
-    cell(VALID)
-    cell(SUMMARY)
-    exs = [(12, "", EX12), (13, "", EX13)]
+    sec("3.2", "A first look at the data with pandas", "Um primeiro olhar sobre os dados com o pandas",
+        "How can the cohort file be read and inspected, and what does the library assume about each column?",
+        "Como o arquivo da coorte pode ser lido e inspecionado, e o que a biblioteca supõe sobre cada coluna?")
+    cell(LOAD1)
+    cell(LOAD2)
+    sec("3.4", "Frequency distribution", "Distribuição de frequências", "How often does each value occur?", "Com que frequência cada valor ocorre?")
+    cell(FREQ)
+    sec("3.5", "Drawing with matplotlib", "Desenhando com o matplotlib", "How is a variable drawn in Python?", "Como uma variável é desenhada em Python?")
+    cell(DRAW)
+    sec("3.6", "Bar chart", "Gráfico de barras", "How should the categories be shown in a bar chart?", "Como as categorias devem ser mostradas em um gráfico de barras?")
+    cell(BAR)
+    sec("3.7", "Pareto chart", "Gráfico de Pareto", "Which reasons account for most of the delays?", "Quais motivos respondem pela maior parte dos atrasos?")
+    cell(PARETO)
+    sec("3.8", "Histogram", "Histograma", "What shape does length of stay take?", "Que forma a permanência toma?")
+    cell(HIST)
+    sec("3.9", "Stem-and-leaf display", "Diagrama de ramo e folhas", "Can the values themselves be shown while keeping the shape?", "Os próprios valores podem ser mostrados mantendo a forma?")
+    cell(STEM)
+    sec("3.10", "Arithmetic mean", "Média aritmética", "What is the center of the stays, measured by the arithmetic mean?", "Qual é o centro das permanências, medido pela média aritmética?")
+    cell(MEAN)
+    sec("3.11", "Median", "Mediana", "What is the median stay, and does it resist unusual values?", "Qual é a mediana da permanência, e ela resiste a valores incomuns?")
+    cell(MEDIAN)
+    sec("3.12", "Line chart", "Gráfico de linhas", "How did admissions vary over the twelve months?", "Como as internações variaram ao longo dos doze meses?")
+    cell(LINE)
+    sec("3.13", "Mode", "Moda", "Which value occurs most often?", "Qual valor ocorre com mais frequência?")
+    cell(MODE)
+    sec("3.14", "Quantiles: quartiles, deciles, and percentiles", "Quantis: quartis, decis e percentis", "Which values split the stays into quarters and tenths?", "Quais valores dividem as permanências em quartos e décimos?")
+    cell(QUANT)
+    sec("3.15", "Boxplot and outliers", "Boxplot e outliers", "Which stays are outliers?", "Quais permanências são outliers?")
+    cell(BOX)
+    sec("3.21", "Skewness", "Assimetria", "Is the distribution symmetric?", "A distribuição é simétrica?")
+    cell(SKEW)
+    sec("3.22", "Kurtosis", "Curtose", "How heavy are the tails?", "Quão pesadas são as caudas?")
+    cell(KURT)
+    sec("3.23", "Table 1: describing the sample", "Tabela 1: descrevendo a amostra",
+        "How is the whole cohort described in the first table of the manuscript?", "Como a coorte inteira é descrita na primeira tabela do manuscrito?")
+    cell(TABLE1)
+    exs = [(16, "", EX16), (17, "", EX17), (19, "", EX19)]
     return S, [(k, title, code(block)) for k, title, block in exs]

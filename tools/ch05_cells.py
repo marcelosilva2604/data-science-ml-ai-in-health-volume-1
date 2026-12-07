@@ -1,51 +1,67 @@
-"""All code cells of the Chapter 4 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The Portuguese cell
-is the same code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
+"""All code cells of the Chapter 5 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. The book draws the
+figures; the notebook prints the same numbers. The Portuguese cell is the same code with the comments and printed text translated through the TR table
+(exact substrings, longest first)."""
 
 TR = [
- ("# 1. Read the follow-up table: one row per person, with the dates of entry and exit and whether the exit was a diagnosis", "# 1. Ler a tabela de seguimento: uma linha por pessoa, com as datas de entrada e de saída e se a saída foi um diagnóstico"),
- ("# 2. Follow-up of each person in whole days, and the person-years (the sum of the days divided by 365.25)", "# 2. Seguimento de cada pessoa em dias completos e as pessoas-ano (a soma dos dias dividida por 365,25)"),
- ("Persons:", "Pessoas:"),
- ("; new cases:", "; casos novos:"),
- ("; person-years:", "; pessoas-ano:"),
- ("# 3. The observed diagnosis fraction (cases divided by persons) and the incidence rate (cases divided by person-time)", "# 3. A fração de diagnósticos observada (casos divididos por pessoas) e a taxa de incidência (casos divididos pelo tempo-pessoa)"),
- ("Observed diagnosis fraction:", "Fração de diagnósticos observada:"),
- ("Incidence rate:", "Taxa de incidência:"),
- ("\"per 1,000 person-years\"", "\"por 1.000 pessoas-ano\""),
- ("# 1. The counts of the program, each kept with its own denominator", "# 1. As contagens do programa, cada uma mantida com o seu próprio denominador"),
- ("# 2. The administrative estimate: doses divided by children", "# 2. A estimativa administrativa: doses divididas por crianças"),
- ("Administrative coverage (doses over children):", "Cobertura administrativa (doses sobre crianças):"),
- ("# 3. The audited dose coverage: valid doses over the three doses that each child needs", "# 3. A cobertura de doses auditada: doses válidas sobre as três doses de que cada criança precisa"),
- ("Audited dose coverage (valid doses over 3 doses per child):", "Cobertura de doses auditada (doses válidas sobre 3 doses por criança):"),
- ("# 4. The proportion of children with three doses", "# 4. A proporção de crianças com três doses"),
- ("Children with three doses:", "Crianças com três doses:"),
- ("# 5. The survey estimate: 98 vaccinated among 420 children", "# 5. A estimativa do inquérito: 98 vacinadas entre 420 crianças"),
- ("Survey estimate:", "Estimativa do inquérito:"),
- ("# 1. Read the deaths and the populations by age group of towns A and B", "# 1. Ler os óbitos e as populações por faixa etária dos municípios A e B"),
- ("# 2. Crude rates per 1,000: all deaths over the whole population", "# 2. Taxas brutas por 1.000: todos os óbitos sobre a população inteira"),
- ("Crude rate, town A:", "Taxa bruta, município A:"),
- ("; town B:", "; município B:"),
- ("# 3. Direct standardization: the age-specific rates of each town applied to the combined population of A and B (the standard)", "# 3. Padronização direta: as taxas específicas por idade de cada município aplicadas à população combinada de A e B (o padrão)"),
- ("Standardized rate, town A:", "Taxa padronizada, município A:"),
- ("# 4. Indirect standardization: deaths expected in B under the age-specific rates of A, and the ratio of observed to expected deaths", "# 4. Padronização indireta: óbitos esperados em B sob as taxas específicas por idade de A e a razão entre óbitos observados e esperados"),
- ("Observed deaths in B:", "Óbitos observados em B:"),
- ("; expected:", "; esperados:"),
- ("Standardized mortality ratio of B (observed over expected):", "Razão de mortalidade padronizada de B (observados sobre esperados):"),
- ("# 1. The year of a 300-bed hospital: beds, days, occupied bed-days, and stays that ended", "# 1. O ano de um hospital de 300 leitos: leitos, dias, leitos-dia ocupados e internações encerradas"),
- ("# 2. The three indicators", "# 2. Os três indicadores"),
- ("Occupancy:", "Taxa de ocupação:"),
- ("Period stay indicator:", "Indicador de permanência do período:"),
- ("\"days\")", "\"dias\")"),
- ("Turnover:", "Giro:"),
- ("\"stays per bed\")", "\"internações por leito\")"),
- ("# 3. Turnover from the identity: days times occupancy divided by the period stay indicator", "# 3. O giro pela identidade: dias vezes ocupação divididos pelo indicador de permanência do período"),
- ("Turnover from the identity:", "Giro pela identidade:"),
- ("# 1. Incidence per 100,000 by district: the cases of each district divided by its own population", "# 1. Incidência por 100.000 por distrito: os casos de cada distrito divididos pela sua própria população"),
- ("Incidence per 100,000 by district:", "Incidência por 100.000 por distrito:"),
- ("# 2. Case fatality (%) among the hospitalized cases of each district", "# 2. Letalidade (%) entre os casos hospitalizados de cada distrito"),
- ("Case fatality among hospitalized cases, % by district:", "Letalidade entre os casos hospitalizados, % por distrito:"),
- ("# 1. Standardization with the population of town A as the standard", "# 1. Padronização com a população do município A como padrão"),
- ("Standardized rate with A as the standard - town A:", "Taxa padronizada com A como padrão - município A:"),
+ ("# 1. Read the March triage log: one row per visit", "# 1. Ler o registro de triagem de março: uma linha por atendimento"),
+ ("# 2. The contingency table of arrival route and admission, with the totals (margins)", "# 2. A tabela de contingência de via de chegada e internação, com os totais (margens)"),
+ ("# 3. Row profiles: the percentage of each row (arrival route) that falls in each column", "# 3. Perfis das linhas: a porcentagem de cada linha (via de chegada) que cai em cada coluna"),
+ ("# 1. Counts of each arrival route by admission, admitted visits first (the book draws the grouped bars)", "# 1. Contagens de cada via de chegada por internação, internados primeiro (o livro desenha as barras agrupadas)"),
+ ("# 2. Row profiles in %, which scale every stacked bar to 100 (the book draws the stacked bars)", "# 2. Perfis das linhas em %, que levam cada barra empilhada a 100 (o livro desenha as barras empilhadas)"),
+ ("# 1. Expected counts if arrival route and admission were independent, and the chi-square statistic (no continuity correction)", "# 1. Contagens esperadas se via de chegada e internação fossem independentes, e a estatística qui-quadrado (sem correção de continuidade)"),
+ ("Expected counts (columns: discharged, admitted):", "Contagens esperadas (colunas: alta, internado):"),
+ ("# 2. Chi-square and Cramer's V for arrival route", "# 2. Qui-quadrado e V de Cramér para a via de chegada"),
+ ("Arrival route: chi-square", "Via de chegada: qui-quadrado"),
+ ("; Cramer's V", "; V de Cramér"),
+ ("# 3. The same for triage level and admission", "# 3. O mesmo para o nível de triagem e a internação"),
+ ("Triage level: chi-square", "Nível de triagem: qui-quadrado"),
+ ("# 1. Row profiles of arrival route by triage level, and the share of each triage level in the whole log", "# 1. Perfis das linhas da via de chegada por nível de triagem e a participação de cada nível de triagem no registro inteiro"),
+ ("# 2. Chi-square distance between the profiles of walk-in (1) and ambulance (2) visits, and the total inertia (chi-square divided by n)", "# 2. Distância qui-quadrado entre os perfis dos atendimentos de demanda espontânea (1) e de ambulância (2) e a inércia total (qui-quadrado dividido por n)"),
+ ("Distance between the walk-in and ambulance profiles:", "Distância entre os perfis de demanda espontânea e ambulância:"),
+ ("; total inertia:", "; inércia total:"),
+ ("# 3. Correspondence analysis by hand: standardized residuals and their singular value decomposition", "# 3. Análise de correspondência à mão: resíduos padronizados e sua decomposição em valores singulares"),
+ ("# 4. The share of the inertia carried by each axis, and the distance between walk-in and ambulance on the map", "# 4. A parte da inércia carregada por cada eixo e a distância entre demanda espontânea e ambulância no mapa"),
+ ("Inertia carried by the first and second axes (%):", "Inércia carregada pelo primeiro e pelo segundo eixo (%):"),
+ ("Distance between walk-in and ambulance on the map:", "Distância entre demanda espontânea e ambulância no mapa:"),
+ ("# 1. Age by admission status: count, mean, standard deviation, and median (the book draws the boxplots)", "# 1. Idade por situação de internação: contagem, média, desvio padrão e mediana (o livro desenha os boxplots)"),
+ ("# 2. Heart rate: the three quartiles in each group", "# 2. Frequência cardíaca: os três quartis em cada grupo"),
+ ("# 1. Heart rate and temperature in classes (the book draws the scatter plot): the count of each combination", "# 1. Frequência cardíaca e temperatura em classes (o livro desenha o diagrama de dispersão): a contagem de cada combinação"),
+ ("Counts by heart-rate class (rows) and temperature class (columns):", "Contagens por classe de frequência cardíaca (linhas) e de temperatura (colunas):"),
+ ("# 1. Sample covariance of heart rate and temperature: the first eight visits (hand calculation) and the full month", "# 1. Covariância amostral de frequência cardíaca e temperatura: os oito primeiros atendimentos (cálculo manual) e o mês inteiro"),
+ ("Covariance, first eight visits:", "Covariância, oito primeiros atendimentos:"),
+ ("Covariance, full month:", "Covariância, mês inteiro:"),
+ ("# 1. Pearson correlation of heart rate and temperature: the first eight visits and the full month", "# 1. Correlação de Pearson de frequência cardíaca e temperatura: os oito primeiros atendimentos e o mês inteiro"),
+ ("Correlation, first eight visits:", "Correlação, oito primeiros atendimentos:"),
+ ("Correlation, full month:", "Correlação, mês inteiro:"),
+ ("# 2. The correlation matrix of age, heart rate, and temperature", "# 2. A matriz de correlações de idade, frequência cardíaca e temperatura"),
+ ("# 1. Pain categories as codes in the order of the scale (only to rank them; the steps are not claimed to be equal)", "# 1. Categorias de dor como códigos na ordem da escala (só para ordená-las; não se afirma que os degraus sejam iguais)"),
+ ("# 2. Spearman correlation of triage level with pain: the first eight visits and the full month", "# 2. Correlação de Spearman do nível de triagem com a dor: os oito primeiros atendimentos e o mês inteiro"),
+ ("Spearman, triage level and pain, first eight visits:", "Spearman, nível de triagem e dor, oito primeiros atendimentos:"),
+ ("Spearman, triage level and pain, full month:", "Spearman, nível de triagem e dor, mês inteiro:"),
+ ("# 3. Spearman correlation of triage level with heart rate", "# 3. Correlação de Spearman do nível de triagem com a frequência cardíaca"),
+ ("Spearman, triage level and heart rate:", "Spearman, nível de triagem e frequência cardíaca:"),
+ ("# 1. Row profiles (%) of admission by pain, in the order of the scale", "# 1. Perfis das linhas (%) da internação por dor, na ordem da escala"),
+ ("# 1. Chi-square and Cramer's V of pain and of triage level against admission", "# 1. Qui-quadrado e V de Cramér da dor e do nível de triagem contra a internação"),
+ ("col + \": chi-square\"", "col + \": qui-quadrado\""),
+ ("# 1. Temperature by admission status: mean and standard deviation", "# 1. Temperatura por situação de internação: média e desvio padrão"),
+ ("# 2. Pain by admission status: counts and percentages of each column", "# 2. Dor por situação de internação: contagens e porcentagens de cada coluna"),
+ ("\"Pain\"", "\"Dor\""),
+ ("\"%); discharged\"", "\"%); alta\""),
+ ("\": admitted\"", "\": internados\""),
+ ("# 1. Waiting time in minutes, and the correlation matrix of age, heart rate, temperature, and waiting time", "# 1. Tempo de espera em minutos e a matriz de correlações de idade, frequência cardíaca, temperatura e tempo de espera"),
+ ("# 2. Spearman correlation of triage level with waiting time", "# 2. Correlação de Spearman do nível de triagem com o tempo de espera"),
+ ("Spearman, triage level and waiting time:", "Spearman, nível de triagem e tempo de espera:"),
+ ("# 1. Temperature in Fahrenheit, and the covariance and correlation of heart rate with each unit", "# 1. Temperatura em Fahrenheit e a covariância e a correlação da frequência cardíaca com cada unidade"),
+ ("Covariance, Celsius:", "Covariância, Celsius:"),
+ ("; Fahrenheit:", "; Fahrenheit:"),
+ ("Correlation, Celsius:", "Correlação, Celsius:"),
+ ("# 1. Distance between the profiles of transfer (3) and walk-in (1) visits by triage level", "# 1. Distância entre os perfis dos atendimentos de transferência (3) e de demanda espontânea (1) por nível de triagem"),
+ ("Distance between the transfer and walk-in profiles:", "Distância entre os perfis de transferência e demanda espontânea:"),
+ ("# 1. Joint classes of heart rate and temperature", "# 1. Classes conjuntas de frequência cardíaca e temperatura"),
+ ("Counts:", "Contagens:"),
+ ("# 2. The share of each heart-rate class with a temperature of 38 or more (%)", "# 2. A parte de cada classe de frequência cardíaca com temperatura de 38 ou mais (%)"),
+ ("Share with temperature of 38 or more, by heart-rate class (%):", "Parte com temperatura de 38 ou mais, por classe de frequência cardíaca (%):"),
 ]
 
 
@@ -55,97 +71,171 @@ def tr(code):
     return code
 
 
-INC = '''# 1. Read the follow-up table: one row per person, with the dates of entry and exit and whether the exit was a diagnosis
+CT = '''# 1. Read the March triage log: one row per visit
 import pandas as pd
 
-cohort = pd.read_csv("data/diabetes_cohort.csv", parse_dates=["entered", "exited"])
+df = pd.read_csv("data/triage_month.csv")
 
-# 2. Follow-up of each person in whole days, and the person-years (the sum of the days divided by 365.25)
-days = (cohort["exited"] - cohort["entered"]).dt.days
-person_years = days.sum() / 365.25
-new_cases = cohort["diagnosed"].sum()
-print("Persons:", len(cohort), "; new cases:", new_cases, "; person-years:", round(person_years, 1))
+# 2. The contingency table of arrival route and admission, with the totals (margins)
+table = pd.crosstab(df["arrival_route"], df["admitted"], margins=True)
+print(table)
 
-# 3. The observed diagnosis fraction (cases divided by persons) and the incidence rate (cases divided by person-time)
-print("Observed diagnosis fraction:", round(100 * new_cases / len(cohort), 2), "%")
-print("Incidence rate:", round(1000 * new_cases / person_years, 1), "per 1,000 person-years")
+# 3. Row profiles: the percentage of each row (arrival route) that falls in each column
+rows = pd.crosstab(df["arrival_route"], df["admitted"], normalize="index")
+print((100 * rows).round(1))
 '''
 
-COV = '''# 1. The counts of the program, each kept with its own denominator
-doses = 2496
-cohort_size = 2400
-outside = 138
-duplicated = 61
-children_3 = 600
-valid = doses - outside - duplicated
+GRAPH = '''# 1. Counts of each arrival route by admission, admitted visits first (the book draws the grouped bars)
+counts = pd.crosstab(df["arrival_route"], df["admitted"]).reindex(columns=["yes", "no"])
+print(counts)
 
-# 2. The administrative estimate: doses divided by children
-print("Administrative coverage (doses over children):", round(100 * doses / cohort_size, 1), "%")
-
-# 3. The audited dose coverage: valid doses over the three doses that each child needs
-print("Audited dose coverage (valid doses over 3 doses per child):", round(100 * valid / (3 * cohort_size), 1), "%")
-
-# 4. The proportion of children with three doses
-print("Children with three doses:", round(100 * children_3 / cohort_size, 1), "%")
-
-# 5. The survey estimate: 98 vaccinated among 420 children
-print("Survey estimate:", round(100 * 98 / 420, 1), "%")
+# 2. Row profiles in %, which scale every stacked bar to 100 (the book draws the stacked bars)
+profiles = 100 * pd.crosstab(df["arrival_route"], df["admitted"], normalize="index")
+print(profiles.reindex(columns=["yes", "no"]).round(1))
 '''
 
-STD = '''# 1. Read the deaths and the populations by age group of towns A and B
-import pandas as pd
+CV = '''# 1. Expected counts if arrival route and admission were independent, and the chi-square statistic (no continuity correction)
+from scipy.stats import chi2_contingency
 
-m = pd.read_csv("data/mortality.csv")
+observed = pd.crosstab(df["arrival_route"], df["admitted"])
+chi2, _, _, expected = chi2_contingency(observed, correction=False)
+print("Expected counts (columns: discharged, admitted):")
+print(expected.round(1))
 
-# 2. Crude rates per 1,000: all deaths over the whole population
-print("Crude rate, town A:", round(1000 * m["deaths_a"].sum() / m["population_a"].sum(), 2), "; town B:", round(1000 * m["deaths_b"].sum() / m["population_b"].sum(), 2))
+# 2. Chi-square and Cramer's V for arrival route
+n = len(df)
+print("Arrival route: chi-square", round(chi2, 2), "; Cramer's V", round((chi2 / n) ** 0.5, 3))
 
-# 3. Direct standardization: the age-specific rates of each town applied to the combined population of A and B (the standard)
-rate_a = m["deaths_a"] / m["population_a"]
-rate_b = m["deaths_b"] / m["population_b"]
-standard = m["population_a"] + m["population_b"]
-print("Standardized rate, town A:", round(1000 * (rate_a * standard).sum() / standard.sum(), 2), "; town B:", round(1000 * (rate_b * standard).sum() / standard.sum(), 2))
-
-# 4. Indirect standardization: deaths expected in B under the age-specific rates of A, and the ratio of observed to expected deaths
-expected_b = (rate_a * m["population_b"]).sum()
-print("Observed deaths in B:", m["deaths_b"].sum(), "; expected:", round(expected_b))
-print("Standardized mortality ratio of B (observed over expected):", round(m["deaths_b"].sum() / expected_b, 3))
+# 3. The same for triage level and admission
+levels = pd.crosstab(df["triage_level"], df["admitted"])
+chi2_levels = chi2_contingency(levels, correction=False)[0]
+print("Triage level: chi-square", round(chi2_levels, 1), "; Cramer's V", round((chi2_levels / n) ** 0.5, 3))
 '''
 
-HOSP = '''# 1. The year of a 300-bed hospital: beds, days, occupied bed-days, and stays that ended
-beds = 300
-days = 365
-occupied_bed_days = 91980
-ended_stays = 12264
+PMAP1 = '''# 1. Row profiles of arrival route by triage level, and the share of each triage level in the whole log
+route_level = pd.crosstab(df["arrival_route"], df["triage_level"])
+row_profiles = route_level.div(route_level.sum(axis=1), axis=0)
+column_share = route_level.sum(axis=0) / len(df)
 
-# 2. The three indicators
-occupancy = occupied_bed_days / (beds * days)
-period_stay = occupied_bed_days / ended_stays
-turnover = ended_stays / beds
-print("Occupancy:", round(100 * occupancy, 1), "%")
-print("Period stay indicator:", round(period_stay, 1), "days")
-print("Turnover:", round(turnover, 1), "stays per bed")
-
-# 3. Turnover from the identity: days times occupancy divided by the period stay indicator
-print("Turnover from the identity:", round(days * occupancy / period_stay, 1), "stays per bed")
+# 2. Chi-square distance between the profiles of walk-in (1) and ambulance (2) visits, and the total inertia (chi-square divided by n)
+difference = row_profiles.loc[1] - row_profiles.loc[2]
+distance = ((difference ** 2 / column_share).sum()) ** 0.5
+chi2_map = chi2_contingency(route_level, correction=False)[0]
+print("Distance between the walk-in and ambulance profiles:", round(distance, 3), "; total inertia:", round(chi2_map / len(df), 5))
 '''
 
-EX13 = '''# 1. Incidence per 100,000 by district: the cases of each district divided by its own population
-cases = pd.read_csv("data/surveillance.csv")
-population = {"north": 110000, "south": 90000}
-by_district = cases.groupby("district").size()
-print("Incidence per 100,000 by district:", (1e5 * by_district / pd.Series(population)).round(1).to_dict())
+PMAP2 = '''# 3. Correspondence analysis by hand: standardized residuals and their singular value decomposition
+import numpy as np
 
-# 2. Case fatality (%) among the hospitalized cases of each district
-admitted = cases[cases["hospitalized"]].groupby("district")
-print("Case fatality among hospitalized cases, % by district:", (100 * admitted["died"].sum() / admitted.size()).round(1).to_dict())
+p = route_level.to_numpy(dtype=float) / len(df)
+r = p.sum(axis=1)
+c = p.sum(axis=0)
+expected_share = r[:, None] * c[None, :]
+s = (p - expected_share) / np.sqrt(expected_share)
+u, singular, vt = np.linalg.svd(s, full_matrices=False)
+row_xy = u[:, :2] * singular[:2] / np.sqrt(r[:, None])
+column_xy = vt.T[:, :2] * singular[:2] / np.sqrt(c[:, None])
+
+# 4. The share of the inertia carried by each axis, and the distance between walk-in and ambulance on the map
+axis_share = 100 * singular[:2] ** 2 / (singular ** 2).sum()
+print("Inertia carried by the first and second axes (%):", axis_share.round(1).tolist())
+print("Distance between walk-in and ambulance on the map:", round(np.sqrt(((row_xy[0] - row_xy[1]) ** 2).sum()), 3))
 '''
 
-EX14 = '''# 1. Standardization with the population of town A as the standard
-standard = m["population_a"]
-rate_a = m["deaths_a"] / m["population_a"]
-rate_b = m["deaths_b"] / m["population_b"]
-print("Standardized rate with A as the standard - town A:", round(1000 * (rate_a * standard).sum() / standard.sum(), 2), "; town B:", round(1000 * (rate_b * standard).sum() / standard.sum(), 2))
+GROUP = '''# 1. Age by admission status: count, mean, standard deviation, and median (the book draws the boxplots)
+by_group = df.groupby("admitted")
+print(by_group["age_years"].agg(["count", "mean", "std", "median"]).round(1))
+
+# 2. Heart rate: the three quartiles in each group
+print(by_group["heart_rate"].quantile([0.25, 0.5, 0.75]).round(1))
+'''
+
+SCAT = '''# 1. Heart rate and temperature in classes (the book draws the scatter plot): the count of each combination
+hr_class = pd.cut(df["heart_rate"], [-np.inf, 80, 100, 120, np.inf], right=False)
+temp_class = pd.cut(df["temp_c"], [-np.inf, 37, 38, 39, np.inf], right=False)
+joint = pd.crosstab(hr_class, temp_class)
+print("Counts by heart-rate class (rows) and temperature class (columns):", joint.to_numpy().tolist())
+'''
+
+COV = '''# 1. Sample covariance of heart rate and temperature: the first eight visits (hand calculation) and the full month
+first = df.head(8)
+print("Covariance, first eight visits:", round(first["heart_rate"].cov(first["temp_c"]), 2))
+print("Covariance, full month:", round(df["heart_rate"].cov(df["temp_c"]), 2))
+'''
+
+PEARSON = '''# 1. Pearson correlation of heart rate and temperature: the first eight visits and the full month
+print("Correlation, first eight visits:", round(first["heart_rate"].corr(first["temp_c"]), 2))
+print("Correlation, full month:", round(df["heart_rate"].corr(df["temp_c"]), 3))
+
+# 2. The correlation matrix of age, heart rate, and temperature
+print(df[["age_years", "heart_rate", "temp_c"]].corr().round(2))
+'''
+
+RANK = '''# 1. Pain categories as codes in the order of the scale (only to rank them; the steps are not claimed to be equal)
+pain_code = df["pain"].map({"none": 0, "mild": 1, "moderate": 2, "severe": 3})
+
+# 2. Spearman correlation of triage level with pain: the first eight visits and the full month
+print("Spearman, triage level and pain, first eight visits:", round(first["triage_level"].corr(pain_code.head(8), method="spearman"), 2))
+print("Spearman, triage level and pain, full month:", round(df["triage_level"].corr(pain_code, method="spearman"), 2))
+
+# 3. Spearman correlation of triage level with heart rate
+print("Spearman, triage level and heart rate:", round(df["triage_level"].corr(df["heart_rate"], method="spearman"), 2))
+'''
+
+EX2 = '''# 1. Row profiles (%) of admission by pain, in the order of the scale
+order = ["none", "mild", "moderate", "severe"]
+pain = pd.Categorical(df["pain"], categories=order, ordered=True)
+print((100 * pd.crosstab(pain, df["admitted"], normalize="index")).round(1))
+'''
+
+EX4 = '''# 1. Chi-square and Cramer's V of pain and of triage level against admission
+n = len(df)
+for col in ["pain", "triage_level"]:
+    chi2 = chi2_contingency(pd.crosstab(df[col], df["admitted"]), correction=False)[0]
+    print(col + ": chi-square", round(chi2, 1), "; Cramer's V", round((chi2 / n) ** 0.5, 3))
+'''
+
+EX7 = '''# 1. Temperature by admission status: mean and standard deviation
+temp = df.groupby("admitted")["temp_c"].agg(["mean", "std"]).round(2)
+print(temp)
+
+# 2. Pain by admission status: counts and percentages of each column
+counts = pd.crosstab(pain, df["admitted"])
+share = (100 * pd.crosstab(pain, df["admitted"], normalize="columns")).round(1)
+for level in order:
+    print("Pain", level + ": admitted", counts.loc[level, "yes"], "(" + str(share.loc[level, "yes"]) + "%); discharged", counts.loc[level, "no"], "(" + str(share.loc[level, "no"]) + "%)")
+'''
+
+EX9 = '''# 1. Waiting time in minutes, and the correlation matrix of age, heart rate, temperature, and waiting time
+df["wait"] = (pd.to_datetime(df["seen_at"]) - pd.to_datetime(df["arrived_at"])).dt.total_seconds() / 60
+print(df[["age_years", "heart_rate", "temp_c", "wait"]].corr().round(2))
+
+# 2. Spearman correlation of triage level with waiting time
+print("Spearman, triage level and waiting time:", round(df["triage_level"].corr(df["wait"], method="spearman"), 2))
+'''
+
+EX11 = '''# 1. Temperature in Fahrenheit, and the covariance and correlation of heart rate with each unit
+temp_f = 1.8 * df["temp_c"] + 32
+print("Covariance, Celsius:", round(df["heart_rate"].cov(df["temp_c"]), 2), "; Fahrenheit:", round(df["heart_rate"].cov(temp_f), 2))
+print("Correlation, Celsius:", round(df["heart_rate"].corr(df["temp_c"]), 3), "; Fahrenheit:", round(df["heart_rate"].corr(temp_f), 3))
+'''
+
+EX13 = '''# 1. Distance between the profiles of transfer (3) and walk-in (1) visits by triage level
+route_level = pd.crosstab(df["arrival_route"], df["triage_level"])
+profiles = route_level.div(route_level.sum(axis=1), axis=0)
+column_share = route_level.sum(axis=0) / len(df)
+difference = profiles.loc[3] - profiles.loc[1]
+print("Distance between the transfer and walk-in profiles:", round(((difference ** 2 / column_share).sum()) ** 0.5, 3))
+'''
+
+EX14 = '''# 1. Joint classes of heart rate and temperature
+hr_class = pd.cut(df["heart_rate"], [-np.inf, 80, 100, 120, np.inf], right=False)
+temp_class = pd.cut(df["temp_c"], [-np.inf, 37, 38, 39, np.inf], right=False)
+joint = pd.crosstab(hr_class, temp_class)
+print("Counts:", joint.to_numpy().tolist())
+
+# 2. The share of each heart-rate class with a temperature of 38 or more (%)
+print("Share with temperature of 38 or more, by heart-rate class (%):", (100 * joint.iloc[:, 2:].sum(axis=1) / joint.sum(axis=1)).round(1).tolist())
 '''
 
 
@@ -161,13 +251,24 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("4.4", "Incidence", "Incidência", "How often do new cases of diabetes appear in the cohort?", "Com que frequência aparecem casos novos de diabetes na coorte?")
-    cell(INC)
-    sec("4.9", "Program coverage", "Cobertura do programa", "Was DTP vaccine coverage really 104%?", "A cobertura da vacina DTP foi mesmo de 104%?")
+    sec("5.2", "The contingency table", "A tabela de contingência", "How does admission differ across the arrival routes?", "Como a internação difere entre as vias de chegada?")
+    cell(CT)
+    sec("5.3", "Graphs for two qualitative variables", "Gráficos para duas variáveis qualitativas", "How can the two variables be shown together?", "Como as duas variáveis podem ser mostradas juntas?")
+    cell(GRAPH)
+    sec("5.5", "Phi and Cramér's V", "Phi e V de Cramér", "How strong is the association, on a scale from 0 to 1?", "Quão forte é a associação, em uma escala de 0 a 1?")
+    cell(CV)
+    sec("5.6", "Perceptual maps and correspondence analysis", "Mapas perceptuais e análise de correspondência", "How can a table with many categories be drawn as a map?", "Como uma tabela com muitas categorias pode ser desenhada como um mapa?")
+    cell(PMAP1)
+    cell(PMAP2)
+    sec("5.7", "A quantitative variable described by group", "Uma variável quantitativa descrita por grupo", "How do age and heart rate differ between admitted and discharged visits?", "Como idade e frequência cardíaca diferem entre atendimentos com internação e com alta?")
+    cell(GROUP)
+    sec("5.8", "The scatter plot", "O diagrama de dispersão", "How do heart rate and temperature move together?", "Como frequência cardíaca e temperatura se movem juntas?")
+    cell(SCAT)
+    sec("5.9", "Covariance", "Covariância", "Do heart rate and temperature rise together, and by how much?", "Frequência cardíaca e temperatura sobem juntas, e quanto?")
     cell(COV)
-    sec("4.10", "Crude and standardized rates", "Taxas brutas e padronizadas", "Is mortality really higher in the neighboring municipality?", "A mortalidade é mesmo maior no município vizinho?")
-    cell(STD)
-    sec("4.11", "Hospital service indicators", "Indicadores de serviços hospitalares", "How are the beds of the 300-bed hospital used?", "Como são usados os leitos do hospital de 300 leitos?")
-    cell(HOSP)
-    exs = [(13, "", EX13), (14, "", EX14)]
+    sec("5.10", "Pearson's correlation coefficient", "Coeficiente de correlação de Pearson", "How strong is the linear association, free of the units?", "Quão forte é a associação linear, livre das unidades?")
+    cell(PEARSON)
+    sec("5.11", "Rank correlation for ordered variables", "Correlação de postos para variáveis ordenadas", "How are two ordered variables related?", "Como duas variáveis ordenadas se relacionam?")
+    cell(RANK)
+    exs = [(2, "", EX2), (4, "", EX4), (7, "", EX7), (9, "", EX9), (11, "", EX11), (13, "", EX13), (14, "", EX14)]
     return S, [(k, title, code(block)) for k, title, block in exs]

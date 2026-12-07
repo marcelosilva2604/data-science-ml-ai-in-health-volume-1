@@ -1,409 +1,493 @@
-"""All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
+"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered
 comments, output as plain sentences. Beginner-friendly Python: print with commas, round(), no f-strings, no helper functions.
-The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
-through the TR table (exact substrings, longest first)."""
+The cells are written once in English; the Portuguese cell is the same code with every comment and every printed text
+translated whole through the PT table (a comment or a string literal is looked up as a whole; a missing translation stops the build)."""
+import re
 
-TR = [
- ("# 1. Read the file: one row is one enrolled child (dmft is known in real life only after the examination)", "# 1. Ler o arquivo: cada linha é uma criança matriculada (o dmft só é conhecido, na vida real, depois do exame)"),
- ("# 2. Count rows and columns", "# 2. Contar linhas e colunas"),
- ("The list has", "A lista tem"), ("rows (one per child) and", "linhas (uma por criança) e"), ("columns.", "colunas."),
- ("# The first five rows", "# As cinco primeiras linhas"),
- # 12.2
- ("# 1. The whole list: population mean, standard deviation, and share free of decay", "# 1. A lista inteira: média populacional, desvio padrão e parcela livre de cárie"),
- ("Population: mean", "População: média"), ("; standard deviation", "; desvio padrão"), ("; free of decay:", "; livres de cárie:"), ('"%;", N, "children")', '"%;", N, "crianças")'),
- ("# 2. By type of school", "# 2. Por tipo de escola"),
- ("# 3. A convenience sample: the first 600 children of the list", "# 3. Uma amostra de conveniência: as primeiras 600 crianças da lista"),
- ("Convenience sample: mean", "Amostra de conveniência: média"), ("; schools:", "; escolas:"),
- # 12.3
- ("# 1. One simple random sample of 600 children (seed 13)", "# 1. Uma amostra aleatória simples de 600 crianças (semente 13)"),
- ("Simple random sample: mean", "Amostra aleatória simples: média"), ("; schools:", "; escolas:"), ("; private:", "; particulares:"),
- ("# 2. Systematic sample: every 24th child from a random start, repeated 5,000 times", "# 2. Amostra sistemática: uma criança a cada 24 a partir de um início sorteado, repetida 5.000 vezes"),
- ("Systematic: standard deviation of the means", "Sistemática: desvio padrão das médias"), ("; simple random sample standard error", "; erro padrão da amostra aleatória simples"),
- # 12.4
- ("# 1. 2,000 simple random samples of 600 children: the sampling distribution of the mean", "# 1. 2.000 amostras aleatórias simples de 600 crianças: a distribuição amostral da média"),
- ("# 2. Standard error by the formula, without and with the finite population correction", "# 2. Erro padrão pela fórmula, sem e com a correção para população finita"),
- ("Means: mean", "Médias: média"), ("; standard deviation of the means", "; desvio padrão das médias"),
- ("Standard error: sigma/sqrt(n) =", "Erro padrão: sigma/raiz(n) ="), ("; with the correction", "; com a correção"), ("; correction factor", "; fator de correção"),
- ("# 3. Variance dividing by n and by n - 1, in 5,000 samples of 10 children", "# 3. Variância dividindo por n e por n - 1, em 5.000 amostras de 10 crianças"),
- ("Population variance", "Variância populacional"), ("; dividing by n", "; dividindo por n"), ("; dividing by n - 1", "; dividindo por n - 1"),
- ("# 4. Mean of the first n children in 20 random orders of the list", "# 4. Média das n primeiras crianças em 20 ordens aleatórias da lista"),
- ("# 5. Half-width of the population mean plus and minus 1.96 standard errors", "# 5. Meia-largura da média populacional mais e menos 1,96 erros padrão"),
- ("Number of children:", "Número de crianças:"), ("; the 20 means range from", "; as 20 médias vão de"), ("up to", "até"),
- ("; band half-width (1.96 standard errors):", "; meia-largura da faixa (1,96 erros padrão):"),
- # 12.5
- ("# 1. Sample means for samples of 5, 30, and 600 children (2,000 samples each)", "# 1. Médias amostrais para amostras de 5, 30 e 600 crianças (2.000 amostras cada)"),
- ("Samples of", "Amostras de"), ("skewness of the means", "assimetria das médias"), ("; standard deviation", "; desvio padrão"),
- # 12.6
- ("# 1. The sample of 600: mean, standard deviation, and standard error", "# 1. A amostra de 600: média, desvio padrão e erro padrão"),
- ("# 2. 95% confidence interval for the mean with the t multiple", "# 2. Intervalo de confiança de 95% para a média com o múltiplo t"),
- ("Sample: mean", "Amostra: média"), ("; standard error", "; erro padrão"),
- ("t multiple:", "Múltiplo t:"), ("; 95% CI:", "; IC de 95%:"), ('"to", round(', '"a", round('), ("; contains the population mean:", "; contém a média populacional:"),
- ("# 3. Coverage of the interval in 2,000 samples of 600 children", "# 3. Cobertura do intervalo em 2.000 amostras de 600 crianças"),
- ("Coverage with 600 children:", "Cobertura com 600 crianças:"),
- ("# 4. Samples of 15 children: intervals with 1.96 and with the t multiple, 5,000 samples", "# 4. Amostras de 15 crianças: intervalos com 1,96 e com o múltiplo t, 5.000 amostras"),
- ("Coverage with 15 children: 1.96", "Cobertura com 15 crianças: 1,96"), ("; t multiple", "; múltiplo t"),
- # 12.7
- ("# 1. Shares in the sample of 600: free of decay and dmft of 8 or more", "# 1. Parcelas na amostra de 600: livres de cárie e dmft de 8 ou mais"),
- ("Free of decay:", "Livres de cárie:"), ("; share", "; parcela"), ("; standard error", "; erro padrão"),
- ("Severe (dmft 8 or more):", "Graves (dmft 8 ou mais):"),
- ("# 2. Wald and Wilson 95% intervals", "# 2. Intervalos de Wald e de Wilson de 95%"),
- ('count, "of", n', 'count, "de", n'), ("Wald:", "Wald:"), ("; Wilson:", "; Wilson:"),
- ("# 3. Exact coverage of both intervals for samples of 100 children drawn without replacement (hypergeometric) when the true share is that of severe decay", "# 3. Cobertura exata dos dois intervalos para amostras de 100 crianças sorteadas sem reposição (hipergeométrica) quando a parcela verdadeira é a de cárie grave"),
- ("True share:", "Parcela verdadeira:"), ("; coverage Wald:", "; cobertura Wald:"), ("; Wilson:", "; Wilson:"),
- # 12.8
- ("# 1. The two strata: sizes, weights, means, and standard deviations", "# 1. Os dois estratos: tamanhos, pesos, médias e desvios padrão"),
- ("# 3. The proportional allocation by the formula: 600 times the weight of each stratum", "# 3. A alocação proporcional pela fórmula: 600 vezes o peso de cada estrato"),
- ("Proportional allocation by the formula: public", "Alocação proporcional pela fórmula: públicas"), ("and private", "e particulares"),
- ("# 2. Standard error of the municipality mean and of each stratum mean for three allocations", "# 2. Erro padrão da média do município e da média de cada estrato para três alocações"),
- ("Proportional", "Proporcional"), ("Optimal", "Ótima"), ("Equal", "Igual"), ('"allocation", allocation', '"alocação", allocation'), ("Public:", "Públicas:"), ("Private:", "Particulares:"), ("children; mean", "crianças; média"),
- ("; SE overall", "; EP total"), ("; SE public", "; EP públicas"), ("; SE private", "; EP particulares"),
- # 12.9
- ("# 1. 10,000 samples of 20 schools (equal probability) with 30 children each", "# 1. 10.000 amostras de 20 escolas (mesma probabilidade) com 30 crianças cada"),
- ("Schools: standard deviation of the means", "Escolas: desvio padrão das médias"), ("; mean of the means", "; média das médias"), ("; design effect", "; efeito de delineamento"), ("; effective sample size", "; tamanho efetivo da amostra"),
- ("# 2. Intracluster correlation (analysis of variance) and the rule of thumb for 30 children per school", "# 2. Correlação intraconglomerado (análise de variância) e a regra prática para 30 crianças por escola"),
- ("Intracluster correlation:", "Correlação intraconglomerado:"), ("; rule of thumb 1 + (30 - 1) rho:", "; regra prática 1 + (30 - 1) rho:"),
- ("# 3. Schools chosen with probability proportional to size (10,000 samples)", "# 3. Escolas sorteadas com probabilidade proporcional ao tamanho (10.000 amostras)"),
- ("Mean of the 48 school means:", "Média das 48 médias escolares:"), ("; population child mean:", "; média populacional das crianças:"),
- ("Proportional to size: mean of the means", "Proporcional ao tamanho: média das médias"),
- # 12.10
- ("# 1. Quota sample: the first 150 private and the first 450 public children of the list", "# 1. Amostra por cotas: as primeiras 150 crianças particulares e as primeiras 450 públicas da lista"),
- ("Quota sample: mean", "Amostra por cotas: média"),
- # 12.11
- ("# 1. Sample size for the mean (margin 0.15), without and with the finite population correction", "# 1. Tamanho da amostra para a média (margem 0,15), sem e com a correção para população finita"),
- ("Mean:", "Média:"), ("; with the correction", "; com a correção"),
- ("# 2. Sample size for the share free of decay (margin 0.03) and for p = 0.5", "# 2. Tamanho da amostra para a parcela livre de cárie (margem 0,03) e para p = 0,5"),
- ("Share:", "Parcela:"), ("; p = 0.5:", "; p = 0,5:"),
- ("# 3. Stratified (proportional and optimal) and cluster designs, margin 0.15", "# 3. Delineamentos estratificados (proporcional e ótimo) e por conglomerados, margem 0,15"),
- ("# 3. Stratified designs (proportional and optimal), margin 0.15, without and with the finite population correction", "# 3. Delineamentos estratificados (proporcional e ótimo), margem 0,15, sem e com a correção para população finita"),
- ("Without the correction: simple random", "Sem a correção: aleatória simples"), ("; proportional", "; proporcional"), ("With the correction: simple random", "Com a correção: aleatória simples"), ("; optimal", "; ótima"),
- ("# 5. Visit all 48 schools and examine 20 or 30 children in each (school means weighted by school size)", "# 5. Visitar as 48 escolas e examinar 20 ou 30 crianças em cada uma (médias das escolas ponderadas pelo tamanho)"),
- ("All 48 schools,", "Todas as 48 escolas,"), ("children in each:", "crianças em cada:"), ("children; margin", "crianças; margem"),
- ("# 4. Margin of error with 600 children: simple random sample and 20 schools of 30", "# 4. Margem de erro com 600 crianças: amostra aleatória simples e 20 escolas de 30"),
- ("Margin of error: simple random sample", "Margem de erro: amostra aleatória simples"), ("; schools", "; escolas"),
- # Part B
- ("# 1. First 600 children and the whole list", "# 1. As primeiras 600 crianças e a lista inteira"),
- ("First 600: mean", "Primeiras 600: média"), ("; free of decay", "; livres de cárie"), ("Whole list: mean", "Lista inteira: média"),
- ("# 1. The sample of 600 with seed 13", "# 1. A amostra de 600 com semente 13"),
- ("# 1. Means of 2,000 samples against the standard error formulas", "# 1. Médias de 2.000 amostras contra as fórmulas do erro padrão"),
- ("# 1. Variances in 5,000 samples of 10 children", "# 1. Variâncias em 5.000 amostras de 10 crianças"),
- ("# 1. Skewness of the means for each sample size", "# 1. Assimetria das médias para cada tamanho de amostra"),
- ("# 1. Interval for the sample of 600 and coverage in 2,000 samples", "# 1. Intervalo para a amostra de 600 e cobertura em 2.000 amostras"),
- ("# 1. Wald and Wilson intervals for both shares", "# 1. Intervalos de Wald e de Wilson para as duas parcelas"),
- ("# 1. Standard errors for the three allocations", "# 1. Erros padrão para as três alocações"),
- ("# 1. Design effect and effective sample size of 20 schools of 30 children", "# 1. Efeito de delineamento e tamanho efetivo de 20 escolas de 30 crianças"),
- ("# 1. The quota sample", "# 1. A amostra por cotas"),
- ("# 1. Sample sizes for the mean (margin 0.20) and the share (margin 0.04)", "# 1. Tamanhos de amostra para a média (margem 0,20) e a parcela (margem 0,04)"),
- ("# 1. Margins of error of two designs with 800 children", "# 1. Margens de erro de dois delineamentos com 800 crianças"),
- ("Share free of decay:", "Parcela livre de cárie:"), ("Severe:", "Grave:"),
- ("Margin: 800 at random", "Margem: 800 ao acaso"), ("; 20 schools of 40 (design effect 2.3)", "; 20 escolas de 40 (efeito de delineamento 2,3)"),
-]
+PT = {
+ "3. Difference in rates (B - A) and its Newcombe 95% interval": "3. Diferença de taxas (B - A) e seu intervalo de Newcombe de 95%",
+ "; Newcombe 95% CI": "; IC de Newcombe de 95%",
+ "3. Exact binomial power of the z test against 15%, with 316 and 320 patients": "3. Poder binomial exato do teste z contra 15%, com 316 e 320 pacientes",
+ "Exact power with": "Poder exato com",
+ "patients:": "pacientes:",
+ "Difference B - A:": "Diferença B - A:",
+ "4. Variance ratio (B over A) and its two-sided p-value": "4. Razão das variâncias (B sobre A) e seu valor de p bilateral",
+ "5. 95% confidence interval for the ratio": "5. Intervalo de confiança de 95% para a razão",
+ "6. Levene test centered on the median, which does not need normal data": "6. Teste de Levene centrado na mediana, que não exige dados normais",
+ "All 800: 95% CI": "Todos os 800: IC de 95%",
+ "z =": "z =",
+ "1. Patients for a difference of 0.5 day (alpha = 0.05, power 80%), with the exact normal quantiles": "1. Pacientes para uma diferença de 0,5 dia (alfa = 0,05, poder de 80%), com os quantis exatos da normal",
+ "5. With the t test, which also estimates sigma: the smallest sample whose power reaches 80%": "5. Com o teste t, que também estima sigma: a menor amostra cujo poder chega a 80%",
+ "Patients for the t test:": "Pacientes para o teste t:",
+ "3. The z test, taking the standard deviation as known: two-sided p from the normal curve": "3. O teste z, tomando o desvio padrão como conhecido: p bilateral pela curva normal",
+ "; two-sided p from the normal curve =": "; p bilateral pela curva normal =",
+ "3. Levene test centered on the median, which does not need normal data": "3. Teste de Levene centrado na mediana, que não exige dados normais",
+ "Levene (median): W =": "Levene (mediana): W =",
+ "5. 95% interval of the mean change in all 800 patients": "5. Intervalo de 95% da variação média nos 800 pacientes",
+ "6. Power of the paired test with 30 patients for the change seen in the 800": "6. Poder do teste pareado com 30 pacientes para a variação vista nos 800",
+ "Power of a paired test with 30 patients for that change:": "Poder de um teste pareado com 30 pacientes para essa variação:",
+ "4. Departure from the linear trend: the ordinary chi-square minus the trend chi-square, 2 degrees of freedom": "4. Desvio da tendência linear: o qui-quadrado comum menos o de tendência, 2 graus de liberdade",
+ "Departure from linearity: chi-square =": "Desvio da linearidade: qui-quadrado =",
+ "; 2 degrees of freedom; p =": "; 2 graus de liberdade; p =",
+ "4. Difference in readmission between class 4 and class 1, with a Newcombe 95% interval": "5. Diferença de reinternação entre a classe 4 e a classe 1, com intervalo de Newcombe de 95%",
+ "Class 4 minus class 1:": "Classe 4 menos classe 1:",
+ "points; Newcombe 95% CI": "pontos; IC de Newcombe de 95%",
+ "4. Power of the z test with the 800 patients if the true rate were the observed one": "4. Poder do teste z com os 800 pacientes se a taxa verdadeira fosse a observada",
+ "Power with": "Poder com",
+ "patients for": "pacientes para",
+ "% against 10%:": "% contra 10%:",
+ "Kirkwood version (statistic times (N - 1)/N):": "Versão de Kirkwood (estatística vezes (N - 1)/N):",
+ "5. Weekend table: the chi-square with N - 1 in place of N, and Fisher if all three readmissions had been in hospital B": "5. Tabela de fim de semana: o qui-quadrado com N - 1 no lugar de N, e Fisher se as três reinternações estivessem todas no hospital B",
+ "Chi-square with N - 1:": "Qui-quadrado com N - 1:",
+ "Fisher if all three readmissions were in hospital B: p =": "Fisher se as três reinternações estivessem no hospital B: p =",
+ "1. Admissions from Monday to Friday (weekend admissions are left out)": "1. Internações de segunda a sexta (as de fim de semana ficam de fora)",
+ "Does the readmission rate differ from the 10% target?": "A taxa de reinternação difere da meta de 10%?",
+ # comments
+ "1. Read the registry: one row is one operated patient": "1. Ler o registro: cada linha é um paciente operado",
+ "2. Count rows and columns": "2. Contar linhas e colunas",
+ "The first five rows": "As cinco primeiras linhas",
+ "1. The sample: length of stay of the 800 patients": "1. A amostra: permanência dos 800 pacientes",
+ "2. The hypotheses: H0 is mu = 5; the alternative is two-sided": "2. As hipóteses: H0 é mu = 5; a alternativa é bilateral",
+ "1. Standard error and the z statistic, taking the sample standard deviation as if it were known": "1. Erro padrão e estatística z, tomando o desvio padrão da amostra como se fosse conhecido",
+ "2. Skewness and median of the stay": "2. Assimetria e mediana da permanência",
+ "1. The z statistic and the two-sided and one-sided p-values from the normal curve": "1. A estatística z e os valores de p bilateral e unilateral pela curva normal",
+ "1. 2,000 samples of 100 patients drawn with replacement: p-values testing the true mean and a false mean (5.0)": "1. 2.000 amostras de 100 pacientes sorteadas com reposição: valores de p testando a média verdadeira e uma média falsa (5,0)",
+ "2. p-values of the true null in five equal bins from 0 to 1": "2. Valores de p da nula verdadeira em cinco faixas iguais de 0 a 1",
+ "3. Rejections at alpha = 0.05 when the null is true (type I error) and when it is false": "3. Rejeições com alfa = 0,05 quando a nula é verdadeira (erro tipo I) e quando é falsa",
+ "4. Type II error rate with 100 patients for the 0.34-day difference": "4. Taxa de erro tipo II com 100 pacientes para a diferença de 0,34 dia",
+ "1. Patients for a difference of 0.5 day (alpha = 0.05, power 80%)": "1. Pacientes para uma diferença de 0,5 dia (alfa = 0,05, poder de 80%)",
+ "2. Power with 100 patients for 0.5 day": "2. Poder com 100 pacientes para 0,5 dia",
+ "3. Patients for the observed difference": "3. Pacientes para a diferença observada",
+ "4. Patients to detect a rise in readmission from 10% to 15%": "4. Pacientes para detectar um aumento da reinternação de 10% para 15%",
+ "1. One-sample t test against 5 days": "1. Teste t de uma amostra contra 5 dias",
+ "2. 95% confidence interval for the mean": "2. Intervalo de confiança de 95% para a média",
+ "1. Readmissions and the z test against 10%": "1. Reinternações e o teste z contra 10%",
+ "2. Exact binomial test and Wilson interval": "2. Teste binomial exato e intervalo de Wilson",
+ "1. Length of stay in each hospital": "1. Permanência em cada hospital",
+ "2. Student test (pooled variance)": "2. Teste de Student (variância agrupada)",
+ "3. Welch test and 95% interval for the difference": "3. Teste de Welch e intervalo de 95% para a diferença",
+ "1. Variance ratio (B over A) and its two-sided p-value": "1. Razão das variâncias (B sobre A) e seu valor de p bilateral",
+ "2. 95% confidence interval for the ratio": "2. Intervalo de confiança de 95% para a razão",
+ "1. Pilot: the first 30 patients, change in pain from day 1 to day 3": "1. Piloto: os primeiros 30 pacientes, variação da dor do dia 1 ao dia 3",
+ "2. Paired t test and 95% interval": "2. Teste t pareado e intervalo de 95%",
+ "3. The same data treated, wrongly, as two independent groups": "3. Os mesmos dados tratados, de modo errado, como dois grupos independentes",
+ "4. All 800 patients": "4. Todos os 800 pacientes",
+ "1. Admissions from Monday to Friday (weekend admissions are emergencies and are left out)": "1. Internações de segunda a sexta (as de fim de semana são emergências e ficam de fora)",
+ "2. Chi-square goodness of fit and the contribution of each day": "2. Qui-quadrado de aderência e a contribuição de cada dia",
+ "1. Hospital by readmission table": "1. Tabela de hospital por reinternação",
+ "2. Chi-square test of independence, without and with the Yates correction": "2. Teste qui-quadrado de independência, sem e com a correção de Yates",
+ "3. Difference in rates (B - A) and its 95% interval": "3. Diferença das taxas (B - A) e seu intervalo de 95%",
+ "4. Weekend patients: Fisher's exact test": "4. Pacientes de fim de semana: teste exato de Fisher",
+ "1. Readmissions by ASA class": "1. Reinternações por classe ASA",
+ "2. Trend statistic with scores 1, 2, 3, 4": "2. Estatística de tendência com escores 1, 2, 3, 4",
+ "3. Ordinary chi-square with 3 degrees of freedom": "3. Qui-quadrado comum com 3 graus de liberdade",
+ "1. One-sided t test for hospital A against 5.5 days": "1. Teste t unilateral para o hospital A contra 5,5 dias",
+ "1. Two-sided and one-sided p-values against 5 days": "1. Valores de p bilateral e unilateral contra 5 dias",
+ "1. Share of p-values below 0.05 in the 2,000 samples of 100 patients": "1. Fração dos valores de p abaixo de 0,05 nas 2.000 amostras de 100 pacientes",
+ "1. Sample size for 0.3 day and power with the 800 patients": "1. Tamanho da amostra para 0,3 dia e poder com os 800 pacientes",
+ "1. Sample size for 10% against 13%, compared with 10% against 15%": "1. Tamanho da amostra para 10% contra 13%, comparado com 10% contra 15%",
+ "1. Hospital B against 10%: z test and exact binomial test": "1. Hospital B contra 10%: teste z e teste binomial exato",
+ "1. Student and Welch tests with the interval for the difference": "1. Testes de Student e de Welch com o intervalo da diferença",
+ "1. Variance ratio and its 95% interval": "1. Razão das variâncias e seu intervalo de 95%",
+ "1. Pilot of 30 and all 800 patients: paired and unpaired tests": "1. Piloto de 30 e todos os 800 pacientes: testes pareado e não pareado",
+ "1. Chi-square of each weekday": "1. Qui-quadrado de cada dia da semana",
+ "1. Independence with and without correction, and Fisher at weekends": "1. Independência com e sem correção, e Fisher nos fins de semana",
+ "1. Trend and 3-degree chi-square": "1. Tendência e qui-quadrado de 3 graus",
+ # strings
+ "The registry has": "O registro tem", "rows (one per patient) and": "linhas (uma por paciente) e", "columns.": "colunas.",
+ "Patients:": "Pacientes:", "; mean stay": "; permanência média", "days; standard deviation": "dias; desvio padrão", "; distance from the target of 5 days:": "; distância da meta de 5 dias:",
+ "H0: mu = 5 days. Ha: mu different from 5 days (two-sided).": "H0: mu = 5 dias. Ha: mu diferente de 5 dias (bilateral).",
+ "Standard error:": "Erro padrão:", "; z =": "; z =",
+ "Skewness:": "Assimetria:", "; median:": "; mediana:", "days": "dias",
+ "t =": "t =", "; two-sided p =": "; p bilateral =", "; one-sided p =": "; p unilateral =",
+ "True null, p-values in five equal bins:": "Nula verdadeira, valores de p em cinco faixas iguais:",
+ "Null true: rejected in": "Nula verdadeira: rejeitada em", "% of the samples; null false: rejected in": "% das amostras; nula falsa: rejeitada em", "%": "%",
+ "Type II error rate (beta):": "Taxa de erro tipo II (beta):",
+ "Patients for 0.5 day:": "Pacientes para 0,5 dia:", "-> rounded up": "-> arredondado para cima",
+ "Power with 100 patients:": "Poder com 100 pacientes:",
+ "Patients for the observed difference of": "Pacientes para a diferença observada de", "day:": "dia:",
+ "Patients for 10% to 15%:": "Pacientes para 10% a 15%:",
+ "; degrees of freedom": "; graus de liberdade", "; two-sided p =": "; p bilateral =",
+ "t multiple:": "Múltiplo t:", "; 95% CI:": "; IC de 95%:", "to": "a",
+ "Readmitted:": "Reinternados:", "of": "de", "(": "(", "%); z =": "%); z =",
+ "Exact binomial two-sided p =": "Binomial exato, p bilateral =",
+ "Wilson 95%:": "Wilson de 95%:",
+ "Hospital A:": "Hospital A:", "Hospital B:": "Hospital B:", "patients; mean": "pacientes; média", "; standard deviation": "; desvio padrão",
+ "Student: t =": "Student: t =", "; p =": "; p =", "; pooled standard deviation": "; desvio padrão agrupado", "; standard error": "; erro padrão",
+ "Welch: t =": "Welch: t =", "; standard error": "; erro padrão",
+ "Difference B - A:": "Diferença B - A:", "days; 95% CI": "dias; IC de 95%",
+ "F =": "F =", "; degrees of freedom": "; graus de liberdade", "and": "e",
+ "95% CI for the ratio:": "IC de 95% da razão:",
+ "Pilot: mean change": "Piloto: variação média", "; correlation of the two days": "; correlação dos dois dias",
+ "Paired: t =": "Pareado: t =", "; 95% CI": "; IC de 95%",
+ "Unpaired: t =": "Não pareado: t =",
+ "All 800: mean change": "Todos os 800: variação média",
+ "Observed:": "Observado:", "; total": "; total", "; expected per day": "; esperado por dia",
+ "chi-square =": "qui-quadrado =", "; degrees of freedom 4; p =": "; 4 graus de liberdade; p =",
+ "Contribution of each day:": "Contribuição de cada dia:",
+ "Readmission rates: A": "Taxas de reinternação: A", "%; B": "%; B",
+ "; with Yates": "; com Yates",
+ "Expected counts:": "Contagens esperadas:",
+ "points; 95% CI": "pontos; IC de 95%",
+ "Weekend table (A: no, yes; B: no, yes):": "Tabela do fim de semana (A: não, sim; B: não, sim):", "; expected": "; esperado",
+ "Fisher: odds ratio": "Fisher: razão de chances",
+ "; rates": "; taxas", "of": "de",
+ "Z =": "Z =", "; chi-square for trend =": "; qui-quadrado de tendência =",
+ "Chi-square (3 degrees of freedom) =": "Qui-quadrado (3 graus de liberdade) =",
+ "Mean": "Média", "; one-sided p =": "; p unilateral =",
+ "True mean (": "Média verdadeira (", "):": "):", "%; false mean (5.0):": "%; média falsa (5,0):",
+ "Patients:": "Pacientes:", "; power with 800 patients:": "; poder com 800 pacientes:",
+ "10% to 13%:": "10% a 13%:", "; 10% to 15%:": "; 10% a 15%:", "; ratio": "; razão",
+ "Hospital B:": "Hospital B:", "Exact binomial: two-sided p =": "Binomial exato: p bilateral =",
+ "Student: p =": "Student: p =", "Welch: p =": "Welch: p =",
+ "F =": "F =", "; 95% CI": "; IC de 95%",
+ "Pilot (30): paired p =": "Piloto (30): p pareado =", "; unpaired p =": "; p não pareado =", "All 800: paired p =": "Todos os 800: p pareado =",
+ "Weekday contributions:": "Contribuições por dia:", "largest:": "maior:",
+ "chi-square, plain:": "qui-quadrado, simples:", "; Yates:": "; Yates:", "; Fisher p =": "; Fisher p =",
+ "; chi-square =": "; qui-quadrado =", "; correlation": "; correlação", "; largest:": "; maior:", "; p of trend =": "; p da tendência =", "; t =": "; t =", "Patients: 10% to 13%:": "Pacientes: 10% a 13%:",
+ "Trend chi-square:": "Qui-quadrado de tendência:", "; 3 degrees of freedom:": "; 3 graus de liberdade:",
+}
 
 
 def tr(code):
-    for en, pt in sorted(TR, key=lambda x: -len(x[0])):
-        code = code.replace(en, pt)
-    return code
+    def comment(m):
+        text = m.group(2)
+        if text not in PT:
+            raise KeyError("comment not translated: " + text)
+        return m.group(1) + "# " + PT[text]
+    def literal(m):
+        text = m.group(1)
+        if text in PT:
+            return '"' + PT[text] + '"'
+        if " " in text or text.endswith(":") or text.endswith("="):
+            raise KeyError("string not translated: " + text)
+        return m.group(0)
+    code = re.sub(r'(^|\s)# ([^\n"]*)', comment, code, flags=re.M)
+    return re.sub(r'"([^"\n]*)"', literal, code)
 
 
-LOAD = '''# 1. Read the file: one row is one enrolled child (dmft is known in real life only after the examination)
+LOAD = '''# 1. Read the registry: one row is one operated patient
 import numpy as np
 import pandas as pd
 from math import sqrt
 from scipy import stats
 
-df = pd.read_csv("data/schoolchildren.csv")
+df = pd.read_csv("data/surgery.csv")
 
 # 2. Count rows and columns
 rows, columns = df.shape
-print("The list has", rows, "rows (one per child) and", columns, "columns.")
+print("The registry has", rows, "rows (one per patient) and", columns, "columns.")
 df.head()                                      # The first five rows
 '''
 
-C_FRAME = '''# 1. The whole list: population mean, standard deviation, and share free of decay
-dmft = df["dmft"].values
-N = len(dmft)
-mu = dmft.mean()
-sigma = dmft.std(ddof=0)
-print("Population: mean", round(mu, 3), "; standard deviation", round(sigma, 3), "; free of decay:", round(100 * (dmft == 0).mean(), 1), "%;", N, "children")
+C_HYP = '''# 1. The sample: length of stay of the 800 patients
+los = df["los_days"].values
+n = len(los)
+m = los.mean()
+s = los.std(ddof=1)
+print("Patients:", n, "; mean stay", round(m, 3), "days; standard deviation", round(s, 3), "; distance from the target of 5 days:", round(m - 5, 3))
 
-# 2. By type of school
-display(df.groupby("school_type")["dmft"].agg(["size", "mean", "std"]).round(3))
-
-# 3. A convenience sample: the first 600 children of the list
-first600 = df.iloc[:600]
-print("Convenience sample: mean", round(first600["dmft"].mean(), 3), "; free of decay:", round(100 * (first600["dmft"] == 0).mean(), 1), "%; schools:", first600["school"].nunique())
+# 2. The hypotheses: H0 is mu = 5; the alternative is two-sided
+print("H0: mu = 5 days. Ha: mu different from 5 days (two-sided).")
 '''
 
-C_SRS = '''# 1. One simple random sample of 600 children (seed 13)
-srs = df.sample(n=600, random_state=13)
-print("Simple random sample: mean", round(srs["dmft"].mean(), 3), "; schools:", srs["school"].nunique(), "; private:", round(100 * (srs["school_type"] == "private").mean(), 1), "%")
-
-# 2. Systematic sample: every 24th child from a random start, repeated 5,000 times
-rng = np.random.default_rng(13)
-systematic_means = []
-for repetition in range(5000):
-    start = rng.integers(0, 24)
-    systematic_means.append(dmft[np.arange(start, N, 24)].mean())
-srs_se = sigma / sqrt(600) * sqrt((N - 600) / (N - 1))
-print("Systematic: standard deviation of the means", round(np.std(systematic_means), 4), "; simple random sample standard error", round(srs_se, 4))
-'''
-
-C_SE = '''# 1. 2,000 simple random samples of 600 children: the sampling distribution of the mean
-rng = np.random.default_rng(13)
-means600 = []
-for repetition in range(2000):
-    means600.append(dmft[rng.choice(N, 600, replace=False)].mean())
-means600 = np.array(means600)
-print("Means: mean", round(means600.mean(), 3), "; standard deviation of the means", round(means600.std(), 4))
-
-# 2. Standard error by the formula, without and with the finite population correction
-fpc = sqrt((N - 600) / (N - 1))
-print("Standard error: sigma/sqrt(n) =", round(sigma / sqrt(600), 4), "; with the correction", round(sigma / sqrt(600) * fpc, 4), "; correction factor", round(fpc, 3))
-
-# 3. Variance dividing by n and by n - 1, in 5,000 samples of 10 children
-rng = np.random.default_rng(13)
-variances_n = []
-variances_n1 = []
-for repetition in range(5000):
-    small = dmft[rng.choice(N, 10, replace=False)]
-    variances_n.append(small.var(ddof=0))
-    variances_n1.append(small.var(ddof=1))
-print("Population variance", round(sigma ** 2, 3), "; dividing by n", round(np.mean(variances_n), 3), "; dividing by n - 1", round(np.mean(variances_n1), 3))
-
-# 4. Mean of the first n children in 20 random orders of the list
-rng = np.random.default_rng(13)
-paths = []
-for order in range(20):
-    paths.append(np.cumsum(dmft[rng.permutation(N)]) / np.arange(1, N + 1))
-paths = np.array(paths)
-for n_children in (30, 600, 3000):
-    column = paths[:, n_children - 1]
-    print("Number of children:", n_children, "; the 20 means range from", round(column.min(), 2), "up to", round(column.max(), 2))
-
-# 5. Half-width of the population mean plus and minus 1.96 standard errors
-for n_children in (600, 3000):
-    half_width = 1.96 * sigma / sqrt(n_children) * sqrt((N - n_children) / (N - 1))
-    print("Number of children:", n_children, "; band half-width (1.96 standard errors):", round(half_width, 2))
-'''
-
-C_CLT = '''# 1. Sample means for samples of 5, 30, and 600 children (2,000 samples each)
-for n_children in (5, 30, 600):
-    rng = np.random.default_rng(13)
-    sample_means = []
-    for repetition in range(2000):
-        sample_means.append(dmft[rng.choice(N, n_children, replace=False)].mean())
-    print("Samples of", n_children, ": skewness of the means", round(stats.skew(sample_means), 2), "; standard deviation", round(np.std(sample_means), 3), "; sigma/sqrt(n):", round(sigma / sqrt(n_children), 3))
-'''
-
-C_CIMEAN = '''# 1. The sample of 600: mean, standard deviation, and standard error
-x = srs["dmft"].values
-n = len(x)
-xbar = x.mean()
-s = x.std(ddof=1)
+C_STAT = '''# 1. Standard error and the z statistic, taking the sample standard deviation as if it were known
 se = s / sqrt(n)
-print("Sample: mean", round(xbar, 3), "; standard deviation", round(s, 3), "; standard error", round(se, 4))
+z_stat = (m - 5) / se
+print("Standard error:", round(se, 4), "; z =", round(z_stat, 2))
 
-# 2. 95% confidence interval for the mean with the t multiple
-t_multiple = stats.t.ppf(0.975, n - 1)
-low = xbar - t_multiple * se
-high = xbar + t_multiple * se
-print("t multiple:", round(t_multiple, 3), "; 95% CI:", round(low, 3), "to", round(high, 3), "; contains the population mean:", low <= mu <= high)
+# 2. Skewness and median of the stay
+print("Skewness:", round(stats.skew(los), 2), "; median:", np.median(los), "days")
+'''
 
-# 3. Coverage of the interval in 2,000 samples of 600 children
-rng = np.random.default_rng(13)
-hits = 0
+C_PVALUE = '''# 1. The z statistic and the two-sided and one-sided p-values from the normal curve
+p_two = 2 * stats.norm.sf(abs(z_stat))
+p_one = stats.norm.sf(z_stat)
+print("z =", round(z_stat, 2), "; two-sided p =", round(p_two, 5), "; one-sided p =", round(p_one, 5))
+'''
+
+C_ERRORS = '''# 1. 2,000 samples of 100 patients drawn with replacement: p-values testing the true mean and a false mean (5.0)
+rng = np.random.default_rng(14)
+p_true = []
+p_false = []
 for repetition in range(2000):
-    sample = dmft[rng.choice(N, 600, replace=False)]
-    margin = t_multiple * sample.std(ddof=1) / sqrt(600)
-    if abs(sample.mean() - mu) <= margin:
-        hits = hits + 1
-print("Coverage with 600 children:", round(100 * hits / 2000, 1), "%")
+    sample = los[rng.choice(n, 100, replace=True)]
+    p_true.append(stats.ttest_1samp(sample, m).pvalue)
+    p_false.append(stats.ttest_1samp(sample, 5.0).pvalue)
+p_true = np.array(p_true)
+p_false = np.array(p_false)
 
-# 4. Samples of 15 children: intervals with 1.96 and with the t multiple, 5,000 samples
-rng = np.random.default_rng(13)
-hits_z = 0
-hits_t = 0
-for repetition in range(5000):
-    sample = dmft[rng.choice(N, 15, replace=False)]
-    se15 = sample.std(ddof=1) / sqrt(15)
-    if abs(sample.mean() - mu) <= 1.96 * se15:
-        hits_z = hits_z + 1
-    if abs(sample.mean() - mu) <= stats.t.ppf(0.975, 14) * se15:
-        hits_t = hits_t + 1
-print("Coverage with 15 children: 1.96", round(100 * hits_z / 5000, 1), "%; t multiple", round(100 * hits_t / 5000, 1), "%")
+# 2. p-values of the true null in five equal bins from 0 to 1
+print("True null, p-values in five equal bins:", np.histogram(p_true, bins=5, range=(0, 1))[0])
+
+# 3. Rejections at alpha = 0.05 when the null is true (type I error) and when it is false
+print("Null true: rejected in", round(100 * (p_true < 0.05).mean(), 2), "% of the samples; null false: rejected in", round(100 * (p_false < 0.05).mean(), 2), "%")
+
+# 4. Type II error rate with 100 patients for the 0.34-day difference
+print("Type II error rate (beta):", round(100 * (p_false >= 0.05).mean(), 2), "%")
 '''
 
-C_CIPROP = '''# 1. Shares in the sample of 600: free of decay and dmft of 8 or more
-z = 1.959964
-for label, count in (("Free of decay:", int((x == 0).sum())), ("Severe (dmft 8 or more):", int((x >= 8).sum()))):
-    share = count / n
-    se_share = sqrt(share * (1 - share) / n)
+C_POWER = '''# 1. Patients for a difference of 0.5 day (alpha = 0.05, power 80%), with the exact normal quantiles
+za = stats.norm.ppf(0.975)
+zb = stats.norm.ppf(0.80)
+n_half = (za + zb) ** 2 * s ** 2 / 0.5 ** 2
+print("Patients for 0.5 day:", round(n_half, 1), "-> rounded up", int(np.ceil(n_half)))
 
-    # 2. Wald and Wilson 95% intervals
-    wald_low = share - z * se_share
-    wald_high = share + z * se_share
-    centre = (share + z ** 2 / (2 * n)) / (1 + z ** 2 / n)
-    half = z * sqrt(share * (1 - share) / n + z ** 2 / (4 * n ** 2)) / (1 + z ** 2 / n)
-    print(label, count, "of", n, "; share", round(100 * share, 1), "%; standard error", round(se_share, 4))
-    print("Wald:", round(100 * wald_low, 1), "to", round(100 * wald_high, 1), "; Wilson:", round(100 * (centre - half), 1), "to", round(100 * (centre + half), 1))
+# 2. Power with 100 patients for 0.5 day
+shift = 0.5 / (s / sqrt(100))
+power100 = stats.norm.sf(za - shift) + stats.norm.cdf(-za - shift)
+print("Power with 100 patients:", round(100 * power100, 1), "%")
 
-# 3. Exact coverage of both intervals for samples of 100 children drawn without replacement (hypergeometric) when the true share is that of severe decay
-p_true = (dmft >= 8).mean()
-counts = np.arange(0, 101)
-shares = counts / 100
-wald_l = shares - z * np.sqrt(shares * (1 - shares) / 100)
-wald_h = shares + z * np.sqrt(shares * (1 - shares) / 100)
-wilson_c = (shares + z ** 2 / 200) / (1 + z ** 2 / 100)
-wilson_h = z * np.sqrt(shares * (1 - shares) / 100 + z ** 2 / 40000) / (1 + z ** 2 / 100)
-probabilities = stats.hypergeom.pmf(counts, N, int((dmft >= 8).sum()), 100)
-print("True share:", round(100 * p_true, 2), "%; coverage Wald:", round(100 * probabilities[(wald_l <= p_true) & (p_true <= wald_h)].sum(), 1), "%; Wilson:", round(100 * probabilities[(wilson_c - wilson_h <= p_true) & (p_true <= wilson_c + wilson_h)].sum(), 1), "%")
-'''
+# 3. Patients for the observed difference
+n_obs = (za + zb) ** 2 * s ** 2 / (m - 5) ** 2
+print("Patients for the observed difference of", round(m - 5, 3), "day:", round(n_obs, 1))
 
-C_STRATA = '''# 1. The two strata: sizes, weights, means, and standard deviations
-public = df[df["school_type"] == "public"]["dmft"].values
-private = df[df["school_type"] == "private"]["dmft"].values
-sizes = np.array([len(public), len(private)])
-weights = sizes / N
-sds = np.array([public.std(ddof=0), private.std(ddof=0)])
-print("Public:", sizes[0], "children; mean", round(public.mean(), 3), "; standard deviation", round(sds[0], 3))
-print("Private:", sizes[1], "children; mean", round(private.mean(), 3), "; standard deviation", round(sds[1], 3))
+# 4. Patients to detect a rise in readmission from 10% to 15%
+n_prop = ((za * sqrt(0.10 * 0.90) + zb * sqrt(0.15 * 0.85)) / 0.05) ** 2
+print("Patients for 10% to 15%:", round(n_prop, 1))
 
-# 2. Standard error of the municipality mean and of each stratum mean for three allocations
-optimal = np.round(600 * weights * sds / (weights * sds).sum())
-for name, allocation in (("Proportional", np.round(600 * weights)), ("Optimal", optimal), ("Equal", np.array([300, 300]))):
-    variance = (weights ** 2 * sds ** 2 / allocation * (1 - allocation / sizes)).sum()
-    se_h = sds / np.sqrt(allocation) * np.sqrt(1 - allocation / sizes)
-    print(name, "allocation", allocation, "; SE overall", round(sqrt(variance), 4), "; SE public", round(se_h[0], 3), "; SE private", round(se_h[1], 3))
-
-# 3. The proportional allocation by the formula: 600 times the weight of each stratum
-exact = 600 * weights
-print("Proportional allocation by the formula: public", round(exact[0], 1), "and private", round(exact[1], 1))
+# 5. With the t test, which also estimates sigma: the smallest sample whose power reaches 80%
+n_t = 10
+power_t = 0
+while power_t < 0.80:
+    n_t = n_t + 1
+    t_crit = stats.t.ppf(0.975, n_t - 1)
+    shift_t = 0.5 / s * sqrt(n_t)
+    power_t = stats.nct.sf(t_crit, n_t - 1, shift_t) + stats.nct.cdf(-t_crit, n_t - 1, shift_t)
+print("Patients for the t test:", n_t)
 '''
 
-C_CLUSTER = '''# 1. 10,000 samples of 20 schools (equal probability) with 30 children each
-schools = np.array(sorted(df["school"].unique()))
-rows_of = {}
-for school in schools:
-    rows_of[school] = np.where(df["school"].values == school)[0]
-rng = np.random.default_rng(13)
-school_means = []
-for repetition in range(10000):
-    chosen = rng.choice(schools, 20, replace=False)
-    children = np.concatenate([rng.choice(rows_of[school], 30, replace=False) for school in chosen])
-    school_means.append(dmft[children].mean())
-school_means = np.array(school_means)
-deff = (school_means.std() / srs_se) ** 2
-print("Schools: standard deviation of the means", round(school_means.std(), 4), "; mean of the means", round(school_means.mean(), 3), "; design effect", round(deff, 2), "; effective sample size", round(600 / deff))
+C_TTEST = '''# 1. One-sample t test against 5 days
+result = stats.ttest_1samp(los, 5)
+print("t =", round(result.statistic, 3), "; degrees of freedom", n - 1, "; two-sided p =", round(result.pvalue, 5))
 
-# 2. Intracluster correlation (analysis of variance) and the rule of thumb for 30 children per school
-by_school = df.groupby("school")["dmft"].agg(["mean", "size"])
-between = ((by_school["mean"] - mu) ** 2 * by_school["size"]).sum() / (len(schools) - 1)
-within = ((df["dmft"] - df.groupby("school")["dmft"].transform("mean")) ** 2).sum() / (N - len(schools))
-m0 = (N - (by_school["size"] ** 2).sum() / N) / (len(schools) - 1)
-rho = (between - within) / (between + (m0 - 1) * within)
-print("Intracluster correlation:", round(rho, 3), "; rule of thumb 1 + (30 - 1) rho:", round(1 + 29 * rho, 2))
-
-# 3. Schools chosen with probability proportional to size (10,000 samples)
-school_sizes = by_school["size"].reindex(schools).values
-print("Mean of the 48 school means:", round(by_school["mean"].mean(), 3), "; population child mean:", round(mu, 3))
-rng = np.random.default_rng(13)
-pps_means = []
-for repetition in range(10000):
-    chosen = rng.choice(schools, 20, replace=True, p=school_sizes / school_sizes.sum())
-    children = np.concatenate([rng.choice(rows_of[school], 30, replace=False) for school in chosen])
-    pps_means.append(dmft[children].mean())
-print("Proportional to size: mean of the means", round(np.mean(pps_means), 3), "; standard deviation", round(np.std(pps_means), 3), "; design effect", round((np.std(pps_means) / srs_se) ** 2, 2))
+# 2. 95% confidence interval for the mean
+multiple = stats.t.ppf(0.975, n - 1)
+print("t multiple:", round(multiple, 3), "; 95% CI:", round(m - multiple * se, 3), "to", round(m + multiple * se, 3))
+# 3. The z test, taking the standard deviation as known: two-sided p from the normal curve
+print("z =", round(z_stat, 3), "; two-sided p from the normal curve =", round(2 * stats.norm.sf(abs(z_stat)), 5))
 '''
 
-C_QUOTA = '''# 1. Quota sample: the first 150 private and the first 450 public children of the list
-private_rows = np.where(df["school_type"].values == "private")[0]
-public_rows = np.where(df["school_type"].values == "public")[0]
-quota = np.concatenate([dmft[private_rows[:150]], dmft[public_rows[:450]]])
-print("Quota sample: mean", round(quota.mean(), 3), "; free of decay:", round(100 * (quota == 0).mean(), 1), "%; schools:", df.iloc[np.concatenate([private_rows[:150], public_rows[:450]])]["school"].nunique())
+C_PROP = '''# 1. Readmissions and the z test against 10%
+k = int((df["readmitted"] == "yes").sum())
+p_hat = k / n
+z_prop = (p_hat - 0.10) / sqrt(0.10 * 0.90 / n)
+print("Readmitted:", k, "of", n, "(", round(100 * p_hat, 2), "%); z =", round(z_prop, 3), "; two-sided p =", round(2 * stats.norm.sf(abs(z_prop)), 4), "; one-sided p =", round(stats.norm.sf(z_prop), 4))
+
+# 2. Exact binomial test and Wilson interval
+print("Exact binomial two-sided p =", round(stats.binomtest(k, n, 0.10).pvalue, 4))
+centre = (p_hat + za ** 2 / (2 * n)) / (1 + za ** 2 / n)
+half = za * sqrt(p_hat * (1 - p_hat) / n + za ** 2 / (4 * n ** 2)) / (1 + za ** 2 / n)
+print("Wilson 95%:", round(100 * (centre - half), 1), "to", round(100 * (centre + half), 1), "%")
+
+# 3. Exact binomial power of the z test against 15%, with 316 and 320 patients
+for size in (316, 320):
+    counts = np.arange(size + 1)
+    z_counts = (counts / size - 0.10) / sqrt(0.10 * 0.90 / size)
+    rejected = np.abs(z_counts) > za
+    print("Exact power with", size, "patients:", round(100 * stats.binom.pmf(counts, size, 0.15)[rejected].sum(), 1), "%")
 '''
 
-C_SIZE = '''# 1. Sample size for the mean (margin 0.15), without and with the finite population correction
-z = 1.959964
-n0 = (z * sigma / 0.15) ** 2
-n_corrected = n0 / (1 + (n0 - 1) / N)
-print("Mean:", round(n0, 1), "; with the correction", round(n_corrected, 1))
+C_TWO = '''# 1. Length of stay in each hospital
+a = df[df["hospital"] == "A"]["los_days"].values
+b = df[df["hospital"] == "B"]["los_days"].values
+print("Hospital A:", len(a), "patients; mean", round(a.mean(), 2), "; standard deviation", round(a.std(ddof=1), 2))
+print("Hospital B:", len(b), "patients; mean", round(b.mean(), 2), "; standard deviation", round(b.std(ddof=1), 2))
 
-# 2. Sample size for the share free of decay (margin 0.03) and for p = 0.5
-p_free = (dmft == 0).mean()
-n_share = z ** 2 * p_free * (1 - p_free) / 0.03 ** 2
-print("Share:", round(n_share, 1), "; p = 0.5:", round(z ** 2 * 0.25 / 0.03 ** 2, 1))
+# 2. Student test (pooled variance)
+student = stats.ttest_ind(b, a)
+pooled = sqrt(((len(a) - 1) * a.var(ddof=1) + (len(b) - 1) * b.var(ddof=1)) / (len(a) + len(b) - 2))
+print("Student: t =", round(student.statistic, 3), "; p =", round(student.pvalue, 5), "; pooled standard deviation", round(pooled, 3), "; standard error", round(pooled * sqrt(1 / len(a) + 1 / len(b)), 4))
 
-# 3. Stratified designs (proportional and optimal), margin 0.15, without and with the finite population correction
-n_proportional = (z / 0.15) ** 2 * (weights * sds ** 2).sum()
-n_optimal = (z / 0.15) ** 2 * (weights * sds).sum() ** 2
-n_proportional_c = n_proportional / (1 + n_proportional / N)
-n_optimal_c = (weights * sds).sum() ** 2 / (0.15 ** 2 / z ** 2 + (weights * sds ** 2).sum() / N)
-print("Without the correction: simple random", int(np.ceil(n0)), "; proportional", int(np.ceil(n_proportional)), "; optimal", int(np.ceil(n_optimal)))
-print("With the correction: simple random", int(np.ceil(n_corrected)), "; proportional", int(np.ceil(n_proportional_c)), "; optimal", int(np.ceil(n_optimal_c)))
-
-# 4. Margin of error with 600 children: simple random sample and 20 schools of 30
-print("Margin of error: simple random sample", round(z * srs_se, 3), "; schools", round(z * school_means.std(), 3))
-
-# 5. Visit all 48 schools and examine 20 or 30 children in each (school means weighted by school size)
-school_sd = df.groupby("school")["dmft"].std(ddof=0).values
-school_n = df.groupby("school").size().values
-for m in (20, 30):
-    variance_m = ((school_n / N) ** 2 * school_sd ** 2 / m * (1 - m / school_n)).sum()
-    print("All 48 schools,", m, "children in each:", 48 * m, "children; margin", round(z * sqrt(variance_m), 3))
+# 3. Welch test and 95% interval for the difference
+welch = stats.ttest_ind(b, a, equal_var=False)
+va = a.var(ddof=1) / len(a)
+vb = b.var(ddof=1) / len(b)
+df_welch = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
+diff = b.mean() - a.mean()
+se_welch = sqrt(va + vb)
+margin_welch = stats.t.ppf(0.975, df_welch) * se_welch
+print("Welch: t =", round(welch.statistic, 3), "; degrees of freedom", round(df_welch, 1), "; p =", round(welch.pvalue, 5), "; standard error", round(se_welch, 3))
+print("Difference B - A:", round(diff, 3), "days; 95% CI", round(diff - margin_welch, 2), "to", round(diff + margin_welch, 2))
 '''
 
-EX1 = '''# 1. First 600 children and the whole list
-print("First 600: mean", round(dmft[:600].mean(), 3), "; free of decay", round(100 * (dmft[:600] == 0).mean(), 1), "%; schools", list(df["school"].iloc[:600].unique()))
-print("Whole list: mean", round(mu, 3), "; free of decay", round(100 * (dmft == 0).mean(), 1), "%")
+C_F = '''# 4. Variance ratio (B over A) and its two-sided p-value
+ratio = b.var(ddof=1) / a.var(ddof=1)
+df_b = len(b) - 1
+df_a = len(a) - 1
+p_ratio = 2 * min(stats.f.sf(ratio, df_b, df_a), stats.f.cdf(ratio, df_b, df_a))
+print("F =", round(ratio, 3), "; degrees of freedom", df_b, "and", df_a, "; two-sided p =", p_ratio)
+
+# 5. 95% confidence interval for the ratio
+print("95% CI for the ratio:", round(ratio / stats.f.ppf(0.975, df_b, df_a), 2), "to", round(ratio * stats.f.ppf(0.975, df_a, df_b), 2))
+# 6. Levene test centered on the median, which does not need normal data
+levene = stats.levene(b, a, center="median")
+print("Levene (median): W =", round(levene.statistic, 1), "; p =", levene.pvalue)
 '''
-EX2 = '''# 1. The sample of 600 with seed 13
-print("Mean:", round(x.mean(), 3), "; standard deviation:", round(x.std(ddof=1), 3), "; standard error:", round(x.std(ddof=1) / sqrt(600), 4))
+
+C_PAIRED = '''# 1. Pilot: the first 30 patients, change in pain from day 1 to day 3
+pilot = df.iloc[:30]
+change = (pilot["pain_day3"] - pilot["pain_day1"]).values
+print("Pilot: mean change", round(change.mean(), 3), "; standard deviation", round(change.std(ddof=1), 3), "; correlation of the two days", round(np.corrcoef(pilot["pain_day1"], pilot["pain_day3"])[0, 1], 2))
+
+# 2. Paired t test and 95% interval
+paired = stats.ttest_rel(pilot["pain_day3"], pilot["pain_day1"])
+margin = stats.t.ppf(0.975, 29) * change.std(ddof=1) / sqrt(30)
+print("Paired: t =", round(paired.statistic, 3), "; p =", round(paired.pvalue, 3), "; 95% CI", round(change.mean() - margin, 2), "to", round(change.mean() + margin, 2))
+
+# 3. The same data treated, wrongly, as two independent groups
+unpaired = stats.ttest_ind(pilot["pain_day3"], pilot["pain_day1"])
+print("Unpaired: t =", round(unpaired.statistic, 3), "; p =", round(unpaired.pvalue, 3))
+
+# 4. All 800 patients
+everyone = stats.ttest_rel(df["pain_day3"], df["pain_day1"])
+print("All 800: mean change", round((df["pain_day3"] - df["pain_day1"]).mean(), 3), "; t =", round(everyone.statistic, 2), "; p =", everyone.pvalue)
+# 5. 95% interval of the mean change in all 800 patients
+change_all = (df["pain_day3"] - df["pain_day1"]).values
+margin_all = stats.t.ppf(0.975, 799) * change_all.std(ddof=1) / sqrt(800)
+print("All 800: 95% CI", round(change_all.mean() - margin_all, 2), "to", round(change_all.mean() + margin_all, 2))
+
+# 6. Power of the paired test with 30 patients for the change seen in the 800
+t_crit_30 = stats.t.ppf(0.975, 29)
+shift_30 = abs(change_all.mean()) / change_all.std(ddof=1) * sqrt(30)
+power_30 = stats.nct.sf(t_crit_30, 29, shift_30) + stats.nct.cdf(-t_crit_30, 29, shift_30)
+print("Power of a paired test with 30 patients for that change:", round(100 * power_30, 1), "%")
 '''
-EX3 = '''# 1. Means of 2,000 samples against the standard error formulas
-print("Mean of the means:", round(means600.mean(), 3), "; standard deviation:", round(means600.std(), 4), "; sigma/sqrt(n):", round(sigma / sqrt(600), 4), "; with the correction:", round(srs_se, 4))
+
+C_GOF = '''# 1. Admissions from Monday to Friday (weekend admissions are left out)
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+observed = df[df["weekday"].isin(days)]["weekday"].value_counts().reindex(days).values
+expected = observed.sum() / 5
+print("Observed:", observed, "; total", observed.sum(), "; expected per day", round(expected, 1))
+
+# 2. Chi-square goodness of fit and the contribution of each day
+fit = stats.chisquare(observed)
+print("chi-square =", round(fit.statistic, 2), "; degrees of freedom 4; p =", round(fit.pvalue, 4))
+print("Contribution of each day:", np.round((observed - expected) ** 2 / expected, 2))
 '''
-EX4 = '''# 1. Variances in 5,000 samples of 10 children
-print("Population variance:", round(sigma ** 2, 3), "; dividing by n:", round(np.mean(variances_n), 3), "; dividing by n - 1:", round(np.mean(variances_n1), 3))
+
+C_INDEP = '''# 1. Hospital by readmission table
+table = pd.crosstab(df["hospital"], df["readmitted"])
+print(table)
+size_a = table.loc["A"].sum()
+size_b = table.loc["B"].sum()
+rate_a = table.loc["A", "yes"] / size_a
+rate_b = table.loc["B", "yes"] / size_b
+print("Readmission rates: A", round(100 * rate_a, 1), "%; B", round(100 * rate_b, 1), "%")
+
+# 2. Chi-square test of independence, without and with the Yates correction
+plain = stats.chi2_contingency(table, correction=False)
+yates = stats.chi2_contingency(table)
+print("chi-square =", round(plain[0], 3), "; p =", round(plain[1], 3), "; with Yates", round(yates[0], 3), "; p =", round(yates[1], 3))
+print("Expected counts:", np.round(plain[3], 2).tolist())
+
+# 3. Difference in rates (B - A) and its Newcombe 95% interval
+centre_a = (rate_a + za ** 2 / (2 * size_a)) / (1 + za ** 2 / size_a)
+half_a = za * sqrt(rate_a * (1 - rate_a) / size_a + za ** 2 / (4 * size_a ** 2)) / (1 + za ** 2 / size_a)
+centre_b = (rate_b + za ** 2 / (2 * size_b)) / (1 + za ** 2 / size_b)
+half_b = za * sqrt(rate_b * (1 - rate_b) / size_b + za ** 2 / (4 * size_b ** 2)) / (1 + za ** 2 / size_b)
+gap_ba = rate_b - rate_a
+low_ba = gap_ba - sqrt((rate_b - (centre_b - half_b)) ** 2 + ((centre_a + half_a) - rate_a) ** 2)
+high_ba = gap_ba + sqrt(((centre_b + half_b) - rate_b) ** 2 + (rate_a - (centre_a - half_a)) ** 2)
+print("Difference B - A:", round(100 * gap_ba, 1), "points; Newcombe 95% CI", round(100 * low_ba, 1), "to", round(100 * high_ba, 1))
+
+# 4. Weekend patients: Fisher's exact test
+weekend = df[df["weekday"].isin(["Sat", "Sun"])]
+table_weekend = pd.crosstab(weekend["hospital"], weekend["readmitted"])
+fisher = stats.fisher_exact(table_weekend)
+print("Weekend table (A: no, yes; B: no, yes):", table_weekend.values.tolist(), "; expected", np.round(stats.chi2_contingency(table_weekend, correction=False)[3], 2).tolist())
+print("Fisher: odds ratio", round(fisher.statistic, 2), "; p =", round(fisher.pvalue, 3))
+# 5. Weekend table: the chi-square with N - 1 in place of N, and Fisher if all three readmissions had been in hospital B
+a_no, a_yes = table_weekend.loc["A", "no"], table_weekend.loc["A", "yes"]
+b_no, b_yes = table_weekend.loc["B", "no"], table_weekend.loc["B", "yes"]
+total_weekend = a_no + a_yes + b_no + b_yes
+chi_n1 = (a_yes * b_no - a_no * b_yes) ** 2 * (total_weekend - 1) / ((a_no + a_yes) * (b_no + b_yes) * (a_no + b_no) * (a_yes + b_yes))
+print("Chi-square with N - 1:", round(chi_n1, 2), "; p =", round(stats.chi2.sf(chi_n1, 1), 2))
+print("Fisher if all three readmissions were in hospital B: p =", round(stats.fisher_exact([[a_no + a_yes, 0], [b_no + b_yes - 3, 3]]).pvalue, 3))
 '''
-EX5 = '''# 1. Skewness of the means for each sample size
-for n_children in (5, 30, 600):
-    rng = np.random.default_rng(13)
-    sample_means = []
-    for repetition in range(2000):
-        sample_means.append(dmft[rng.choice(N, n_children, replace=False)].mean())
-    print("Samples of", n_children, ": skewness", round(stats.skew(sample_means), 2))
+
+C_TREND = '''# 1. Readmissions by ASA class
+df["yes"] = (df["readmitted"] == "yes").astype(int)
+events = df.groupby("asa_class")["yes"].sum().values
+sizes = df.groupby("asa_class").size().values
+print("Readmitted:", events, "of", sizes, "; rates", np.round(100 * events / sizes, 1), "%")
+
+# 2. Trend statistic with scores 1, 2, 3, 4
+scores = np.array([1, 2, 3, 4])
+total = sizes.sum()
+p_bar = events.sum() / total
+numerator = (scores * (events - sizes * p_bar)).sum()
+spread = (sizes * scores ** 2).sum() - (sizes * scores).sum() ** 2 / total
+Z = numerator / sqrt(p_bar * (1 - p_bar) * spread)
+print("Z =", round(Z, 2), "; chi-square for trend =", round(Z ** 2, 1), "; p =", 2 * stats.norm.sf(abs(Z)))
+
+# 3. Ordinary chi-square with 3 degrees of freedom
+pearson = stats.chi2_contingency(np.array([events, sizes - events]))
+print("Chi-square (3 degrees of freedom) =", round(pearson[0], 1), "; p =", pearson[1])
+
+# 4. Difference in readmission between class 4 and class 1, with a Newcombe 95% interval
+p4 = events[3] / sizes[3]
+p1 = events[0] / sizes[0]
+centre4 = (p4 + za ** 2 / (2 * sizes[3])) / (1 + za ** 2 / sizes[3])
+half4 = za * sqrt(p4 * (1 - p4) / sizes[3] + za ** 2 / (4 * sizes[3] ** 2)) / (1 + za ** 2 / sizes[3])
+centre1 = (p1 + za ** 2 / (2 * sizes[0])) / (1 + za ** 2 / sizes[0])
+half1 = za * sqrt(p1 * (1 - p1) / sizes[0] + za ** 2 / (4 * sizes[0] ** 2)) / (1 + za ** 2 / sizes[0])
+gap = p4 - p1
+low = gap - sqrt((p4 - (centre4 - half4)) ** 2 + ((centre1 + half1) - p1) ** 2)
+high = gap + sqrt(((centre4 + half4) - p4) ** 2 + (p1 - (centre1 - half1)) ** 2)
+print("Class 4 minus class 1:", round(100 * gap, 1), "points; Newcombe 95% CI", round(100 * low, 1), "to", round(100 * high, 1))
 '''
-EX6 = '''# 1. Interval for the sample of 600 and coverage in 2,000 samples
-print("95% CI:", round(low, 3), "to", round(high, 3), "; contains", mu.round(3), ":", low <= mu <= high, "; coverage in 2,000 samples:", round(100 * hits / 2000, 1), "%")
+
+EX1 = '''# 1. One-sided t test for hospital A against 5.5 days
+a = df[df["hospital"] == "A"]["los_days"].values
+res = stats.ttest_1samp(a, 5.5, alternative="less")
+se_a = a.std(ddof=1) / sqrt(len(a))
+margin_a = stats.t.ppf(0.975, len(a) - 1) * se_a
+print("Mean", round(a.mean(), 3), "; standard error", round(se_a, 4), "; t =", round(res.statistic, 2), "; one-sided p =", res.pvalue, "; 95% CI", round(a.mean() - margin_a, 2), "to", round(a.mean() + margin_a, 2))
 '''
-EX7 = '''# 1. Wald and Wilson intervals for both shares
-for label, count in (("Share free of decay:", int((x == 0).sum())), ("Severe:", int((x >= 8).sum()))):
-    share = count / 600
-    wald = z * sqrt(share * (1 - share) / 600)
-    centre = (share + z ** 2 / 1200) / (1 + z ** 2 / 600)
-    half = z * sqrt(share * (1 - share) / 600 + z ** 2 / 1440000) / (1 + z ** 2 / 600)
-    print(label, round(100 * share, 1), "%; Wald", round(100 * (share - wald), 1), "to", round(100 * (share + wald), 1), "; Wilson", round(100 * (centre - half), 1), "to", round(100 * (centre + half), 1))
+EX2 = '''# 1. Two-sided and one-sided p-values against 5 days
+print("t =", round(stats.ttest_1samp(los, 5).statistic, 2), "; two-sided p =", round(stats.ttest_1samp(los, 5).pvalue, 5), "; one-sided p =", round(stats.ttest_1samp(los, 5, alternative="greater").pvalue, 5))
 '''
-EX8 = '''# 1. Standard errors for the three allocations
-for name, allocation in (("Proportional", np.round(600 * weights)), ("Optimal", optimal), ("Equal", np.array([300, 300]))):
-    variance = (weights ** 2 * sds ** 2 / allocation * (1 - allocation / sizes)).sum()
-    se_h = sds / np.sqrt(allocation) * np.sqrt(1 - allocation / sizes)
-    print(name, "allocation", allocation, "; SE overall", round(sqrt(variance), 4), "; SE public", round(se_h[0], 3), "; SE private", round(se_h[1], 3))
+EX3 = '''# 1. Share of p-values below 0.05 in the 2,000 samples of 100 patients
+print("True mean (", round(m, 3), "):", round(100 * (p_true < 0.05).mean(), 2), "%; false mean (5.0):", round(100 * (p_false < 0.05).mean(), 2), "%")
 '''
-EX9 = '''# 1. Design effect and effective sample size of 20 schools of 30 children
-print("Standard deviation of the means:", round(school_means.std(), 4), "; design effect:", round(deff, 2), "; effective sample size:", round(600 / deff))
+EX4 = '''# 1. Sample size for 0.3 day and power with the 800 patients
+n_03 = (za + zb) ** 2 * s ** 2 / 0.3 ** 2
+shift_03 = 0.3 / (s / sqrt(800))
+print("Patients:", round(n_03, 1), "; power with 800 patients:", round(stats.norm.sf(za - shift_03) + stats.norm.cdf(-za - shift_03), 3))
 '''
-EX10 = '''# 1. The quota sample
-print("Mean:", round(quota.mean(), 3), "; free of decay:", round(100 * (quota == 0).mean(), 1), "%")
+EX5 = '''# 1. Sample size for 10% against 13%, compared with 10% against 15%
+n_13 = ((za * sqrt(0.10 * 0.90) + zb * sqrt(0.13 * 0.87)) / 0.03) ** 2
+print("Patients: 10% to 13%:", round(n_13, 1), "; 10% to 15%:", round(n_prop, 1), "; ratio", round(n_13 / n_prop, 2))
 '''
-EX11 = '''# 1. Sample sizes for the mean (margin 0.20) and the share (margin 0.04)
-n_mean = (z * sigma / 0.20) ** 2
-n_share2 = z ** 2 * p_free * (1 - p_free) / 0.04 ** 2
-print("Mean:", round(n_mean, 1), "; with the correction", round(n_mean / (1 + (n_mean - 1) / N), 1), "; share:", round(n_share2, 1), "; with the correction", round(n_share2 / (1 + (n_share2 - 1) / N), 1))
+EX6 = '''# 1. Hospital B against 10%: z test and exact binomial test
+k_b = int((df[df["hospital"] == "B"]["readmitted"] == "yes").sum())
+n_b = int((df["hospital"] == "B").sum())
+z_hb = (k_b / n_b - 0.10) / sqrt(0.10 * 0.90 / n_b)
+print("Hospital B:", k_b, "of", n_b, "; z =", round(z_hb, 2), "; two-sided p =", round(2 * stats.norm.sf(abs(z_hb)), 4), "; one-sided p =", round(stats.norm.sf(z_hb), 4))
+print("Exact binomial: two-sided p =", round(stats.binomtest(k_b, n_b, 0.10).pvalue, 4), "; one-sided p =", round(stats.binomtest(k_b, n_b, 0.10, alternative="greater").pvalue, 4))
 '''
-EX12 = '''# 1. Margins of error of two designs with 800 children
-se800 = sigma / sqrt(800) * sqrt((N - 800) / (N - 1))
-print("Margin: 800 at random", round(z * se800, 3), "; 20 schools of 40 (design effect 2.3)", round(z * se800 * sqrt(2.3), 3))
+EX7 = '''# 1. Student and Welch tests with the interval for the difference
+se_student = pooled * sqrt(1 / len(a) + 1 / len(b))
+margin_student = stats.t.ppf(0.975, len(a) + len(b) - 2) * se_student
+print("Student: p =", round(student.pvalue, 5), "; 95% CI", round(diff - margin_student, 2), "to", round(diff + margin_student, 2))
+print("Welch: p =", round(welch.pvalue, 5), "; 95% CI", round(diff - margin_welch, 2), "to", round(diff + margin_welch, 2))
+'''
+EX8 = '''# 1. Variance ratio and its 95% interval
+print("F =", round(ratio, 3), "; two-sided p =", p_ratio, "; 95% CI", round(ratio / stats.f.ppf(0.975, df_b, df_a), 2), "to", round(ratio * stats.f.ppf(0.975, df_a, df_b), 2))
+'''
+EX9 = '''# 1. Pilot of 30 and all 800 patients: paired and unpaired tests
+print("Pilot (30): paired p =", round(paired.pvalue, 3), "; unpaired p =", round(unpaired.pvalue, 3), "; correlation", round(np.corrcoef(pilot["pain_day1"], pilot["pain_day3"])[0, 1], 2))
+print("All 800: paired p =", everyone.pvalue, "; t =", round(everyone.statistic, 2))
+'''
+EX10 = '''# 1. Chi-square of each weekday
+print("Weekday contributions:", np.round((observed - expected) ** 2 / expected, 2), "; chi-square =", round(fit.statistic, 2), "; largest:", days[int(np.argmax((observed - expected) ** 2 / expected))])
+'''
+EX11 = '''# 1. Independence with and without correction, and Fisher at weekends
+print("chi-square, plain:", round(plain[0], 3), "; p =", round(plain[1], 3), "; Yates:", round(yates[0], 3), "; p =", round(yates[1], 3), "; Fisher p =", round(fisher.pvalue, 3))
+'''
+EX12 = '''# 1. Trend and 3-degree chi-square
+print("Trend chi-square:", round(Z ** 2, 1), "; 3 degrees of freedom:", round(pearson[0], 1), "; p of trend =", 2 * stats.norm.sf(abs(Z)))
 '''
 
 
@@ -419,46 +503,50 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("12.1", "Introduction: the data", "Introdução: os dados")
+    sec("13.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("12.2", "Whom does the survey describe?", "Quem o levantamento descreve?",
-        "Whom does the survey describe, and does the way the children are chosen change what the result means?",
-        "Quem o levantamento descreve, e o modo de escolher as crianças muda o significado do resultado?")
-    cell(C_FRAME)
-    sec("12.3", "Drawing the children at random", "Sorteando as crianças",
-        "How are 600 children drawn at random, and by what other rules can a probability sample be drawn?",
-        "Como sortear 600 crianças ao acaso, e com que outras regras se pode tirar uma amostra probabilística?")
-    cell(C_SRS)
-    sec("12.4", "How much does the average change from sample to sample?", "Quanto a média muda de amostra para amostra?",
-        "How much would the average dmft change from one sample to another?", "Quanto o dmft médio mudaria de uma amostra para outra?")
-    cell(C_SE)
-    sec("12.5", "What shape does the variation of the average take?", "Qual é o formato da variação da média?",
-        "Do the averages of the samples spread in a bell shape, even though the dmft of the children does not have that shape?", "As médias das amostras se espalham em forma de sino, mesmo que o dmft das crianças não tenha esse formato?")
-    cell(C_CLT)
-    sec("12.6", "The average dmft and a confidence interval", "O dmft médio e um intervalo de confiança",
-        "What is the average dmft in the municipality, and how sure are we?", "Qual é o dmft médio no município, e quão seguros estamos?")
-    cell(C_CIMEAN)
-    sec("12.7", "Shares of children and the Wald and Wilson intervals", "Parcelas de crianças e os intervalos de Wald e de Wilson",
-        "What share of the children is free of decay, or has severe decay, and how sure are we?",
-        "Que parcela das crianças está livre de cárie, ou tem cárie grave, e quão seguros estamos?")
-    cell(C_CIPROP)
-    sec("12.8", "Stratifying by type of school", "Estratificando pelo tipo de escola",
-        "Should private and public schools be sampled separately?", "As escolas particulares e públicas devem ser amostradas separadamente?")
-    cell(C_STRATA)
-    sec("12.9", "Sampling schools instead of children", "Sorteando escolas em vez de crianças",
-        "Can the survey visit only some of the schools?", "O levantamento pode visitar só algumas das escolas?")
-    cell(C_CLUSTER)
-    sec("12.10", "When there is no list of children", "Quando não há lista de crianças",
-        "When there is no list of children, what can be done?", "Quando não há lista de crianças, o que se pode fazer?")
-    cell(C_QUOTA)
-    sec("12.11", "How many children must be examined?", "Quantas crianças precisam ser examinadas?",
-        "How many children must be examined?", "Quantas crianças precisam ser examinadas?")
-    cell(C_SIZE)
-    exs = [("The first 600 children", "As primeiras 600 crianças", EX1), ("One simple random sample", "Uma amostra aleatória simples", EX2),
-           ("Many simple random samples", "Muitas amostras aleatórias simples", EX3), ("Dividing by n or by n - 1", "Dividir por n ou por n - 1", EX4),
-           ("Skewness of the means", "Assimetria das médias", EX5), ("Confidence interval for the mean", "Intervalo de confiança para a média", EX6),
-           ("Wald and Wilson intervals", "Intervalos de Wald e de Wilson", EX7), ("Allocations", "Alocações", EX8),
-           ("Sampling schools", "Sorteando escolas", EX9), ("A quota sample", "Uma amostra por cotas", EX10),
-           ("Sample sizes", "Tamanhos de amostra", EX11), ("Two designs with 800 children", "Dois delineamentos com 800 crianças", EX12)]
-    nums = list(range(1, 13))
-    return S, [(nums[i], T(a, b), code(c)) for i, (a, b, c) in enumerate(exs)]
+    sec("13.2", "Null and alternative hypotheses", "Hipóteses nula e alternativa",
+        "Does the average stay differ from the target of 5 days, and what must be stated before it can be tested?",
+        "A permanência média difere da meta de 5 dias, e o que precisa ser declarado antes que isso possa ser testado?")
+    cell(C_HYP)
+    sec("13.3", "The test statistic and its null distribution", "A estatística de teste e sua distribuição nula",
+        "How far from 5 days is the sample mean, measured in standard errors?", "A que distância de 5 dias está a média amostral, medida em erros padrão?")
+    cell(C_STAT)
+    sec("13.4", "The p-value", "O valor de p",
+        "How surprising is that distance if the true mean were 5 days?", "Quão surpreendente é essa distância se a média verdadeira fosse 5 dias?")
+    cell(C_PVALUE)
+    sec("13.5", "Significance level, decisions, and the two types of error", "Nível de significância, decisões e os dois tipos de erro",
+        "How often would the committee decide wrongly, and in which direction?", "Com que frequência o comitê decidiria errado, e em que direção?")
+    cell(C_ERRORS)
+    sec("13.6", "Power and the sample size of a test", "Poder e tamanho da amostra de um teste",
+        "How many patients are needed to detect a difference of half a day?", "Quantos pacientes são necessários para detectar uma diferença de meio dia?")
+    cell(C_POWER)
+    sec("13.7", "The one-sample t test for a mean", "O teste t de uma amostra para uma média",
+        "Which test serves for the stay when the standard deviation must be estimated?", "Que teste serve para a permanência quando o desvio padrão precisa ser estimado?")
+    cell(C_TTEST)
+    sec("13.8", "The z test for a proportion", "O teste z para uma proporção",
+        "Does the readmission rate differ from the 10% target?", "A taxa de reinternação difere da meta de 10%?")
+    cell(C_PROP)
+    sec("13.9", "The two-sample t test: Student and Welch", "O teste t de duas amostras: Student e Welch",
+        "Do the two hospitals differ in average stay and in how much it varies?", "Os dois hospitais diferem na permanência média e em quanto ela varia?")
+    cell(C_TWO)
+    cell(C_F)
+    sec("13.10", "The paired t test", "O teste t pareado",
+        "Did pain change between day 1 and day 3?", "A dor mudou entre o primeiro e o terceiro dia?")
+    cell(C_PAIRED)
+    sec("13.11", "The chi-square goodness-of-fit test", "O teste qui-quadrado de aderência",
+        "Are admissions spread equally over the weekdays?", "As internações se distribuem igualmente pelos dias úteis?")
+    cell(C_GOF)
+    sec("13.12", "The chi-square test of independence and Fisher's exact test", "O teste qui-quadrado de independência e o teste exato de Fisher",
+        "Is readmission linked to the hospital?", "A reinternação está ligada ao hospital?")
+    cell(C_INDEP)
+    sec("13.13", "Trend tests across ordered groups", "Testes de tendência em grupos ordenados",
+        "Is readmission linked to the ASA physical status class?", "A reinternação está ligada à classe de estado físico ASA?")
+    cell(C_TREND)
+    exs = [("Hospital A against 5.5 days", "Hospital A contra 5,5 dias", EX1), ("One-sided and two-sided p-values", "Valores de p unilateral e bilateral", EX2),
+           ("P-values under a true and a false null", "Valores de p com nula verdadeira e falsa", EX3), ("Sample size and power for 0.3 day", "Tamanho da amostra e poder para 0,3 dia", EX4),
+           ("Sample size for a proportion", "Tamanho da amostra para uma proporção", EX5), ("Readmission in hospital B", "Reinternação no hospital B", EX6),
+           ("Student and Welch", "Student e Welch", EX7), ("Equality of two variances", "Igualdade de duas variâncias", EX8),
+           ("Pain: paired and unpaired", "Dor: pareado e não pareado", EX9), ("Admissions by weekday", "Internações por dia da semana", EX10),
+           ("Hospital and readmission; Fisher", "Hospital e reinternação; Fisher", EX11), ("Trend across ASA classes", "Tendência nas classes ASA", EX12)]
+    return S, [(i + 1, T(a, b), code(c)) for i, (a, b, c) in enumerate(exs)]

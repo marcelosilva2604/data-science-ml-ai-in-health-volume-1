@@ -1,38 +1,32 @@
-"""Generate the Chapter 14 record: 800 elective surgery patients of the general surgery department of two hospitals.
+"""Generate the Chapter 15 record: a randomized trial of 7 versus 14 days of antibiotic therapy for bloodstream infection with a urinary source.
 
-One row is one patient. Columns: patient_id, hospital (A or B), weekday (Mon to Sun, day of admission), asa_class (1 to 4, anesthesia risk class),
-los_days (length of stay in days), readmitted (yes/no, readmitted within 30 days), pain_day1 and pain_day3 (pain score from 0 to 10 on the
-first and the third day after surgery). Teaching values, not estimates for a real department. Seed 14. Running time: about one second.
+One row is one enrolled adult. Columns: patient_id (P0001 to P1200, in order of enrollment), site (S01 to S12), month (month of enrollment,
+1 to 24), allocated (short = 7 days, standard = 14 days), received (the course actually given), failure_30d (yes/no, clinical failure within
+30 days). Patients who did not receive the course they were allocated (5% of the short arm, 6% of the standard arm) have a 1.6 times higher
+risk of failure. Teaching values, not estimates for a real trial. Seed 1964. Running time: about one second.
 """
 from pathlib import Path
 import csv
-import math
 import random
-
-DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-DAY_P = [0.2208, 0.2016, 0.1920, 0.1824, 0.1632, 0.0250, 0.0150]
-ASA_P = [0.25, 0.40, 0.27, 0.08]
-READ_BY_ASA = [0.04, 0.08, 0.13, 0.22]
 
 
 def generate(output_dir=None):
     output_dir = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parent / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
-    rng = random.Random(14)
+    rng = random.Random(1964)
     rows = []
-    for i in range(1, 801):
-        hospital = "A" if rng.random() < 0.6 else "B"
-        weekday = rng.choices(DAYS, DAY_P)[0]
-        asa = rng.choices([1, 2, 3, 4], ASA_P)[0]
-        los = rng.gammavariate(6.25, 0.79) if hospital == "A" else rng.gammavariate(3.3, 1.7)
-        los = max(1, round(los))
-        p = READ_BY_ASA[asa - 1] * (1.35 if hospital == "B" else 1.0)
-        readmitted = "yes" if rng.random() < p else "no"
-        p1 = min(10, max(0, round(rng.gauss(5.4, 1.6))))
-        p3 = min(10, max(0, round(p1 - 0.6 + rng.gauss(0, 1.4))))
-        rows.append({"patient_id": f"P{i:04d}", "hospital": hospital, "weekday": weekday, "asa_class": asa, "los_days": los,
-                     "readmitted": readmitted, "pain_day1": p1, "pain_day3": p3})
-    with open(output_dir / "surgery.csv", "w", newline="") as f:
+    for i in range(1, 1201):
+        site = 1 + (i - 1) % 12
+        allocated = "short" if rng.random() < 0.5 else "standard"
+        deviates = rng.random() < (0.05 if allocated == "short" else 0.06)
+        received = ("standard" if allocated == "short" else "short") if deviates else allocated
+        p = 0.095 if received == "standard" else 0.115
+        if deviates:
+            p *= 1.6
+        failure = "yes" if rng.random() < p else "no"
+        rows.append({"patient_id": f"P{i:04d}", "site": f"S{site:02d}", "month": 1 + (i - 1) * 24 // 1200, "allocated": allocated,
+                     "received": received, "failure_30d": failure})
+    with open(output_dir / "trial.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)

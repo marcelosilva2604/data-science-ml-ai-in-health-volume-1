@@ -1,80 +1,71 @@
-"""All code cells of the Chapter 6 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the four cells of a table are
-read inline each time). The Portuguese cell is the same code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
+"""All code cells of the Chapter 7 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions (the two-by-two table and the
+risk ratio are computed inline each time). The book draws the figures; the notebook prints the same numbers. The Portuguese cell is the same code with the comments
+and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
- ("# 1. Read the surgery register: one row per patient", "# 1. Ler o registro cirúrgico: uma linha por paciente"),
- ("# 2. The two-by-two table of diabetes (rows) and infection within 30 days (columns), \"yes\" first", "# 2. A tabela dois por dois de diabetes (linhas) e infecção em 30 dias (colunas), \"yes\" primeiro"),
- ("# 3. The risk of infection in each row: the infections divided by the patients of the row", "# 3. O risco de infecção em cada linha: as infecções divididas pelos pacientes da linha"),
- ("Risk with diabetes:", "Risco com diabetes:"),
- ("; without diabetes:", "; sem diabetes:"),
- ("# 1. The risk difference as a proportion, in percentage points, and per 1,000 patients", "# 1. A diferença de riscos como proporção, em pontos percentuais e por 1.000 pacientes"),
- ("Risk difference:", "Diferença de riscos:"),
- ("\"percentage points =\"", "\"pontos percentuais =\""),
- ("\"per 1,000 patients\"", "\"por 1.000 pacientes\""),
- ("# 1. The risk ratio of diabetes and the relative increase in %", "# 1. A razão de riscos do diabetes e o aumento relativo em %"),
- ("Risk ratio of diabetes:", "Razão de riscos do diabetes:"),
- ("; relative increase:", "; aumento relativo:"),
- ("# 2. The decolonization bundle: the four cells (infected and not infected, with and without the bundle)", "# 2. O pacote de descolonização: as quatro células (infectados e não infectados, com e sem o pacote)"),
- ("Cells a, b, c, d:", "Células a, b, c, d:"),
- ("# 3. The risk ratio of the bundle and the relative reduction in %", "# 3. A razão de riscos do pacote e a redução relativa em %"),
- ("Risk ratio of the bundle:", "Razão de riscos do pacote:"),
- ("; relative reduction:", "; redução relativa:"),
- ("# 1. Prevalence in each shift of a cross-sectional snapshot, and the prevalence ratio", "# 1. Prevalência em cada turno de um retrato transversal e a razão de prevalências"),
- ("Prevalence ratio, night against day:", "Razão de prevalências, noite contra dia:"),
- ("# 1. Risk ratio and odds ratio of diabetes for two outcomes: infection and any complication within 30 days", "# 1. Razão de riscos e razão de chances do diabetes para dois desfechos: infecção e qualquer complicação em 30 dias"),
- (": risk ratio\"", ": razão de riscos\""),
- ("; odds ratio", "; razão de chances"),
- ("# 1. First readmissions and follow-up days in each group, and the rate per 1,000 patient-days", "# 1. Primeiras reinternações e dias de seguimento em cada grupo, e a taxa por 1.000 pacientes-dia"),
- ("\"Diabetes\"", "\"Diabetes\""),
- ("\"readmissions in\"", "\"reinternações em\""),
- ("\"patient-days =\"", "\"pacientes-dia =\""),
- ("\"per 1,000 patient-days\"", "\"por 1.000 pacientes-dia\""),
- ("# 2. The rate ratio", "# 2. A razão de taxas"),
- ("Rate ratio:", "Razão de taxas:"),
- ("# 1. The bundle: the absolute risk reduction and the number needed to treat (the reciprocal, rounded up)", "# 1. O pacote: a redução absoluta de risco e o número necessário para tratar (o inverso, arredondado para cima)"),
- ("Absolute risk reduction:", "Redução absoluta de risco:"),
- ("; number needed to treat:", "; número necessário para tratar:"),
- ("# 2. A lower-risk scenario: baseline risk of 2%, with the risk ratio of the bundle", "# 2. Um cenário de menor risco: risco basal de 2%, com a razão de riscos do pacote"),
- ("Number needed to treat at a baseline risk of 2%:", "Número necessário para tratar com risco basal de 2%:"),
- ("# 3. The harm example: 20 against 10 events per 1,000, and the number needed to harm", "# 3. O exemplo de dano: 20 contra 10 eventos por 1.000 e o número necessário para causar dano"),
- ("Number needed to harm:", "Número necessário para causar dano:"),
- ("# 1. Infections expected among the 600 patients with diabetes at the risk of those without, and the excess", "# 1. Infecções esperadas entre os 600 pacientes com diabetes ao risco dos sem diabetes e o excesso"),
- ("Expected infections:", "Infecções esperadas:"),
- ("; excess infections:", "; infecções em excesso:"),
- ("# 2. The attributable fraction among the exposed", "# 2. A fração atribuível entre os expostos"),
- ("Attributable fraction among the exposed:", "Fração atribuível entre os expostos:"),
- ("# 1. The population attributable fraction by the direct comparison and by the formula with the exposure prevalence", "# 1. A fração atribuível populacional pela comparação direta e pela fórmula com a prevalência da exposição"),
- ("Population attributable fraction, direct:", "Fração atribuível populacional, direta:"),
- ("\"%; by the formula:\"", "\"%; pela fórmula:\""),
- ("# 1. Smoking and infection within each surgery class: the four cells and the risk ratio of the class", "# 1. Tabagismo e infecção dentro de cada classe de cirurgia: as quatro células e a razão de riscos da classe"),
+ ("# 1. Read the population of 24,000 operations in 12 hospitals (blank registry fields are kept as empty text, not as missing values)", "# 1. Ler a população de 24.000 operações em 12 hospitais (campos em branco do registro ficam como texto vazio, não como valores faltantes)"),
+ ("Operations:", "Operações:"),
+ ("; share followed by infection within 30 days:", "; proporção seguida de infecção em 30 dias:"),
+ ("# 2. The 12 hospitals: share of contaminated operations and month of adoption of the bundle (empty when it was never adopted)", "# 2. Os 12 hospitais: proporção de operações contaminadas e mês de adoção do pacote (vazio quando nunca foi adotado)"),
+ ("# 1. One row per hospital: the share of contaminated operations, of patients with the bundle, and of infections (in %)", "# 1. Uma linha por hospital: a proporção de operações contaminadas, de pacientes com o pacote e de infecções (em %)"),
+ ("# 2. The correlation across hospitals between the bundle share and the infection share", "# 2. A correlação entre hospitais da proporção com o pacote e da proporção de infecções"),
+ ("Correlation between the bundle share and the infection share:", "Correlação entre a proporção com o pacote e a proporção de infecções:"),
+ ("# 1. The cohort: the operations on or after the month each hospital adopted the bundle (99 for the three that never did)", "# 1. A coorte: as operações a partir do mês em que cada hospital adotou o pacote (99 para os três que nunca adotaram)"),
+ ("# 2. The two-by-two table of the bundle and infection in the cohort, and the risk ratio of the bundle", "# 2. A tabela dois por dois do pacote e da infecção na coorte e a razão de riscos do pacote"),
+ ("Operations in the cohort:", "Operações na coorte:"),
+ ("; cells a, b, c, d:", "; células a, b, c, d:"),
+ ("; risk ratio:", "; razão de riscos:"),
+ ("# 3. The risk ratio of the bundle within each combination of surgery class and diabetes", "# 3. A razão de riscos do pacote dentro de cada combinação de classe de cirurgia e diabetes"),
  ("\"Class\"", "\"Classe\""),
- (": cells", ": células"),
- ("; risk ratio", "; razão de riscos"),
- ("# 1. Two hospitals: crude mortality and mortality with a common case mix (half severe, half mild)", "# 1. Dois hospitais: mortalidade bruta e mortalidade com uma mistura de casos comum (metade graves, metade leves)"),
+ ("\"; diabetes\"", "\"; diabetes\""),
+ ("\": risk ratio\"", "\": razão de riscos\""),
+ ("# 4. Only the patients with complete follow-up: the cells and the risk ratio", "# 4. Só os pacientes com seguimento completo: as células e a razão de riscos"),
+ ("Complete records:", "Registros completos:"),
+ ("# 5. The share of patients with and without complete follow-up, by bundle and infection", "# 5. A proporção de pacientes sem e com seguimento completo, por pacote e infecção"),
+ ("# 1. All the cases of infection in the cohort, and two controls per case drawn from the cohort patients without infection (seed 8)", "# 1. Todos os casos de infecção na coorte e dois controles por caso sorteados entre os pacientes da coorte sem infecção (semente 8)"),
+ ("Cases:", "Casos:"),
+ ("; odds ratio:", "; razão de chances:"),
+ ("# 2. The invalid comparison: the same number of controls drawn from the whole population, hospitals that never adopted the bundle included", "# 2. A comparação inválida: o mesmo número de controles sorteados da população inteira, incluindo hospitais que nunca adotaram o pacote"),
+ ("Invalid controls - cells a, b, c, d:", "Controles inválidos - células a, b, c, d:"),
+ ("# 1. Recode every blank of the registry bundle field as \"no\", and count the blanks first (the silent decision made visible)", "# 1. Recodificar todo branco do campo de pacote do registro como \"no\", contando antes os brancos (a decisão silenciosa tornada visível)"),
+ ("Blank fields:", "Campos em branco:"),
+ ("; share of blanks among the patients who did receive the bundle:", "; proporção de brancos entre os pacientes que receberam o pacote:"),
+ ("# 2. The risk ratio of the bundle with the registry field", "# 2. A razão de riscos do pacote com o campo do registro"),
+ ("Risk ratio with the registry field:", "Razão de riscos com o campo do registro:"),
+ ("# 1. The risk ratio of smoking for infection in the whole population, with true smoking and with reported smoking", "# 1. A razão de riscos do tabagismo para infecção na população inteira, com o tabagismo verdadeiro e com o relatado"),
+ ("Risk ratio of smoking, using", "Razão de riscos do tabagismo, usando"),
+ ("# 2. True against reported smoking: the misclassification table that an investigator does not see", "# 2. Tabagismo verdadeiro contra relatado: a tabela de classificação errada que um investigador não vê"),
+ ("# 3. The risk ratio of the bundle in the cohort with the infection classified by assessor A", "# 3. A razão de riscos do pacote na coorte com a infecção classificada pelo avaliador A"),
+ ("Risk ratio of the bundle with assessor A:", "Razão de riscos do pacote com o avaliador A:"),
+ ("# 1. The table of the two assessors, and the observed agreement", "# 1. A tabela dos dois avaliadores e a concordância observada"),
+ ("# 2. The agreement expected by chance from the marginal proportions of each assessor, and kappa", "# 2. A concordância esperada ao acaso a partir das proporções marginais de cada avaliador e o kappa"),
+ ("Observed agreement:", "Concordância observada:"),
+ ("; expected by chance:", "; esperada ao acaso:"),
+ ("# 3. The validity of assessor A against the known infection status: sensitivity and specificity", "# 3. A validade do avaliador A contra a situação de infecção conhecida: sensibilidade e especificidade"),
+ ("Sensitivity of assessor A:", "Sensibilidade do avaliador A:"),
+ ("; specificity:", "; especificidade:"),
+ ("# 1. Paired glucose readings: the meter and the laboratory", "# 1. Leituras pareadas de glicose: o glicosímetro e o laboratório"),
+ ("Correlation between the laboratory and the meter:", "Correlação entre o laboratório e o glicosímetro:"),
+ ("# 2. Bland-Altman: the mean difference and the limits of agreement (mean plus or minus 1.96 standard deviations)", "# 2. Bland-Altman: a diferença média e os limites de concordância (média mais ou menos 1,96 desvio padrão)"),
+ ("Mean difference:", "Diferença média:"),
+ ("; standard deviation:", "; desvio padrão:"),
+ ("; limits:", "; limites:"),
+ ("\"to\"", "\"a\""),
+ ("# 1. Across hospitals: the correlation between the diabetes share and the infection share", "# 1. Entre hospitais: a correlação entre a proporção com diabetes e a proporção de infecções"),
+ ("Correlation across hospitals:", "Correlação entre hospitais:"),
+ ("# 2. Within patients: the risk ratio of diabetes for infection", "# 2. Entre pacientes: a razão de riscos do diabetes para infecção"),
+ ("Risk ratio of diabetes:", "Razão de riscos do diabetes:"),
+ ("# 1. The risk ratio of the bundle within each hospital of the cohort", "# 1. A razão de riscos do pacote dentro de cada hospital da coorte"),
  ("\"Hospital\"", "\"Hospital\""),
- (": crude mortality", ": mortalidade bruta"),
- ("\"%; with a common case mix\"", "\"%; com mistura de casos comum\""),
- ("# 1. All the cases of infection and four controls per case drawn at random from the patients without infection (seed 7)", "# 1. Todos os casos de infecção e quatro controles por caso sorteados entre os pacientes sem infecção (semente 7)"),
- ("# 2. The table of diabetes and case status in the case-control sample", "# 2. A tabela de diabetes e situação de caso na amostra de caso-controle"),
- ("# 3. The odds ratio, and the row fractions (which are not population risks)", "# 3. A razão de chances e as frações das linhas (que não são riscos populacionais)"),
- ("Odds ratio:", "Razão de chances:"),
- ("Row fractions with diabetes and without:", "Frações das linhas com diabetes e sem diabetes:"),
- ("# 1. Infection risk by sex, in %: men and women", "# 1. Risco de infecção por sexo, em %: homens e mulheres"),
- ("Risk in men and in women (%):", "Risco em homens e em mulheres (%):"),
- ("# 2. The risk difference between men and women, in percentage points", "# 2. A diferença de riscos entre homens e mulheres, em pontos percentuais"),
- ("Risk difference, men minus women:", "Diferença de riscos, homens menos mulheres:"),
- ("# 1. First readmissions and follow-up days with and without the bundle", "# 1. Primeiras reinternações e dias de seguimento com e sem o pacote"),
- ("\"Bundle\"", "\"Pacote\""),
- ("# 2. The rate ratio of the bundle", "# 2. A razão de taxas do pacote"),
- ("Rate ratio of the bundle:", "Razão de taxas do pacote:"),
- ("# 1. The risk ratio of diabetes within each surgery class", "# 1. A razão de riscos do diabetes dentro de cada classe de cirurgia"),
- (": risk ratio of diabetes", ": razão de riscos do diabetes"),
- ("# 2. The percentage of clean operations among patients with and without diabetes", "# 2. A porcentagem de operações limpas entre pacientes com e sem diabetes"),
- (": clean operations", ": operações limpas"),
- ("# 1. All the cases and two controls per case, drawn at random from the patients without infection (seed 7)", "# 1. Todos os casos e dois controles por caso, sorteados entre os pacientes sem infecção (semente 7)"),
- ("# 2. The table of diabetes and case status", "# 2. A tabela de diabetes e situação de caso"),
- ("# 3. The odds ratio and the row fractions", "# 3. A razão de chances e as frações das linhas"),
+ ("# 1. Trace half of the patients lost to follow-up (seed 8) and add them to the complete records", "# 1. Rastrear metade dos pacientes perdidos no seguimento (semente 8) e juntá-los aos registros completos"),
+ ("# 2. The risk ratio of the bundle among the known records", "# 2. A razão de riscos do pacote entre os registros conhecidos"),
+ ("Known records:", "Registros conhecidos:"),
+ ("# 1. Recode the blank registry field as \"no\" and then as \"yes\", and compare the risk ratios of the bundle", "# 1. Recodificar o campo em branco do registro como \"no\" e depois como \"yes\", e comparar as razões de riscos do pacote"),
+ ("Blanks recoded as", "Brancos recodificados como"),
+ ("# 1. Forty milligrams added to every meter reading: the correlation, the mean difference, and the limits of agreement", "# 1. Quarenta miligramas somados a cada leitura do glicosímetro: a correlação, a diferença média e os limites de concordância"),
+ ("Correlation:", "Correlação:"),
+ ("; mean difference:", "; diferença média:"),
 ]
 
 
@@ -84,208 +75,180 @@ def tr(code):
     return code
 
 
-TABLE = '''# 1. Read the surgery register: one row per patient
+LOAD = '''# 1. Read the population of 24,000 operations in 12 hospitals (blank registry fields are kept as empty text, not as missing values)
 import pandas as pd
 
-df = pd.read_csv("data/surgery_cohort.csv")
+df = pd.read_csv("data/population.csv", keep_default_na=False)
+print("Operations:", len(df), "; share followed by infection within 30 days:", round((df["ssi_30d"] == "yes").mean(), 4))
 
-# 2. The two-by-two table of diabetes (rows) and infection within 30 days (columns), "yes" first
-table = pd.crosstab(df["diabetes"], df["ssi_30d"])
-table = table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
-print(table)
-
-# 3. The risk of infection in each row: the infections divided by the patients of the row
-p1 = table.loc["yes", "yes"] / table.loc["yes"].sum()
-p0 = table.loc["no", "yes"] / table.loc["no"].sum()
-print("Risk with diabetes:", round(p1, 4), "; without diabetes:", round(p0, 4))
+# 2. The 12 hospitals: share of contaminated operations and month of adoption of the bundle (empty when it was never adopted)
+hosp = pd.read_csv("data/hospitals.csv", keep_default_na=False)
+print(hosp.to_string(index=False))
 '''
 
-RD = '''# 1. The risk difference as a proportion, in percentage points, and per 1,000 patients
-rd = p1 - p0
-print("Risk difference:", round(rd, 4), "=", round(100 * rd, 2), "percentage points =", round(1000 * rd, 1), "per 1,000 patients")
+ECO = '''# 1. One row per hospital: the share of contaminated operations, of patients with the bundle, and of infections (in %)
+flags = pd.DataFrame({"hospital": df["hospital"],
+                      "contaminated": df["surgery_class"] == "contaminated",
+                      "bundle": df["bundle"] == "yes",
+                      "infection": df["ssi_30d"] == "yes"})
+by_hospital = flags.groupby("hospital").mean()
+print((100 * by_hospital).round(1).head(3))
+
+# 2. The correlation across hospitals between the bundle share and the infection share
+print("Correlation between the bundle share and the infection share:", round(by_hospital["bundle"].corr(by_hospital["infection"]), 2))
 '''
 
-RR = '''# 1. The risk ratio of diabetes and the relative increase in %
-rr = p1 / p0
-print("Risk ratio of diabetes:", round(rr, 3), "; relative increase:", round(100 * (rr - 1), 1), "%")
+COHORT1 = '''# 1. The cohort: the operations on or after the month each hospital adopted the bundle (99 for the three that never did)
+adopt = {}
+for row in hosp.itertuples():
+    if row.bundle_adoption_month:
+        adopt[row.hospital] = int(row.bundle_adoption_month)
+    else:
+        adopt[row.hospital] = 99
+cohort = df[df["month"] >= df["hospital"].map(adopt)]
 
-# 2. The decolonization bundle: the four cells (infected and not infected, with and without the bundle)
-bundle_table = pd.crosstab(df["bundle"], df["ssi_30d"])
-bundle_table = bundle_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
-a = int(bundle_table.at["yes", "yes"])
-b = int(bundle_table.at["yes", "no"])
-c = int(bundle_table.at["no", "yes"])
-d = int(bundle_table.at["no", "no"])
-print("Cells a, b, c, d:", a, b, c, d)
+# 2. The two-by-two table of the bundle and infection in the cohort, and the risk ratio of the bundle
+t = pd.crosstab(cohort["bundle"], cohort["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+a, b = t.loc["yes"]
+c, d = t.loc["no"]
+risk_ratio = (a / (a + b)) / (c / (c + d))
+print("Operations in the cohort:", len(cohort), "; cells a, b, c, d:", int(a), int(b), int(c), int(d), "; risk ratio:", round(risk_ratio, 2))
 
-# 3. The risk ratio of the bundle and the relative reduction in %
-bundle_p1 = a / (a + b)
-bundle_p0 = c / (c + d)
-bundle_rr = bundle_p1 / bundle_p0
-print("Risk ratio of the bundle:", round(bundle_rr, 3), "; relative reduction:", round(100 * (1 - bundle_rr), 1), "%")
+# 3. The risk ratio of the bundle within each combination of surgery class and diabetes
+for cls in ["clean", "contaminated"]:
+    for dm in ["yes", "no"]:
+        stratum = cohort[(cohort["surgery_class"] == cls) & (cohort["diabetes"] == dm)]
+        t = pd.crosstab(stratum["bundle"], stratum["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+        a, b = t.loc["yes"]
+        c, d = t.loc["no"]
+        print("Class", cls, "; diabetes", dm, ": risk ratio", round((a / (a + b)) / (c / (c + d)), 2))
 '''
 
-PR = '''# 1. Prevalence in each shift of a cross-sectional snapshot, and the prevalence ratio
-night_prevalence = 80 / 400
-day_prevalence = 40 / 400
-print("Prevalence ratio, night against day:", night_prevalence / day_prevalence)
+COHORT2 = '''# 4. Only the patients with complete follow-up: the cells and the risk ratio
+complete = cohort[cohort["followup_complete"] == "yes"]
+t = pd.crosstab(complete["bundle"], complete["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+a, b = t.loc["yes"]
+c, d = t.loc["no"]
+print("Complete records:", len(complete), "; cells a, b, c, d:", int(a), int(b), int(c), int(d), "; risk ratio:", round((a / (a + b)) / (c / (c + d)), 2))
+
+# 5. The share of patients with and without complete follow-up, by bundle and infection
+lost = pd.crosstab([cohort["bundle"], cohort["ssi_30d"]], cohort["followup_complete"], normalize="index")
+print(lost.round(3))
 '''
 
-OR = '''# 1. Risk ratio and odds ratio of diabetes for two outcomes: infection and any complication within 30 days
-for outcome in ["ssi_30d", "complication_30d"]:
-    outcome_table = pd.crosstab(df["diabetes"], df[outcome])
-    outcome_table = outcome_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
-    a = int(outcome_table.at["yes", "yes"])
-    b = int(outcome_table.at["yes", "no"])
-    c = int(outcome_table.at["no", "yes"])
-    d = int(outcome_table.at["no", "no"])
-    exposed_risk = a / (a + b)
-    comparison_risk = c / (c + d)
-    risk_ratio = exposed_risk / comparison_risk
-    odds_ratio = (a * d) / (b * c)
-    print(outcome + ": risk ratio", round(risk_ratio, 3), "; odds ratio", round(odds_ratio, 3))
+CC = '''# 1. All the cases of infection in the cohort, and two controls per case drawn from the cohort patients without infection (seed 8)
+cases = cohort[cohort["ssi_30d"] == "yes"]
+controls = cohort[cohort["ssi_30d"] == "no"].sample(n=2 * len(cases), random_state=8)
+sample = pd.concat([cases, controls])
+t = pd.crosstab(sample["bundle"], sample["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+a, b = t.loc["yes"]
+c, d = t.loc["no"]
+print("Cases:", len(cases), "; cells a, b, c, d:", int(a), int(b), int(c), int(d), "; odds ratio:", round(a * d / (b * c), 2))
+
+# 2. The invalid comparison: the same number of controls drawn from the whole population, hospitals that never adopted the bundle included
+wrong = df[df["ssi_30d"] == "no"].sample(n=2 * len(cases), random_state=8)
+sample = pd.concat([cases, wrong])
+t = pd.crosstab(sample["bundle"], sample["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+a, b = t.loc["yes"]
+c, d = t.loc["no"]
+print("Invalid controls - cells a, b, c, d:", int(a), int(b), int(c), int(d), "; odds ratio:", round(a * d / (b * c), 2))
 '''
 
-RATE = '''# 1. First readmissions and follow-up days in each group, and the rate per 1,000 patient-days
-rates = {}
-for group in ["yes", "no"]:
-    part = df.loc[df["diabetes"] == group]
-    events = int(part["readmitted_90d"].eq("yes").sum())
-    days = int(part["followup_days"].sum())
-    rates[group] = events / days
-    print("Diabetes", group + ":", events, "readmissions in", days, "patient-days =", round(1000 * rates[group], 2), "per 1,000 patient-days")
+REG = '''# 1. Recode every blank of the registry bundle field as "no", and count the blanks first (the silent decision made visible)
+registry = cohort.copy()
+registry["bundle_registry"] = registry["bundle_recorded"].replace("", "no")
+print("Blank fields:", (cohort["bundle_recorded"] == "").sum(), "; share of blanks among the patients who did receive the bundle:", round((cohort.loc[cohort["bundle"] == "yes", "bundle_recorded"] == "").mean(), 3))
 
-# 2. The rate ratio
-print("Rate ratio:", round(rates["yes"] / rates["no"], 3))
+# 2. The risk ratio of the bundle with the registry field
+t = pd.crosstab(registry["bundle_registry"], registry["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+a, b = t.loc["yes"]
+c, d = t.loc["no"]
+print("Risk ratio with the registry field:", round((a / (a + b)) / (c / (c + d)), 2))
 '''
 
-NNT = '''# 1. The bundle: the absolute risk reduction and the number needed to treat (the reciprocal, rounded up)
-import math
+BIAS = '''# 1. The risk ratio of smoking for infection in the whole population, with true smoking and with reported smoking
+for column in ["smoker", "smoker_reported"]:
+    t = pd.crosstab(df[column], df["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+    a, b = t.loc["yes"]
+    c, d = t.loc["no"]
+    print("Risk ratio of smoking, using", column + ":", round((a / (a + b)) / (c / (c + d)), 2))
 
-bundle_arr = bundle_p0 - bundle_p1
-print("Absolute risk reduction:", round(bundle_arr, 4), "; number needed to treat:", math.ceil(1 / bundle_arr))
+# 2. True against reported smoking: the misclassification table that an investigator does not see
+print(pd.crosstab(df["smoker"], df["smoker_reported"]))
 
-# 2. A lower-risk scenario: baseline risk of 2%, with the risk ratio of the bundle
-scenario_arr = 0.02 * (1 - bundle_rr)
-print("Number needed to treat at a baseline risk of 2%:", math.ceil(1 / scenario_arr))
-
-# 3. The harm example: 20 against 10 events per 1,000, and the number needed to harm
-harm_increase = 20 / 1000 - 10 / 1000
-print("Number needed to harm:", math.ceil(1 / harm_increase))
+# 3. The risk ratio of the bundle in the cohort with the infection classified by assessor A
+assessed = cohort.assign(ssi_30d=cohort["ssi_assessor_a"])
+t = pd.crosstab(assessed["bundle"], assessed["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+a, b = t.loc["yes"]
+c, d = t.loc["no"]
+print("Risk ratio of the bundle with assessor A:", round((a / (a + b)) / (c / (c + d)), 2))
 '''
 
-AF = '''# 1. Infections expected among the 600 patients with diabetes at the risk of those without, and the excess
-expected_exposed = 600 * p0
-excess_exposed = 81 - expected_exposed
-print("Expected infections:", round(expected_exposed), "; excess infections:", round(excess_exposed))
+KAPPA = '''# 1. The table of the two assessors, and the observed agreement
+t = pd.crosstab(df["ssi_assessor_a"], df["ssi_assessor_b"]).loc[["yes", "no"], ["yes", "no"]]
+print(t)
+n = len(df)
+p_o = (t.loc["yes", "yes"] + t.loc["no", "no"]) / n
 
-# 2. The attributable fraction among the exposed
-af_exposed = (p1 - p0) / p1
-print("Attributable fraction among the exposed:", round(100 * af_exposed, 1), "%")
+# 2. The agreement expected by chance from the marginal proportions of each assessor, and kappa
+row = t.sum(axis=1) / n
+col = t.sum(axis=0) / n
+p_e = row["yes"] * col["yes"] + row["no"] * col["no"]
+print("Observed agreement:", round(p_o, 3), "; expected by chance:", round(p_e, 3), "; kappa:", round((p_o - p_e) / (1 - p_e), 2))
+
+# 3. The validity of assessor A against the known infection status: sensitivity and specificity
+v = pd.crosstab(df["ssi_assessor_a"], df["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+print("Sensitivity of assessor A:", round(v.loc["yes", "yes"] / v["yes"].sum(), 3), "; specificity:", round(v.loc["no", "no"] / v["no"].sum(), 3))
 '''
 
-PAF = '''# 1. The population attributable fraction by the direct comparison and by the formula with the exposure prevalence
-population_risk = 192 / 2400
-exposure_prevalence = 600 / 2400
-paf_direct = (population_risk - p0) / population_risk
-paf_formula = exposure_prevalence * (rr - 1) / (1 + exposure_prevalence * (rr - 1))
-print("Population attributable fraction, direct:", round(100 * paf_direct, 1), "%; by the formula:", round(100 * paf_formula, 1), "%")
+BA = '''# 1. Paired glucose readings: the meter and the laboratory
+g = pd.read_csv("data/glucose_pairs.csv")
+diff = g["glucose_meter"] - g["glucose_lab"]
+print("Correlation between the laboratory and the meter:", round(g["glucose_lab"].corr(g["glucose_meter"]), 2))
+
+# 2. Bland-Altman: the mean difference and the limits of agreement (mean plus or minus 1.96 standard deviations)
+print("Mean difference:", round(diff.mean(), 1), "; standard deviation:", round(diff.std(), 1), "; limits:", round(diff.mean() - 1.96 * diff.std(), 1), "to", round(diff.mean() + 1.96 * diff.std(), 1))
 '''
 
-STRATA = '''# 1. Smoking and infection within each surgery class: the four cells and the risk ratio of the class
-for surgery_class, part in df.groupby("surgery_class", sort=True):
-    class_table = pd.crosstab(part["smoker"], part["ssi_30d"])
-    class_table = class_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
-    a = int(class_table.at["yes", "yes"])
-    b = int(class_table.at["yes", "no"])
-    c = int(class_table.at["no", "yes"])
-    d = int(class_table.at["no", "no"])
-    stratum_rr = (a / (a + b)) / (c / (c + d))
-    print("Class", surgery_class + ": cells", a, b, c, d, "; risk ratio", round(stratum_rr, 2))
+EX3 = '''# 1. Across hospitals: the correlation between the diabetes share and the infection share
+flags = pd.DataFrame({"hospital": df["hospital"], "diabetes": df["diabetes"] == "yes", "infection": df["ssi_30d"] == "yes"})
+by_h = flags.groupby("hospital").mean()
+print("Correlation across hospitals:", round(by_h["diabetes"].corr(by_h["infection"]), 2))
+
+# 2. Within patients: the risk ratio of diabetes for infection
+t = pd.crosstab(df["diabetes"], df["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+print("Risk ratio of diabetes:", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
 '''
 
-SIMPSON = '''# 1. Two hospitals: crude mortality and mortality with a common case mix (half severe, half mild)
-for name, severe_n, severe_deaths, mild_n, mild_deaths in [
-    ("A", 200, 40, 800, 16),
-    ("B", 800, 120, 200, 2),
-]:
-    crude = (severe_deaths + mild_deaths) / (severe_n + mild_n)
-    common_mix = 0.5 * severe_deaths / severe_n + 0.5 * mild_deaths / mild_n
-    print("Hospital", name + ": crude mortality", round(100 * crude, 1), "%; with a common case mix", round(100 * common_mix, 1), "%")
+EX4 = '''# 1. The risk ratio of the bundle within each hospital of the cohort
+for h in sorted(cohort["hospital"].unique()):
+    sub = cohort[cohort["hospital"] == h]
+    t = pd.crosstab(sub["bundle"], sub["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+    print("Hospital", h + ": risk ratio", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
 '''
 
-CC = '''# 1. All the cases of infection and four controls per case drawn at random from the patients without infection (seed 7)
-cases = df.loc[df["ssi_30d"] == "yes"]
-noncases = df.loc[df["ssi_30d"] == "no"]
-controls = noncases.sample(n=4 * len(cases), random_state=7)
-case_control = pd.concat([cases, controls], ignore_index=True)
+EX5 = '''# 1. Trace half of the patients lost to follow-up (seed 8) and add them to the complete records
+lost = cohort[cohort["followup_complete"] == "no"]
+traced = lost.sample(frac=0.5, random_state=8)
+known = pd.concat([cohort[cohort["followup_complete"] == "yes"], traced])
 
-# 2. The table of diabetes and case status in the case-control sample
-cc_table = pd.crosstab(case_control["diabetes"], case_control["ssi_30d"])
-cc_table = cc_table.reindex(index=["yes", "no"], columns=["yes", "no"], fill_value=0)
-a = int(cc_table.at["yes", "yes"])
-b = int(cc_table.at["yes", "no"])
-c = int(cc_table.at["no", "yes"])
-d = int(cc_table.at["no", "no"])
-print("Cells a, b, c, d:", a, b, c, d)
-
-# 3. The odds ratio, and the row fractions (which are not population risks)
-print("Odds ratio:", round(a * d / (b * c), 3))
-print("Row fractions with diabetes and without:", round(a / (a + b), 3), round(c / (c + d), 3))
+# 2. The risk ratio of the bundle among the known records
+t = pd.crosstab(known["bundle"], known["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+print("Known records:", len(known), "; risk ratio:", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
 '''
 
-EX3 = '''# 1. Infection risk by sex, in %: men and women
-sex_table = pd.crosstab(df["sex"], df["ssi_30d"])
-sex_table = sex_table.reindex(index=["M", "F"], columns=["yes", "no"])
-sex_risks = sex_table["yes"] / sex_table.sum(axis=1)
-print("Risk in men and in women (%):", (100 * sex_risks).round(2).tolist())
-
-# 2. The risk difference between men and women, in percentage points
-print("Risk difference, men minus women:", round(100 * (sex_risks["M"] - sex_risks["F"]), 3), "percentage points")
+EX7 = '''# 1. Recode the blank registry field as "no" and then as "yes", and compare the risk ratios of the bundle
+registry = cohort.copy()
+for value in ["no", "yes"]:
+    registry["b"] = registry["bundle_recorded"].replace("", value)
+    t = pd.crosstab(registry["b"], registry["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
+    print("Blanks recoded as", value + ": risk ratio", round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2))
 '''
 
-EX7 = '''# 1. First readmissions and follow-up days with and without the bundle
-bundle_rates = {}
-for group in ["yes", "no"]:
-    part = df.loc[df["bundle"] == group]
-    events = int(part["readmitted_90d"].eq("yes").sum())
-    days = int(part["followup_days"].sum())
-    bundle_rates[group] = events / days
-    print("Bundle", group + ":", events, "readmissions in", days, "patient-days")
-
-# 2. The rate ratio of the bundle
-print("Rate ratio of the bundle:", round(bundle_rates["yes"] / bundle_rates["no"], 3))
-'''
-
-EX12 = '''# 1. The risk ratio of diabetes within each surgery class
-for surgery_class, part in df.groupby("surgery_class", sort=True):
-    tab = pd.crosstab(part["diabetes"], part["ssi_30d"])
-    risks = tab["yes"] / tab.sum(axis=1)
-    print("Class", surgery_class + ": risk ratio of diabetes", round(risks["yes"] / risks["no"], 3))
-
-# 2. The percentage of clean operations among patients with and without diabetes
-for group in ["yes", "no"]:
-    part = df.loc[df["diabetes"] == group]
-    print("Diabetes", group + ": clean operations", round(100 * part["surgery_class"].eq("clean").mean(), 1), "%")
-'''
-
-EX14 = '''# 1. All the cases and two controls per case, drawn at random from the patients without infection (seed 7)
-cases = df.loc[df["ssi_30d"] == "yes"]
-noncases = df.loc[df["ssi_30d"] == "no"]
-controls = noncases.sample(n=2 * len(cases), random_state=7)
-selected = pd.concat([cases, controls], ignore_index=True)
-
-# 2. The table of diabetes and case status
-tab = pd.crosstab(selected["diabetes"], selected["ssi_30d"])
-a = int(tab.at["yes", "yes"])
-b = int(tab.at["yes", "no"])
-c = int(tab.at["no", "yes"])
-d = int(tab.at["no", "no"])
-print("Cells a, b, c, d:", a, b, c, d)
-
-# 3. The odds ratio and the row fractions
-print("Odds ratio:", round(a * d / (b * c), 3))
-print("Row fractions with diabetes and without:", round(a / (a + b), 3), round(c / (c + d), 3))
+EX10 = '''# 1. Forty milligrams added to every meter reading: the correlation, the mean difference, and the limits of agreement
+meter = g["glucose_meter"] + 40
+diff = meter - g["glucose_lab"]
+print("Correlation:", round(g["glucose_lab"].corr(meter), 2), "; mean difference:", round(diff.mean(), 1), "; standard deviation:", round(diff.std(), 1), "; limits:", round(diff.mean() - 1.96 * diff.std(), 1), "to", round(diff.mean() + 1.96 * diff.std(), 1))
 '''
 
 
@@ -301,29 +264,22 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("6.2", "The two-by-two table", "A tabela dois por dois", "What fraction of the patients with and without diabetes had an infection?", "Que fração dos pacientes com e sem diabetes teve infecção?")
-    cell(TABLE)
-    sec("6.4", "Risk difference", "Diferença de riscos", "By how much does diabetes raise the risk of infection, in absolute terms?", "Em quanto o diabetes eleva o risco de infecção, em termos absolutos?")
-    cell(RD)
-    sec("6.5", "Risk ratio", "Razão de riscos", "How many times higher is the risk, and what does the bundle do to it?", "Quantas vezes maior é o risco, e o que o pacote faz com ele?")
-    cell(RR)
-    sec("6.6", "Prevalence ratio", "Razão de prevalências", "In a cross-sectional study, how do the prevalences compare?", "Em um estudo transversal, como se comparam as prevalências?")
-    cell(PR)
-    sec("6.7", "Odds ratio", "Razão de chances", "How do the odds compare, and when do they differ from the risks?", "Como se comparam as chances, e quando elas diferem dos riscos?")
-    cell(OR)
-    sec("6.8", "Rate ratio", "Razão de taxas", "How do the readmission rates compare over the follow-up time?", "Como se comparam as taxas de reinternação ao longo do seguimento?")
-    cell(RATE)
-    sec("6.9", "Number needed to treat and number needed to harm", "Número necessário para tratar e número necessário para causar dano", "How many patients must be treated to prevent one infection?", "Quantos pacientes precisam ser tratados para evitar uma infecção?")
-    cell(NNT)
-    sec("6.10", "Attributable fraction among the exposed", "Fração atribuível entre os expostos", "What fraction of the infections among the exposed is attributable to diabetes?", "Que fração das infecções entre os expostos é atribuível ao diabetes?")
-    cell(AF)
-    sec("6.11", "Population attributable fraction", "Fração atribuível populacional", "What fraction of all the infections is attributable to diabetes?", "Que fração de todas as infecções é atribuível ao diabetes?")
-    cell(PAF)
-    sec("6.12", "Stratification and confounding", "Estratificação e confusão", "How does the association of smoking and infection behave within each surgery class?", "Como a associação entre tabagismo e infecção se comporta dentro de cada classe de cirurgia?")
-    cell(STRATA)
-    sec("6.13", "Simpson's paradox", "Paradoxo de Simpson", "Can a crude comparison reverse when the case mix is equalized?", "Uma comparação bruta pode se inverter quando a mistura de casos é igualada?")
-    cell(SIMPSON)
-    sec("6.14", "What a case-control study can estimate", "O que um estudo de caso-controle pode estimar", "What can a case-control study estimate?", "O que um estudo de caso-controle pode estimar?")
+    sec("7.3", "The population we built", "A população que construímos", "How many operations, how many infections, and when did each hospital adopt the bundle?", "Quantas operações, quantas infecções e quando cada hospital adotou o pacote?")
+    cell(LOAD)
+    sec("7.5", "The ecological study", "O estudo ecológico", "Do the hospitals that adopted the bundle have more or fewer infections?", "Os hospitais que adotaram o pacote têm mais ou menos infecções?")
+    cell(ECO)
+    sec("7.6", "The cohort study", "O estudo de coorte", "Among the patients followed from the adoption of the bundle, is it associated with fewer infections?", "Entre os pacientes acompanhados desde a adoção do pacote, ele se associa a menos infecções?")
+    cell(COHORT1)
+    cell(COHORT2)
+    sec("7.7", "The case-control study", "O estudo de caso-controle", "What does a case-control study of the same data give, and what if the controls come from the wrong source?", "O que um estudo de caso-controle dos mesmos dados fornece, e e se os controles vierem da fonte errada?")
     cell(CC)
-    exs = [(3, "", EX3), (7, "", EX7), (12, "", EX12), (14, "", EX14)]
+    sec("7.8", "Real-world data and registries", "Dados do mundo real e registros", "What happens when the blanks of a registry are read as no treatment?", "O que acontece quando os brancos de um registro são lidos como ausência de tratamento?")
+    cell(REG)
+    sec("7.9", "The three families of systematic error", "As três famílias de erro sistemático", "How do selection, information, and confounding change the estimate?", "Como seleção, informação e confusão mudam a estimativa?")
+    cell(BIAS)
+    sec("7.11", "Agreement between raters: percent agreement and kappa", "Concordância entre avaliadores: concordância percentual e kappa", "How well do two assessors agree, and how valid is each?", "Quão bem dois avaliadores concordam, e quão válido é cada um?")
+    cell(KAPPA)
+    sec("7.12", "Agreement between methods: Bland-Altman analysis", "Concordância entre métodos: análise de Bland-Altman", "Do the glucose meter and the laboratory agree?", "O glicosímetro e o laboratório concordam?")
+    cell(BA)
+    exs = [(3, "", EX3), (4, "", EX4), (5, "", EX5), (7, "", EX7), (10, "", EX10)]
     return S, [(k, title, code(block)) for k, title, block in exs]

@@ -1,47 +1,42 @@
-"""Generate the Chapter 13 population: the schoolchildren of one municipality.
+"""Generate the Chapter 14 record: 800 elective surgery patients of the general surgery department of two hospitals.
 
-One row is one enrolled child. Columns: child_id, school (S01 to S48), school_type (private or public),
-dmft (number of decayed, missing, or filled teeth; a count that starts at 0).
-Schools S01-S12 are private and S13-S48 are public; S01 to S03 are the three schools closest to the municipal dental clinic.
-dmft is Poisson with a mean that depends on the school type and on a school effect, times a child effect (gamma), which gives
-many zeros and a long right tail, capped at 20 (a child has 20 primary teeth, so dmft cannot exceed 20), and children of the same school resemble each other (clustering).
-Teaching values, not estimates for a real municipality. Seed 13. Running time: about one second.
+One row is one patient. Columns: patient_id, hospital (A or B), weekday (Mon to Sun, day of admission), asa_class (1 to 4, anesthesia risk class),
+los_days (length of stay in days), readmitted (yes/no, readmitted within 30 days), pain_day1 and pain_day3 (pain score from 0 to 10 on the
+first and the third day after surgery). Teaching values, not estimates for a real department. Seed 14. Running time: about one second.
 """
 from pathlib import Path
 import csv
 import math
 import random
 
-
-def poisson(rng, lam):
-    limit, k, p = math.exp(-lam), 0, 1.0
-    while True:
-        p *= rng.random()
-        if p <= limit:
-            return k
-        k += 1
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+DAY_P = [0.2208, 0.2016, 0.1920, 0.1824, 0.1632, 0.0250, 0.0150]
+ASA_P = [0.25, 0.40, 0.27, 0.08]
+READ_BY_ASA = [0.04, 0.08, 0.13, 0.22]
 
 
 def generate(output_dir=None):
     output_dir = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parent / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
-    rng = random.Random(13)
-    rows, n = [], 0
-    for s in range(1, 49):
-        private = s <= 12
-        size = rng.randint(200, 400)
-        school_effect = rng.gauss(0, 0.20)
-        base = 1.05 if private else 2.25
-        for _ in range(size):
-            n += 1
-            lam = base * math.exp(school_effect) * rng.gammavariate(1.0 / 0.9, 0.9)
-            rows.append({"child_id": f"K{n:05d}", "school": f"S{s:02d}", "school_type": "private" if private else "public",
-                         "dmft": min(poisson(rng, lam), 20)})
-    with open(output_dir / "schoolchildren.csv", "w", newline="") as f:
+    rng = random.Random(14)
+    rows = []
+    for i in range(1, 801):
+        hospital = "A" if rng.random() < 0.6 else "B"
+        weekday = rng.choices(DAYS, DAY_P)[0]
+        asa = rng.choices([1, 2, 3, 4], ASA_P)[0]
+        los = rng.gammavariate(6.25, 0.79) if hospital == "A" else rng.gammavariate(3.3, 1.7)
+        los = max(1, round(los))
+        p = READ_BY_ASA[asa - 1] * (1.35 if hospital == "B" else 1.0)
+        readmitted = "yes" if rng.random() < p else "no"
+        p1 = min(10, max(0, round(rng.gauss(5.4, 1.6))))
+        p3 = min(10, max(0, round(p1 - 0.6 + rng.gauss(0, 1.4))))
+        rows.append({"patient_id": f"P{i:04d}", "hospital": hospital, "weekday": weekday, "asa_class": asa, "los_days": los,
+                     "readmitted": readmitted, "pain_day1": p1, "pain_day3": p3})
+    with open(output_dir / "surgery.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    print(len(rows), "children written")
+    print(len(rows), "patients written")
 
 
 if __name__ == "__main__":

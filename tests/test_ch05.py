@@ -1,39 +1,38 @@
-"""Check the key numbers quoted in the Chapter 4 text against the data. Run: python tests/test_ch05.py"""
+"""Check the key numbers quoted in the Chapter 5 text against the data. Run: python tests/test_ch05.py"""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2_contingency
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "chapters/ch05/data"
-cohort = pd.read_csv(D / "diabetes_cohort.csv", parse_dates=["entered", "exited"])
-m = pd.read_csv(D / "mortality.csv")
-cases = pd.read_csv(D / "surveillance.csv")
-py = (cohort["exited"] - cohort["entered"]).dt.days.sum() / 365.25
-rate_a, rate_b = m["deaths_a"] / m["population_a"], m["deaths_b"] / m["population_b"]
-std = m["population_a"] + m["population_b"]
+df = pd.read_csv(ROOT / "chapters/ch05/data/triage_month.csv")
+observed = pd.crosstab(df["arrival_route"], df["admitted"])
+chi2 = chi2_contingency(observed, correction=False)[0]
+chi2_levels = chi2_contingency(pd.crosstab(df["triage_level"], df["admitted"]), correction=False)[0]
 checks = {
-    "cohort": ((len(cohort), int(cohort["diagnosed"].sum()), round(py, 1)), (1200, 31, 1135.8)),
-    "incidence": ((round(100 * 31 / 1200, 2), round(1000 * 31 / py, 1)), (2.58, 27.3)),
-    "cases": ((len(cases), int(cases["hospitalized"].sum()), int(cases["died"].sum())), (1000, 93, 3)),
-    "deaths": ((int(m["deaths_a"].sum()), int(m["deaths_b"].sum())), (1512, 1859)),
-    "crude": ((round(1000 * m["deaths_a"].sum() / m["population_a"].sum(), 2), round(1000 * m["deaths_b"].sum() / m["population_b"].sum(), 2)), (7.56, 12.39)),
-    "standardized": ((round(1000 * (rate_a * std).sum() / std.sum(), 2), round(1000 * (rate_b * std).sum() / std.sum(), 2)), (10.39, 9.40)),
-    "smr": (round(m["deaths_b"].sum() / (rate_a * m["population_b"]).sum(), 3), 0.875),
-    "districts": ((int((cases["district"] == "north").sum()), int((cases["district"] == "south").sum())), (552, 448)),
+    "rows": (len(df), 1263),
+    "route by admission": (observed.to_numpy().tolist(), [[722, 199], [152, 81], [74, 35]]),
+    "chi-square": ((round(chi2, 2), round((chi2 / len(df)) ** 0.5, 3), round(chi2_levels, 1), round((chi2_levels / len(df)) ** 0.5, 3)), (20.47, 0.127, 388.2, 0.554)),
+    "heart rate temperature": ((round(df["heart_rate"].cov(df["temp_c"]), 2), round(df["heart_rate"].corr(df["temp_c"]), 3)), (6.25, 0.427)),
+    "first eight": ((round(df.head(8)["heart_rate"].cov(df.head(8)["temp_c"]), 2), round(df.head(8)["heart_rate"].corr(df.head(8)["temp_c"]), 2)), (4.61, 0.18)),
+    "age by admission": ((round(df.groupby("admitted")["age_years"].mean()["no"], 1), round(df.groupby("admitted")["age_years"].mean()["yes"], 1)), (51.7, 55.2)),
 }
 
 
 def same(a, b):
-    return bool(np.allclose(np.array(a, dtype=float), np.array(b, dtype=float)))
+    try:
+        return bool(np.allclose(np.array(a, dtype=float), np.array(b, dtype=float)))
+    except (TypeError, ValueError):
+        return a == b
 
 
 bad = {k: v for k, v in checks.items() if not same(v[0], v[1])}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["1200", "31", "1135.8", "2.58", "27.3", "104.0", "31.9", "25.0", "23.3", "7.56", "12.39", "10.39", "9.4", "1859", "2124", "0.875", "84.0", "7.5", "40.9", "501.8", "497.8", "3.9", "2.4", "7.16"]
-for name in ("ch05_measures_of_frequency_en.ipynb", "ch05_medidas_de_frequencia_pt.ipynb"):
+expected = ["1263", "722", "199", "921", "948", "315", "78.4", "21.6", "34.8", "32.1", "691.3", "20.47", "0.127", "388.2", "0.554", "0.871", "0.11867", "97.4", "2.6", "51.7", "55.2", "84.0", "93.0", "102.0", "87.5", "97.0", "107.5", "123, 76, 0, 1", "4.61", "6.25", "0.18", "0.427", "-0.47", "-0.25", "-0.27", "16.7", "33.1", "22.0", "0.132", "37.25", "37.47", "0.82", "-0.22", "-0.14", "11.25", "0.444", "0.5, 12.1, 42.3, 83.8"]
+for name in ("ch05_describing_two_variables_en.ipynb", "ch05_descrevendo_duas_variaveis_pt.ipynb"):
     path = ROOT / "chapters/ch05" / name
     if not path.exists():
         continue

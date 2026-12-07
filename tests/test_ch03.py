@@ -1,38 +1,39 @@
-"""Check the key numbers quoted in the Chapter 2 text against the data. Run: python tests/test_ch03.py"""
+"""Check the key numbers quoted in the Chapter 3 text against the data. Run: python tests/test_ch03.py"""
 from pathlib import Path
-import csv
 import json
-from datetime import datetime
+import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-with open(ROOT / "chapters/ch03/data/triage.csv", newline="") as stream:
-    visits = list(csv.DictReader(stream))
-
-
-def count(name, value):
-    return sum(1 for r in visits if r[name] == value)
-
-
-waits = [(datetime.fromisoformat(r["seen_at"]) - datetime.fromisoformat(r["arrived_at"])).total_seconds() / 60 for r in visits if r["seen_at"]]
-temps = [float(r["temp_c"]) for r in visits if r["temp_c"]]
+df = pd.read_csv(ROOT / "chapters/ch03/data/cohort.csv")
+los = df["los_days"]
+q1, q3 = los.quantile(0.25), los.quantile(0.75)
 checks = {
-    "rows": (len(visits), 200), "fields": (len(visits[0]), 12),
-    "route": ((count("arrival_route", "1"), count("arrival_route", "2"), count("arrival_route", "3")), (155, 32, 13)),
-    "levels": (tuple(count("triage_level", str(k)) for k in range(1, 6)), (5, 23, 85, 72, 15)),
-    "pain": (tuple(count("pain", p) for p in ("none", "mild", "moderate", "severe")), (38, 80, 51, 31)),
-    "sex admitted": ((count("sex", "F"), count("sex", "M"), count("admitted", "yes")), (102, 98, 54)),
-    "route average": ((sum(int(r["arrival_route"]) for r in visits) / 200, sum({"1": 3, "2": 1, "3": 2}[r["arrival_route"]] for r in visits) / 200), (1.29, 2.615)),
-    "level average": ((sum(int(r["triage_level"]) for r in visits) / 200, sum({"1": 1, "2": 2, "3": 4, "4": 8, "5": 16}[r["triage_level"]] for r in visits) / 200), (3.345, 6.035)),
-    "waits": ((len(waits), sum(1 for r in visits if not r["seen_at"])), (197, 3)),
-    "fever": ((len(temps), sum(1 for t in temps if t >= 38.0)), (196, 44)),
-    "frequent": (sum(1 for r in visits if int(r["prior_visits"]) >= 3), 29),
+    "shape": (df.shape, (300, 11)),
+    "severity": (df["severity"].value_counts().reindex(["low", "moderate", "high"]).tolist(), [97, 129, 74]),
+    "ward": (df["ward"].value_counts().tolist(), [136, 88, 49, 27]),
+    "mean median": ((round(los.mean(), 2), los.median(), los.min(), los.max()), (7.75, 6.0, 1, 62)),
+    "sd": (round(los.std(), 2), 7.40),
+    "quartiles": ((q1, q3, q3 + 1.5 * (q3 - q1), int((los > q3 + 1.5 * (q3 - q1)).sum())), (3.0, 9.25, 18.625, 23)),
+    "skew kurt": ((round(los.skew(), 2), round(los.kurt(), 2)), (3.16, 14.23)),
+    "typo": (round(los.replace(62, 620).mean(), 2), 9.61),
+    "age": ((round(df["age_years"].mean(), 1), round(df["age_years"].std(), 1)), (68.5, 13.8)),
+    "sex": ((df["sex"] == "M").sum(), 166),
+    "crp": ((round(df["crp_mg_l"].mean(), 1), df["crp_mg_l"].max(), round(df["crp_mg_l"].skew(), 2)), (108.7, 982, 3.34)),
 }
-bad = {k: v for k, v in checks.items() if v[0] != v[1]}
+def same(a, b):
+    try:
+        return bool(np.allclose(np.array(a, dtype=float), np.array(b, dtype=float)))
+    except (TypeError, ValueError):
+        return a == b
+
+
+bad = {k: v for k, v in checks.items() if not same(v[0], v[1])}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["200", "12", "1.29", "2.615", "3.345", "6.035", "87.0", "25.0", "V0025", "V0050", "V0093", "37.6", "38.2", "40.0", "155", "32", "13", "102", "98", "54", "146", "44", "152", "5", "23", "85", "72", "15", "38", "80", "51", "31", "1.054", "1.037", "1.006", "98.6", "100.4", "102.2", "310.15", "311.15", "312.15", "430", "28", "14.0", "16.0", "27.0", "196", "22.4", "82", "41.0", "29", "14.5"]
-for name in ("ch03_variables_scales_en.ipynb", "ch03_variaveis_escalas_pt.ipynb"):
+expected = ["136", "49", "7.46", "7.98", "6.97", "11.37", "300", "11", "97", "129", "74", "32.33", "43.0", "24.67", "75.33", "8, 16, 53, 77, 79, 50, 17", "37.8", "61.0", "78.0", "89.0", "96.3", "148, 93, 32, 10, 5, 5", "5.8", "7.75", "8.44", "5.5", "9.61", "196", "39, 40, 32, 16, 7, 14, 8, 19, 13, 29, 33, 50", "24.0", "medicine", "133", "126.0", "7.75", "11.0", "9.25", "14.0", "6.25", "-6.375", "18.625", "28.0", "3.16", "-1.42", "-0.06", "14.23", "2.54", "-0.24", "68.5", "13.8", "126.1", "18.8", "95.2", "3.5", "108.7", "112.0", "982.0", "44.7", "55.3", "3.34", "268.875", "197", "74.1", "67.0", "183.5", "147.8", "45.3", "29.3", "16.3", "9.0"]
+for name in ("ch03_describing_one_variable_en.ipynb", "ch03_descrevendo_uma_variavel_pt.ipynb"):
     path = ROOT / "chapters/ch03" / name
     if not path.exists():
         continue

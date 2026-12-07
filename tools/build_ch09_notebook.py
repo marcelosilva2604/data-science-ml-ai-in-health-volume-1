@@ -1,4 +1,4 @@
-"""Build the Chapter 8 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 9 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -9,36 +9,36 @@ import sys
 import nbformat as nbf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_cells import cells as all_cells
 from ch09_solutions import SOL
+from ch09_cells import cells as all_cells
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "chapters" / "ch09"
-FILES = {"en": "ch09_diagnostic_tests_en.ipynb", "pt": "ch09_testes_diagnosticos_pt.ipynb"}
+FILES = {"en": "ch09_experimental_designs_en.ipynb", "pt": "ch09_delineamentos_experimentais_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 8 · Evaluating Diagnostic Tests and Screening: companion notebook
+ "en": """# Chapter 9 · Experimental and Quasi-Experimental Designs in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
-> **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
+> **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only; they have no correlation with the real world.
 
-**Part A** follows the chapter's case, the evaluation of a rapid test and of a wound biomarker for surgical-site infection, through the quality directorate's questions; only the sections with a calculation appear (8.3 to 8.7). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 12; statements are in the book) and, for the exercises whose solution needs a calculation (3, 4, 7, 8, 9, 11, and 12), its code and result. The code is Python 3 with pandas, statsmodels, scikit-learn, and scipy. Run the cells in order.
+**Part A** follows the chapter's case, the record of a hypertension service with ten outpatient clinics, through the director's seven questions. **Part B** gives the written solution of every chapter exercise (statements are in the book) and, for the exercises whose solution needs a calculation, its code and result. Run the cells in order.
 
 ## Part A. The case
 
-**Data.** `data/accuracy_cohort.csv`: 1,200 consecutive 30-day follow-up visits, with the wound biomarker (`marker_ng_ml`), the rapid test (`rapid_test`), the true infection (`ssi`, the reference standard), and other fields. `data/two_gate.csv`: 100 deep infections and 100 healthy volunteers. `data/screening_cohort.csv`: 10,000 women followed for 20 years, with the times of preclinical onset, clinical diagnosis, and death. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 8 · Avaliação de testes diagnósticos e rastreamento: caderno complementar
+**Data.** `data/clinic_patients.csv`: 6,744 rows, one per adult starting treatment over 24 months, and ten columns: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w`. Each cell carries the number of the book's section (9.1, 9.2, ...), so you can follow the chapter and the notebook side by side.""",
+ "pt": """# Capítulo 9 · Delineamentos experimentais e quase-experimentais em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
-> **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
+> **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática; não possuem correlação com o mundo real.
 
-A **Parte A** percorre o caso do capítulo, a avaliação de um teste rápido e de um biomarcador de ferida para infecção de sítio cirúrgico, pelas perguntas da diretoria de qualidade; aparecem só as seções com cálculo (8.3 a 8.7). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 12; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 4, 7, 8, 9, 11 e 12), o código e o resultado. O código é Python 3 com pandas, statsmodels, scikit-learn e scipy. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, o registro de um serviço de hipertensão com dez ambulatórios, pelas sete perguntas do diretor. A **Parte B** traz a solução escrita de cada exercício do capítulo (os enunciados estão no livro) e, nos exercícios cuja solução exige cálculo, o código e o resultado. Execute as células em ordem. As saídas do código usam ponto decimal.
 
 ## Parte A. O caso
 
-**Dados.** `data/accuracy_cohort.csv`: 1.200 visitas consecutivas de seguimento em 30 dias, com o biomarcador da ferida (`marker_ng_ml`), o teste rápido (`rapid_test`), a infecção verdadeira (`ssi`, o padrão de referência) e outros campos. `data/two_gate.csv`: 100 infecções profundas e 100 voluntários saudáveis. `data/screening_cohort.csv`: 10.000 mulheres acompanhadas por 20 anos, com os momentos do início pré-clínico, do diagnóstico clínico e da morte. Cada célula traz o número da seção do livro a que pertence."""}
-FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 8). Teaching values only; nothing here is an estimate for a real service.*",
-        "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 8). Valores apenas didáticos; nada aqui é estimativa para um serviço real.*"}
+**Dados.** `data/clinic_patients.csv`: 6.744 linhas, uma por adulto que iniciou o tratamento ao longo de 24 meses, e dez colunas: `patient_id`, `clinic`, `month`, `period`, `clinic_start_month`, `diabetes`, `baseline_sbp`, `allocated`, `received`, `uncontrolled_12w` (sim/não escritos `yes`/`no`). Cada célula leva o número da seção do livro (9.1, 9.2, ...), para você acompanhar o capítulo e o caderno lado a lado."""}
+FOOT = {"en": "---\n*Synthetic data (seed 33, `generate_data.py`). Teaching values only; nothing here is a clinical recommendation or an estimate for a real service.*",
+        "pt": "---\n*Dados sintéticos (semente 33, `generate_data.py`). Valores apenas didáticos; nada aqui é recomendação clínica nem estimativa para um serviço real.*"}
 
 
 def build(lang):
@@ -53,10 +53,7 @@ def build(lang):
     code_of = {k: block for k, title, block in exs}
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
-        if title.lower().startswith(("technical note", "nota técnica")):
-            md(f"### 8.15 {title}")
-        else:
-            md(f"### 8.15 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+        md(f"### 9.10 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

@@ -1,4 +1,4 @@
-"""Build the Chapter 5 companion notebook (one language per repository, see tools/LANG).
+"""Build the Chapter 6 companion notebook (one language per repository, see tools/LANG).
 
 Companion, not the book: code and numeric results only. The explanations live in the book. One code cell per book
 section that has a calculation (headed by the book's own number and title), then one cell per exercise that needs code.
@@ -14,31 +14,31 @@ from ch06_solutions import SOL
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "chapters" / "ch06"
-FILES = {"en": "ch06_describing_two_variables_en.ipynb", "pt": "ch06_descrevendo_duas_variaveis_pt.ipynb"}
+FILES = {"en": "ch06_association_and_impact_en.ipynb", "pt": "ch06_associacao_e_impacto_pt.ipynb"}
 
 HEAD = {
- "en": """# Chapter 5 · Describing Two Variables: companion notebook
+ "en": """# Chapter 6 · Measures of Association and Impact in Health: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 1*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**, and the values are for teaching purposes only.
 
-**Part A** follows the chapter's case, one month of the triage log of an emergency department, through the director's questions; only the sections with a calculation appear (5.2, 5.3, and 5.5 to 5.11). The book draws the figures; the notebook prints the same numbers. **Part B** gives the written solution of every chapter exercise (1 to 14, and the technical note on the coordinates of the perceptual maps; statements are in the book) and, for the exercises whose solution needs a calculation (2, 4, 7, 9, 11, 13, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
+**Part A** follows the chapter's case, a register of 2,400 elective-surgery patients behind the draft of an abstract, through the research fellow's questions; only the sections with a calculation appear (6.2 and 6.4 to 6.14). **Part B** gives the written solution of every chapter exercise (1 to 16; statements are in the book) and, for the exercises whose solution needs a calculation (3, 7, 12, and 14), its code and result. The code is Python 3 with pandas. Run the cells in order.
 
 ## Part A. The case
 
-**Data.** `data/triage_month.csv`: 1,263 rows, one per emergency visit in March 2026, and 13 columns: `visit_id`, `date`, `arrived_at`, `seen_at`, `arrival_route` (1 walk-in, 2 ambulance, 3 transfer), `sex`, `age_years`, `triage_level` (1 most urgent to 5 least urgent), `pain`, `temp_c`, `heart_rate`, `prior_visits`, and `admitted`. Each cell carries the number of the book section it belongs to.""",
- "pt": """# Capítulo 5 · Descrevendo duas variáveis: caderno complementar
+**Data.** `data/surgery_cohort.csv`: 2,400 rows, one per patient, and 11 columns: `patient_id`, `age_years`, `sex`, `diabetes`, `smoker`, `surgery_class` (clean or contaminated), `bundle` (preoperative decolonization bundle), `ssi_30d` (surgical-site infection within 30 days), `complication_30d`, `followup_days`, and `readmitted_90d`. Each cell carries the number of the book section it belongs to.""",
+ "pt": """# Capítulo 6 · Medidas de associação e impacto em saúde: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 1*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos** e os valores têm apenas finalidade didática.
 
-A **Parte A** percorre o caso do capítulo, um mês do registro de triagem de um pronto-socorro, pelas perguntas da diretoria; aparecem só as seções com cálculo (5.2, 5.3 e 5.5 a 5.11). O livro desenha as figuras; o caderno imprime os mesmos números. A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 14, e a nota técnica sobre as coordenadas dos mapas perceptuais; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (2, 4, 7, 9, 11, 13 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
+A **Parte A** percorre o caso do capítulo, um registro de 2.400 pacientes de cirurgia eletiva por trás do rascunho de um resumo, pelas perguntas do pesquisador; aparecem só as seções com cálculo (6.2 e 6.4 a 6.14). A **Parte B** traz a resolução escrita de todos os exercícios do capítulo (1 a 16; os enunciados estão no livro) e, nos exercícios cuja resolução precisa de cálculo (3, 7, 12 e 14), o código e o resultado. O código é Python 3 com pandas. Execute as células em ordem.
 
 ## Parte A. O caso
 
-**Dados.** `data/triage_month.csv`: 1.263 linhas, uma por atendimento de emergência em março de 2026, e 13 colunas: `visit_id`, `date`, `arrived_at`, `seen_at`, `arrival_route` (1 demanda espontânea, 2 ambulância, 3 transferência), `sex`, `age_years`, `triage_level` (1 mais urgente a 5 menos urgente), `pain`, `temp_c`, `heart_rate`, `prior_visits` e `admitted`. Cada célula traz o número da seção do livro a que pertence."""}
-FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 60). Teaching values only; nothing here is an estimate for a real department.*",
-        "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 60). Valores apenas didáticos; nada aqui é estimativa para um departamento real.*"}
+**Dados.** `data/surgery_cohort.csv`: 2.400 linhas, uma por paciente, e 11 colunas: `patient_id`, `age_years`, `sex`, `diabetes`, `smoker`, `surgery_class` (limpa ou contaminada), `bundle` (pacote de descolonização pré-operatório), `ssi_30d` (infecção de sítio cirúrgico em 30 dias), `complication_30d`, `followup_days` e `readmitted_90d`. Cada célula traz o número da seção do livro a que pertence."""}
+FOOT = {"en": "---\n*Synthetic data (`generate_data.py`, seed 7). Teaching values only; nothing here is an estimate for a real hospital.*",
+        "pt": "---\n*Dados sintéticos (`generate_data.py`, semente 7). Valores apenas didáticos; nada aqui é estimativa para um hospital real.*"}
 
 
 def build(lang):
@@ -54,9 +54,9 @@ def build(lang):
     for k in sorted(SOL[lang]):
         title, text = SOL[lang][k]
         if title.lower().startswith(("technical note", "nota técnica")):
-            md(f"### 5.14 {title}")
+            md(f"### 6.17 {title}")
         else:
-            md(f"### 5.14 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
+            md(f"### 6.17 {'Exercise' if lang == 'en' else 'Exercício'} {k}. {title}")
         md(text)
         if k in code_of:
             code(code_of[k])

@@ -1,83 +1,64 @@
-"""All code cells of the Chapter 1 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
-sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. Chapter 1 is the first
-contact with Python, so only the standard library is used (csv, random, statistics, datetime).
-The cells are written once in English; the Portuguese cell is the same code with the comments and printed text translated
-through the TR table (exact substrings, longest first)."""
+"""All code cells of the Chapter 2 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain
+sentences. Beginner-friendly Python in the style of Chapters 9 to 16: print with commas, round(), no f-strings, no helper functions. Only the standard
+library is used (csv, datetime). The cells are written once in English; the Portuguese cell is the same code with the comments and printed text
+translated through the TR table (exact substrings, longest first)."""
 
 TR = [
- ("# 1. Read the register: one row is one discharge episode", "# 1. Ler a base: cada linha é um episódio de alta"),
- ("# 2. Count rows and columns", "# 2. Contar linhas e colunas"),
- ("The register has", "A base tem"),
- ("rows (one per discharge episode) and", "linhas (uma por episódio de alta) e"),
- ("columns.", "colunas."),
- ("# 3. The first five rows", "# 3. As cinco primeiras linhas"),
- ("# 1. The audit's rule: delayed means MORE than 2 hours between the formalized discharge and the departure", "# 1. A regra da auditoria: atrasado significa MAIS de 2 horas entre a alta formalizada e a saída"),
- ("# 2. For each episode, compute the wait in hours and mark the delay (a missing time leaves the wait unknown, never zero)", "# 2. Para cada episódio, calcular a espera em horas e marcar o atraso (um horário faltante deixa a espera desconhecida, nunca zero)"),
- ("Check the times of episode", "Conferir os horários do episódio"),
- ("# 3. Draw the audit sample: 120 episodes at random, without replacement (seed 11, so the draw can be repeated)", "# 3. Sortear a amostra da auditoria: 120 episódios ao acaso, sem reposição (semente 11, para o sorteio poder ser repetido)"),
- ("# 4. The waits of the sample (an unknown wait is left out)", "# 4. As esperas da amostra (uma espera desconhecida fica de fora)"),
- ("Episodes reviewed:", "Episódios revisados:"),
- ("Episodes with unknown wait:", "Episódios com espera desconhecida:"),
- ("# 5. Delayed: wait of MORE than 2 hours", "# 5. Atrasados: espera de MAIS de 2 horas"),
- ("Delayed (more than 2 hours):", "Atrasados (mais de 2 horas):"),
+ ("# 1. Read the log: every cell arrives as text, the age included", "# 1. Ler o registro: toda célula chega como texto, inclusive a idade"),
+ ("The log has", "O arquivo tem"),
+ ("records (one per visit) and", "registros (um por atendimento) e"),
+ ("fields.", "campos."),
+ ("Type of age_years as read:", "Tipo de age_years ao ler:"),
+ ("# 2. The identifier distinguishes the records and finds any of them; it measures nothing", "# 2. O identificador distingue os registros e encontra qualquer um deles; ele não mede nada"),
+ ("Distinct visit_id:", "visit_id distintos:"),
+ ("# 3. The report's average: what the system did with the arrival route codes (two numberings of the same categories)", "# 3. A média do relatório: o que o sistema fez com os códigos da via de chegada (duas numerações das mesmas categorias)"),
+ ("Average route with the numbering", "Média da via com a numeração"),
+ ("# 4. The same for triage level, which is ordinal: the order is kept, the spacing changes", "# 4. O mesmo para o nível de triagem, que é ordinal: a ordem é mantida, o espaçamento muda"),
+ ("Average level with the spacing", "Média do nível com o espaçamento"),
+ ("# 5. Derived variables: time to be seen (minutes) and fever; a visit with no time seen left before being seen", "# 5. Variáveis derivadas: tempo até ser atendido (minutos) e febre; um atendimento sem horário de atendimento é de quem saiu antes de ser atendido"),
+ ("Time to be seen, V0001:", "Tempo até ser atendido, V0001:"),
+ ("\"minutes; V0002:\"", "\"minutos; V0002:\""),
+ ("\"minutes\")", "\"minutos\")"),
+ ("Left before being seen:", "Saíram antes de ser atendidos:"),
+ ("\"visits\"", "\"atendimentos\""),
+ ("\"Visit\"", "\"Atendimento\""),
+ ("\"- temperature\"", "\"- temperatura\""),
+ ("\"- fever:\"", "\"- febre:\""),
+ ("# 6. The scale of each variable decides the summary: counts for categories", "# 6. A escala de cada variável decide o resumo: contagens para categorias"),
+ ("# The counts of the nominal and ordinal variables, in the order of the scale (missing values are counted apart)", "# As contagens das variáveis nominais e ordinais, na ordem da escala (valores faltantes são contados à parte)"),
+ ("Counts of", "Contagens de"),
+ ("# 7. Interval and ratio: the same three temperatures in three units, and the same two ages in two units", "# 7. Intervalar e razão: as mesmas três temperaturas em três unidades e as mesmas duas idades em duas unidades"),
+ ("- ratio of the last to the first:", "- razão do último para o primeiro:"),
+ ("Age ratio, 80 years against 40 years:", "Razão de idades, 80 anos contra 40 anos:"),
+ ("\"; in months:\"", "\"; em meses:\""),
+ ("# 8. The dictionary's rules, applied to a small file typed by hand", "# 8. As regras do dicionário, aplicadas a um arquivo pequeno digitado à mão"),
+ ("\"missing\"", "\"faltante\""),
+ ("\"identifier\"", "\"identificador\""),
+ ("\"interval\"", "\"intervalar\""),
+ ("\"ratio\"", "\"razão\""),
+ ("not allowed:", "não permitido:"),
+ ("For review:", "Para revisão:"),
+ ("V0004 triage level after validation:", "Nível de triagem de V0004 após a validação:"),
+ ("# 9. The summaries that the next section reports", "# 9. Os resumos que a próxima seção relata"),
+ ("Triage levels 1 and 2:", "Níveis de triagem 1 e 2:"),
+ ("Direct ambulance:", "Ambulância direta:"),
+ ("Admitted:", "Internados:"),
  ("\"of\"", "\"de\""),
- ("\"episodes, which is\"", "\"episódios, ou seja\""),
- ("Median wait (hours):", "Espera mediana (horas):"),
- ("Longest wait (hours):", "Maior espera (horas):"),
- ("# 6. The same waits under the rule 2 hours or more", "# 6. As mesmas esperas pela regra 2 horas ou mais"),
- ("With the rule 2 hours or more:", "Pela regra 2 horas ou mais:"),
- ("\"The\"", "\"Os\""),
- ("\"episodes of difference waited exactly 2 hours.\"", "\"episódios de diferença esperaram exatamente 2 horas.\""),
- ("# 1. Count the delayed episodes in the whole register (possible only because the data are synthetic)", "# 1. Contar os episódios atrasados na base inteira (só é possível porque os dados são sintéticos)"),
- ("Whole register:", "Base inteira:"),
- ("\"delayed of\"", "\"atrasados de\""),
- ("# 2. Draw three samples of 120 episodes, each with a different seed (11, 17, and 42), and count the delayed ones", "# 2. Sortear três amostras de 120 episódios, cada uma com uma semente diferente (11, 17 e 42), e contar os atrasados"),
- ("\"Sample\"", "\"Amostra\""),
- ("\"has\"", "\"tem\""),
- ("# 1. Make a separate copy of the 120 sampled records (the originals stay intact)", "# 1. Fazer uma cópia separada dos 120 registros sorteados (os originais ficam intactos)"),
- ("# 2. In the copy, hide the delay status of the first 12 episodes, as if the formalized discharge time had not been recorded", "# 2. Na cópia, esconder a situação de atraso dos 12 primeiros episódios, como se o horário da alta formalizada não tivesse sido registrado"),
- ("# 3. Count the selected, known, and unknown statuses and the known delays", "# 3. Contar as situações selecionadas, conhecidas e desconhecidas e os atrasos conhecidos"),
- ("Selected episodes:", "Episódios selecionados:"),
- ("Known status:", "Situação conhecida:"),
- ("Unknown status:", "Situação desconhecida:"),
- ("Known delays:", "Atrasos conhecidos:"),
- ("# 4. The proportion delayed among the known statuses", "# 4. A proporção de atrasos entre as situações conhecidas"),
- ("Delayed among the known statuses:", "Atrasados entre as situações conhecidas:"),
- ("# 5. The range for all selected episodes: every unknown status timely (lowest) or every unknown status delayed (highest)", "# 5. A faixa para todos os episódios selecionados: toda situação desconhecida no prazo (mínimo) ou toda situação desconhecida atrasada (máximo)"),
- ("\"Among all\"", "\"Entre os\""),
- ("\"selected episodes:\"", "\"episódios selecionados:\""),
- ("\"% to\"", "\"% a\""),
- ("# 1. For each seed, check that the draw has 120 distinct episodes (a set keeps each value once)", "# 1. Para cada semente, conferir que o sorteio tem 120 episódios distintos (um conjunto guarda cada valor uma vez)"),
- ("\"Seed\"", "\"Semente\""),
- ("\"episodes,\"", "\"episódios,\""),
- ("\"distinct\"", "\"distintos\""),
- ("# 2. The register still has 1,200 episodes, 216 of them delayed", "# 2. A base continua com 1.200 episódios, 216 deles atrasados"),
- ("Register:", "Base:"),
- ("\"episodes, of which\"", "\"episódios, dos quais\""),
- ("\"delayed.\"", "\"atrasados.\""),
- ("# 1. Recreate Sample 1 and make a separate copy", "# 1. Recriar a Amostra 1 e fazer uma cópia separada"),
- ("# 2. Hide the first 12 statuses", "# 2. Esconder as 12 primeiras situações"),
- ("# 3. Count the known statuses and the known delays", "# 3. Contar as situações conhecidas e os atrasos conhecidos"),
- ("Selected:", "Selecionados:"),
- ("\"; known:\"", "\"; conhecidas:\""),
- ("\"; unknown:\"", "\"; desconhecidas:\""),
- ("\"; known delays:\"", "\"; atrasos conhecidos:\""),
- ("# 4. The proportion among the known statuses and the two bounds for all selected episodes", "# 4. A proporção entre as situações conhecidas e os dois limites para todos os episódios selecionados"),
- ("Among the known statuses:", "Entre as situações conhecidas:"),
- ("# 1. The six events of one synthetic bed-vacating episode (from Figure 1.2)", "# 1. Os seis eventos de um episódio sintético de desocupação de leito (da Figura 1.2)"),
- ("\"vacated\"", "\"leito desocupado\""),
- ("\"cleaning requested\"", "\"limpeza solicitada\""),
- ("\"cleaning started\"", "\"limpeza iniciada\""),
- ("\"cleaning finished\"", "\"limpeza concluída\""),
- ("\"bed ready\"", "\"leito pronto\""),
- ("\"next patient in\"", "\"próximo paciente entra\""),
- ("# 2. Minutes between each event and the next, with the longest interval", "# 2. Minutos entre cada evento e o seguinte, com o maior intervalo"),
- ("\" to \" + name_b", "\" até \" + name_b"),
- ("\"to\"", "\"até\""),
- ("\"minutes\"", "\"minutos\""),
- ("Total from bed vacating to the next patient:", "Total da desocupação do leito até a entrada do próximo paciente:"),
- ("Longest interval:", "Maior intervalo:"),
- ("\"(\" + str(longest_minutes) + \" minutes)\"", "\"(\" + str(longest_minutes) + \" minutos)\""),
+ ("\"visits =\"", "\"atendimentos =\""),
+ ("Fever:", "Febre:"),
+ ("\"visits with a recorded temperature =\"", "\"atendimentos com temperatura registrada =\""),
+ ("# 1. Count the pain categories in the order of the scale and the visits of patients with three or more prior visits", "# 1. Contar as categorias de dor na ordem da escala e os atendimentos de pacientes com três ou mais atendimentos anteriores"),
+ ("Pain counts:", "Contagens de dor:"),
+ ("# 2. The two proportions", "# 2. As duas proporções"),
+ ("At least moderate pain:", "Dor pelo menos moderada:"),
+ ("Three or more visits in the preceding 12 months:", "Três ou mais atendimentos nos 12 meses anteriores:"),
+ ("# 1. The rule for heart rate: limits that trigger review (plausibility limits, not the boundaries of possible heart rates)", "# 1. A regra para a frequência cardíaca: limites que acionam revisão (limites de plausibilidade, não as fronteiras das frequências possíveis)"),
+ ("\"convert\"", "\"converter\""),
+ ("\"low\"", "\"minimo\""),
+ ("\"high\"", "\"maximo\""),
+ ("# 2. Apply it to the 200 records", "# 2. Aplicá-la aos 200 registros"),
+ ("Missing heart rates:", "Frequências cardíacas faltantes:"),
+ ("Heart rates not allowed:", "Frequências cardíacas não permitidas:"),
 ]
 
 
@@ -87,188 +68,210 @@ def tr(code):
     return code
 
 
-LOAD = '''# 1. Read the register: one row is one discharge episode
+LOAD = '''# 1. Read the log: every cell arrives as text, the age included
 import csv
-import random
-import statistics
 from datetime import datetime
 
-with open("data/register.csv", newline="") as stream:
-    population = list(csv.DictReader(stream))
+with open("data/triage.csv", newline="") as stream:
+    visits = list(csv.DictReader(stream))
+print("The log has", len(visits), "records (one per visit) and", len(visits[0]), "fields.")
+print("Type of age_years as read:", type(visits[0]["age_years"]).__name__)
 
-# 2. Count rows and columns
-print("The register has", len(population), "rows (one per discharge episode) and", len(population[0]), "columns.")
-
-# 3. The first five rows
-for row in population[:5]:
-    print(row["episode_id"], row["patient_id"], row["formalized_at"], row["departed_at"])
+# 2. The identifier distinguishes the records and finds any of them; it measures nothing
+by_id = {}
+for row in visits:
+    by_id[row["visit_id"]] = row
+print("Distinct visit_id:", len(by_id))
 '''
 
-AUDIT = '''# 1. The audit's rule: delayed means MORE than 2 hours between the formalized discharge and the departure
-TARGET_HOURS = 2
+AVG = '''# 3. The report's average: what the system did with the arrival route codes (two numberings of the same categories)
+route_a = {"1": 1, "2": 2, "3": 3}
+route_b = {"1": 3, "2": 1, "3": 2}
+total_a = 0
+total_b = 0
+for row in visits:
+    total_a = total_a + route_a[row["arrival_route"]]
+    total_b = total_b + route_b[row["arrival_route"]]
+print("Average route with the numbering 1-2-3:", total_a / len(visits))
+print("Average route with the numbering 3-1-2:", total_b / len(visits))
 
-# 2. For each episode, compute the wait in hours and mark the delay (a missing time leaves the wait unknown, never zero)
-for row in population:
-    row["wait"] = None
-    row["delayed"] = None
-    if row["formalized_at"] and row["departed_at"]:
-        formalized = datetime.fromisoformat(row["formalized_at"])
-        departed = datetime.fromisoformat(row["departed_at"])
-        wait = (departed - formalized).total_seconds() / 3600
-        if wait >= 0:
-            row["wait"] = wait
-            row["delayed"] = wait > TARGET_HOURS
+# 4. The same for triage level, which is ordinal: the order is kept, the spacing changes
+level_a = {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5}
+level_b = {"1": 1, "2": 2, "3": 4, "4": 8, "5": 16}
+total_a = 0
+total_b = 0
+for row in visits:
+    total_a = total_a + level_a[row["triage_level"]]
+    total_b = total_b + level_b[row["triage_level"]]
+print("Average level with the spacing 1-2-3-4-5:", total_a / len(visits))
+print("Average level with the spacing 1-2-4-8-16:", total_b / len(visits))
+'''
+
+DERIVED = '''# 5. Derived variables: time to be seen (minutes) and fever; a visit with no time seen left before being seen
+for row in visits:
+    row["wait_min"] = None
+    if row["seen_at"] != "":
+        arrived = datetime.fromisoformat(row["arrived_at"])
+        seen = datetime.fromisoformat(row["seen_at"])
+        row["wait_min"] = (seen - arrived).total_seconds() / 60
+    row["fever"] = None
+    if row["temp_c"] != "":
+        if float(row["temp_c"]) >= 38.0:
+            row["fever"] = "yes"
         else:
-            print("Check the times of episode", row["episode_id"])
-
-# 3. Draw the audit sample: 120 episodes at random, without replacement (seed 11, so the draw can be repeated)
-sample = random.Random(11).sample(population, 120)
-
-# 4. The waits of the sample (an unknown wait is left out)
-waits = []
-for row in sample:
-    if row["wait"] is not None:
-        waits.append(row["wait"])
-print("Episodes reviewed:", len(sample))
-print("Episodes with unknown wait:", len(sample) - len(waits))
-
-# 5. Delayed: wait of MORE than 2 hours
-delayed = 0
-for wait in waits:
-    if wait > TARGET_HOURS:
-        delayed = delayed + 1
-print("Delayed (more than 2 hours):", delayed, "of", len(waits), "episodes, which is", round(100 * delayed / len(waits), 1), "%")
-print("Median wait (hours):", statistics.median(waits))
-print("Longest wait (hours):", max(waits))
-
-# 6. The same waits under the rule 2 hours or more
-at_least_two = 0
-for wait in waits:
-    if wait >= TARGET_HOURS:
-        at_least_two = at_least_two + 1
-print("With the rule 2 hours or more:", at_least_two, "of", len(waits), "episodes, which is", round(100 * at_least_two / len(waits), 1), "%")
-print("The", at_least_two - delayed, "episodes of difference waited exactly 2 hours.")
+            row["fever"] = "no"
+print("Time to be seen, V0001:", by_id["V0001"]["wait_min"], "minutes; V0002:", by_id["V0002"]["wait_min"], "minutes")
+left = []
+for row in visits:
+    if row["wait_min"] is None:
+        left.append(row["visit_id"])
+print("Left before being seen:", len(left), "visits", left)
+for visit_id in ["V0074", "V0026", "V0174"]:
+    print("Visit", visit_id, "- temperature", by_id[visit_id]["temp_c"], "- fever:", by_id[visit_id]["fever"])
 '''
 
-VARIATION = '''# 1. Count the delayed episodes in the whole register (possible only because the data are synthetic)
-N = len(population)
-K = 0
-for row in population:
-    if row["delayed"] is True:
-        K = K + 1
-print("Whole register:", K, "delayed of", N, "episodes, which is", round(100 * K / N, 2), "%")
+SCALES = '''# 6. The scale of each variable decides the summary: counts for categories
+SCALE = {"visit_id": "identifier", "arrival_route": "nominal", "sex": "nominal",
+         "admitted": "nominal", "fever": "nominal", "triage_level": "ordinal",
+         "pain": "ordinal", "arrived_at": "interval", "seen_at": "interval",
+         "temp_c": "interval", "age_years": "ratio", "heart_rate": "ratio",
+         "prior_visits": "ratio", "wait_min": "ratio"}
+for scale in ["identifier", "nominal", "ordinal", "interval", "ratio"]:
+    names = []
+    for name in SCALE:
+        if SCALE[name] == scale:
+            names.append(name)
+    print(scale + ":", ", ".join(names))
 
-# 2. Draw three samples of 120 episodes, each with a different seed (11, 17, and 42), and count the delayed ones
-sample_number = 0
-for seed in [11, 17, 42]:
-    sample_number = sample_number + 1
-    draw = random.Random(seed).sample(population, 120)
-    k = 0
-    for row in draw:
-        if row["delayed"] is True:
-            k = k + 1
-    print("Sample", sample_number, "has", k, "delayed of", len(draw), "episodes, which is", round(100 * k / len(draw), 2), "%")
+# The counts of the nominal and ordinal variables, in the order of the scale (missing values are counted apart)
+ORDER = {"arrival_route": ["1", "2", "3"], "sex": ["F", "M"],
+         "admitted": ["yes", "no"], "fever": ["yes", "no"],
+         "triage_level": ["1", "2", "3", "4", "5"],
+         "pain": ["none", "mild", "moderate", "severe"]}
+for variable in SCALE:
+    if SCALE[variable] in ("nominal", "ordinal"):
+        counts = {}
+        for value in ORDER[variable]:
+            counts[value] = 0
+        counts["missing"] = 0
+        for row in visits:
+            value = row[variable]
+            if value is None or value == "":
+                value = "missing"
+            counts[value] = counts[value] + 1
+        shown = {}
+        for value in counts:
+            if counts[value] > 0:
+                shown[value] = counts[value]
+        print("Counts of", variable, "(" + SCALE[variable] + "):", shown)
 '''
 
-MISSING = '''# 1. Make a separate copy of the 120 sampled records (the originals stay intact)
-incomplete = []
-for row in sample:
-    incomplete.append(dict(row))
-
-# 2. In the copy, hide the delay status of the first 12 episodes, as if the formalized discharge time had not been recorded
-for row in incomplete[:12]:
-    row["delayed"] = None
-
-# 3. Count the selected, known, and unknown statuses and the known delays
-selected = len(incomplete)
-known_n = 0
-known_delays = 0
-for row in incomplete:
-    if row["delayed"] is not None:
-        known_n = known_n + 1
-        if row["delayed"] is True:
-            known_delays = known_delays + 1
-unknown = selected - known_n
-print("Selected episodes:", selected)
-print("Known status:", known_n)
-print("Unknown status:", unknown)
-print("Known delays:", known_delays)
-
-# 4. The proportion delayed among the known statuses
-print("Delayed among the known statuses:", round(100 * known_delays / known_n, 1), "%")
-
-# 5. The range for all selected episodes: every unknown status timely (lowest) or every unknown status delayed (highest)
-lowest = 100 * known_delays / selected
-highest = 100 * (known_delays + unknown) / selected
-print("Among all", selected, "selected episodes:", round(lowest, 1), "% to", round(highest, 1), "%")
+INTERVAL = '''# 7. Interval and ratio: the same three temperatures in three units, and the same two ages in two units
+celsius = [37.0, 38.0, 39.0]
+fahrenheit = []
+kelvin = []
+for c in celsius:
+    fahrenheit.append(round(1.8 * c + 32, 1))
+    kelvin.append(round(c + 273.15, 2))
+print("Celsius", celsius, "- ratio of the last to the first:", round(celsius[2] / celsius[0], 3))
+print("Fahrenheit", fahrenheit, "- ratio of the last to the first:", round(fahrenheit[2] / fahrenheit[0], 3))
+print("Kelvin", kelvin, "- ratio of the last to the first:", round(kelvin[2] / kelvin[0], 3))
+print("Age ratio, 80 years against 40 years:", 80 / 40, "; in months:", (80 * 12) / (40 * 12))
 '''
 
-EX7 = '''# 1. For each seed, check that the draw has 120 distinct episodes (a set keeps each value once)
-for seed in [11, 17, 42]:
-    draw = random.Random(seed).sample(population, 120)
-    identifiers = set()
-    for row in draw:
-        identifiers.add(row["episode_id"])
-    print("Seed", seed, "has", len(draw), "episodes,", len(identifiers), "distinct")
+VALID = '''# 8. The dictionary's rules, applied to a small file typed by hand
+rules = {
+    "age_years": {"convert": int, "low": 18, "high": 110},
+    "triage_level": {"convert": int, "low": 1, "high": 5},
+    "temp_c": {"convert": float, "low": 30.0, "high": 43.0},
+}
+with open("data/triage_check.csv", newline="") as stream:
+    check = list(csv.DictReader(stream))
 
-# 2. The register still has 1,200 episodes, 216 of them delayed
-print("Register:", len(population), "episodes, of which", K, "delayed.")
+validated = []
+issues = []
+for row in check:
+    clean = {"visit_id": row["visit_id"]}
+    for name in rules:
+        rule = rules[name]
+        text = row[name]
+        clean[name] = None
+        if text == "":
+            print(row["visit_id"], name, "missing")
+        else:
+            value = rule["convert"](text)
+            if rule["low"] <= value <= rule["high"]:
+                clean[name] = value
+            else:
+                issues.append((row["visit_id"], name, text))
+                print(row["visit_id"], name, "not allowed:", value)
+    validated.append(clean)
+print("For review:", issues)
+checked = {}
+for record in validated:
+    checked[record["visit_id"]] = record
+print("V0004 triage level after validation:", checked["V0004"]["triage_level"])
 '''
 
-EX8 = '''# 1. Recreate Sample 1 and make a separate copy
-sample = random.Random(11).sample(population, 120)
-incomplete = []
-for row in sample:
-    incomplete.append(dict(row))
-
-# 2. Hide the first 12 statuses
-for row in incomplete[:12]:
-    row["delayed"] = None
-
-# 3. Count the known statuses and the known delays
-known_n = 0
-known_delays = 0
-for row in incomplete:
-    if row["delayed"] is not None:
-        known_n = known_n + 1
-        if row["delayed"] is True:
-            known_delays = known_delays + 1
-selected_n = len(incomplete)
-missing_n = selected_n - known_n
-print("Selected:", selected_n, "; known:", known_n, "; unknown:", missing_n, "; known delays:", known_delays)
-
-# 4. The proportion among the known statuses and the two bounds for all selected episodes
-print("Among the known statuses:", round(100 * known_delays / known_n, 1), "%")
-lower = 100 * known_delays / selected_n
-upper = 100 * (known_delays + missing_n) / selected_n
-print("Among all", selected_n, "selected episodes:", round(lower, 1), "% to", round(upper, 1), "%")
+SUMMARY = '''# 9. The summaries that the next section reports
+n = len(visits)
+urgent = 0
+ambulance = 0
+admitted = 0
+fever_yes = 0
+fever_no = 0
+for row in visits:
+    if row["triage_level"] == "1" or row["triage_level"] == "2":
+        urgent = urgent + 1
+    if row["arrival_route"] == "2":
+        ambulance = ambulance + 1
+    if row["admitted"] == "yes":
+        admitted = admitted + 1
+    if row["fever"] == "yes":
+        fever_yes = fever_yes + 1
+    if row["fever"] == "no":
+        fever_no = fever_no + 1
+known = fever_yes + fever_no
+print("Triage levels 1 and 2:", urgent, "of", n, "visits =", round(100 * urgent / n, 1), "%")
+print("Direct ambulance:", ambulance, "of", n, "visits =", round(100 * ambulance / n, 1), "%")
+print("Admitted:", admitted, "of", n, "visits =", round(100 * admitted / n, 1), "%")
+print("Fever:", fever_yes, "of", known, "visits with a recorded temperature =", round(100 * fever_yes / known, 1), "%")
 '''
 
-EX9 = '''# 1. The six events of one synthetic bed-vacating episode (from Figure 1.2)
-events = [
-    ("vacated", "2026-01-04T13:00"),
-    ("cleaning requested", "2026-01-04T13:20"),
-    ("cleaning started", "2026-01-04T14:10"),
-    ("cleaning finished", "2026-01-04T14:40"),
-    ("bed ready", "2026-01-04T14:50"),
-    ("next patient in", "2026-01-04T15:30"),
-]
+EX12 = '''# 1. Count the pain categories in the order of the scale and the visits of patients with three or more prior visits
+order = ["none", "mild", "moderate", "severe"]
+pain_counts = {}
+for category in order:
+    pain_counts[category] = 0
+frequent = 0
+for row in visits:
+    pain_counts[row["pain"]] = pain_counts[row["pain"]] + 1
+    if int(row["prior_visits"]) >= 3:
+        frequent = frequent + 1
+print("Pain counts:", pain_counts)
 
-# 2. Minutes between each event and the next, with the longest interval
-total = 0
-longest_name = ""
-longest_minutes = 0
-for i in range(len(events) - 1):
-    name_a, time_a = events[i]
-    name_b, time_b = events[i + 1]
-    minutes = (datetime.fromisoformat(time_b) - datetime.fromisoformat(time_a)).total_seconds() / 60
-    print(name_a, "to", name_b + ":", minutes, "minutes")
-    total = total + minutes
-    if minutes > longest_minutes:
-        longest_minutes = minutes
-        longest_name = name_a + " to " + name_b
-print("Total from bed vacating to the next patient:", total, "minutes")
-print("Longest interval:", longest_name, "(" + str(longest_minutes) + " minutes)")
+# 2. The two proportions
+at_least_moderate = pain_counts["moderate"] + pain_counts["severe"]
+print("At least moderate pain:", at_least_moderate, "of", len(visits), "visits =", round(100 * at_least_moderate / len(visits), 1), "%")
+print("Three or more visits in the preceding 12 months:", frequent, "of", len(visits), "visits =", round(100 * frequent / len(visits), 1), "%")
+'''
+
+EX13 = '''# 1. The rule for heart rate: limits that trigger review (plausibility limits, not the boundaries of possible heart rates)
+rule = {"convert": int, "low": 30, "high": 220}
+
+# 2. Apply it to the 200 records
+missing = 0
+flagged = []
+for row in visits:
+    text = row["heart_rate"]
+    if text == "":
+        missing = missing + 1
+    else:
+        value = rule["convert"](text)
+        if not (rule["low"] <= value <= rule["high"]):
+            flagged.append(row["visit_id"])
+print("Missing heart rates:", missing)
+print("Heart rates not allowed:", len(flagged))
 '''
 
 
@@ -284,19 +287,16 @@ def cells(lang):
     def cell(c):
         S.append(("code", code(c)))
 
-    sec("1.1", "Introduction: the data", "Introdução: os dados")
+    sec("2.1", "Introduction: the data", "Introdução: os dados")
     cell(LOAD)
-    sec("1.7", "Defining the event to be counted", "Definindo o evento a ser contado",
-        "When does a discharge count as delayed, and how many of the 120 sampled episodes were?",
-        "Quando uma alta conta como atrasada, e quantos dos 120 episódios sorteados foram?")
-    cell(AUDIT)
-    sec("1.9", "Sampling variation", "Variação amostral",
-        "Would another random draw of 120 episodes give the same proportion?",
-        "Outro sorteio aleatório de 120 episódios daria a mesma proporção?")
-    cell(VARIATION)
-    sec("1.10", "Missing observations", "Observações faltantes",
-        "What can the team report when the time of the formalized discharge is missing for 12 of the 120 records?",
-        "O que a equipe pode relatar quando falta o horário da alta formalizada em 12 dos 120 registros?")
-    cell(MISSING)
-    exs = [(7, "", EX7), (8, "", EX8), (9, "", EX9)]
+    sec("2.7", "The triage log and its dictionary", "O registro de triagem e seu dicionário",
+        "What does the report's average of codes mean, and how is each variable's scale recorded so that a program can apply it?",
+        "O que significa a média de códigos do relatório, e como a escala de cada variável é registrada para que um programa possa aplicá-la?")
+    cell(AVG)
+    cell(DERIVED)
+    cell(SCALES)
+    cell(INTERVAL)
+    cell(VALID)
+    cell(SUMMARY)
+    exs = [(12, "", EX12), (13, "", EX13)]
     return S, [(k, title, code(block)) for k, title, block in exs]

@@ -1,25 +1,25 @@
-"""Check the key numbers quoted in the Chapter 7 text against the data. Run: python tests/test_ch08.py"""
+"""Check the key numbers quoted in the Chapter 8 text against the data. Run: python tests/test_ch08.py"""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "chapters/ch08/data"
-df = pd.read_csv(D / "population.csv", keep_default_na=False)
-hosp = pd.read_csv(D / "hospitals.csv", keep_default_na=False)
-g = pd.read_csv(D / "glucose_pairs.csv")
-adopt = {r.hospital: (int(r.bundle_adoption_month) if r.bundle_adoption_month else 99) for r in hosp.itertuples()}
-cohort = df[df["month"] >= df["hospital"].map(adopt)]
-t = pd.crosstab(cohort["bundle"], cohort["ssi_30d"]).loc[["yes", "no"], ["yes", "no"]]
-diff = g["glucose_meter"] - g["glucose_lab"]
+d = pd.read_csv(D / "accuracy_cohort.csv")
+inf = d["ssi"] == "yes"
+pos = d["rapid_test"] == "positive"
+tp, fn, fp, tn = (pos & inf).sum(), (~pos & inf).sum(), (pos & ~inf).sum(), (~pos & ~inf).sum()
+s = pd.read_csv(D / "screening_cohort.csv")
 checks = {
-    "population": ((len(df), round((df["ssi_30d"] == "yes").mean(), 4)), (24000, 0.1011)),
-    "cohort": ((len(cohort), t.to_numpy().tolist()), (8240, [[444, 5463], [232, 2101]])),
-    "risk ratio": (round((t.loc["yes", "yes"] / t.loc["yes"].sum()) / (t.loc["no", "yes"] / t.loc["no"].sum()), 2), 0.76),
-    "complete follow-up": (int((cohort["followup_complete"] == "yes").sum()), 7736),
-    "blank fields": (int((cohort["bundle_recorded"] == "").sum()), 745),
-    "glucose": ((round(diff.mean(), 1), round(diff.std(), 1)), (6.6, 8.7)),
+    "rows": (len(d), 1200),
+    "cells": ((tp, fp, fn, tn), (67, 193, 27, 913)),
+    "sens spec": ((round(tp / (tp + fn), 3), round(tn / (tn + fp), 3)), (0.713, 0.825)),
+    "predictive": ((round(tp / (tp + fp), 3), round(tn / (tn + fn), 3)), (0.258, 0.971)),
+    "likelihood ratios": ((round((tp / (tp + fn)) / (1 - tn / (tn + fp)), 2), round((1 - tp / (tp + fn)) / (tn / (tn + fp)), 2)), (4.08, 0.35)),
+    "auc": (round(roc_auc_score(inf.to_numpy(), d["marker_ng_ml"].to_numpy()), 3), 0.876),
+    "screening": (len(s), 10000),
 }
 
 
@@ -34,8 +34,8 @@ bad = {k: v for k, v in checks.items() if not same(v[0], v[1])}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["24000", "0.1011", "H04", "21", "26.2", "9.8", "0.72", "8240", "444 5463 232 2101", "0.76", "0.36", "0.45", "0.49", "0.44", "7736", "406 5185 152 1993", "1.02", "0.345", "0.086", "676", "444 969 232 383", "444 337 232 1015", "5.76", "745", "0.126", "0.81", "2.06", "1.81", "16232", "1557", "5854", "0.8", "1721", "1009", "703", "20567", "0.929", "0.808", "0.63", "0.863", "0.971", "0.96", "6.6", "8.7", "-10.5", "23.6", "0.35", "2.52", "1.18", "0.99", "0.79", "0.83", "0.61", "0.85", "0.54", "0.74", "7988", "0.89", "46.6", "29.5", "63.6"]
-for name in ("ch08_observational_designs_en.ipynb", "ch08_delineamentos_observacionais_pt.ipynb"):
+expected = ["67", "193", "27", "913", "0.713", "0.825", "0.258", "0.971", "0.614", "0.794", "0.802", "0.847", "0.208", "0.314", "0.959", "0.98", "0.04", "0.996", "0.112", "0.989", "0.505", "0.92", "0.731", "0.812", "4.08", "0.35", "0.18", "0.88", "5.8", "39.22", "78", "56", "161", "0.257", "0.029", "0.768", "0.015", "0.636", "0.13", "60.5", "55.2", "59.9", "115.2", "97", "129", "0.48", "506.6", "568", "18.9", "0.413", "0.564", "0.95", "0.372", "0.984", "315", "0.876", "0.0235", "0.83", "0.922", "27.7", "75.6", "289.5", "359", "0.522", "0.798", "0.734", "0.606", "0.927", "0.861", "0.789", "0.933", "0.882", "0.821", "0.943", "136.1", "1142", "202.8", "231", "2284", "820", "2.96", "0.659", "0.378", "688", "0.333", "0.077"]
+for name in ("ch08_diagnostic_tests_en.ipynb", "ch08_testes_diagnosticos_pt.ipynb"):
     path = ROOT / "chapters/ch08" / name
     if not path.exists():
         continue
