@@ -4,6 +4,44 @@ teaches pandas, so pandas is used; the book draws the figures and the notebook p
 comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
+ ("\"to\"", "\"a\""),
+ ("# 1. Range of the 300 stays, and without the longest stay (62 days)", "# 1. Amplitude das 300 permanências, e sem a permanência mais longa (62 dias)"),
+ ("Smallest:", "Menor:"),
+ ("days; largest:", "dias; maior:"),
+ ("days; range:", "dias; amplitude:"),
+ ("Range without the 62-day stay:", "Amplitude sem a permanência de 62 dias:"),
+ ("# 2. Interquartile range with and without that stay", "# 2. Amplitude interquartil com e sem essa permanência"),
+ ("Interquartile range:", "Amplitude interquartil:"),
+ ("days; without the 62-day stay:", "dias; sem a permanência de 62 dias:"),
+ ("# 3. Mean absolute deviation of the first ten stays (hand calculation) and of the 300 stays", "# 3. Desvio médio absoluto das dez primeiras permanências (cálculo à mão) e das 300 permanências"),
+ ("Absolute deviations of the ten stays:", "Desvios absolutos das dez permanências:"),
+ ("Mean absolute deviation of the ten stays:", "Desvio médio absoluto das dez permanências:"),
+ ("days; of the 300 stays:", "dias; das 300 permanências:"),
+ ("# 1. Variance and standard deviation of the ten stays: sum of squared deviations divided by n - 1 (pandas divides by n - 1 by default)", "# 1. Variância e desvio padrão das dez permanências: soma dos desvios ao quadrado dividida por n - 1 (o pandas divide por n - 1 por padrão)"),
+ ("Sum of the squared deviations:", "Soma dos desvios ao quadrado:"),
+ ("Variance:", "Variância:"),
+ ("days squared; standard deviation:", "dias ao quadrado; desvio padrão:"),
+ ("# 2. The same for the 300 stays, and the effect of dividing by n instead of n - 1", "# 2. O mesmo para as 300 permanências, e o efeito de dividir por n em vez de n - 1"),
+ ("Variance of the 300 stays:", "Variância das 300 permanências:"),
+ ("; standard deviation:", "; desvio padrão:"),
+ ("Variance of the ten stays dividing by n:", "Variância das dez permanências dividindo por n:"),
+ ("; of the 300 stays:", "; das 300 permanências:"),
+ ("# 3. Systolic pressure: share of patients within one and two standard deviations of the mean", "# 3. Pressão sistólica: parcela de pacientes a um e a dois desvios padrão da média"),
+ ("Within", "Dentro de"),
+ ("SD:", "DP:"),
+ ("% of the patients", "% dos pacientes"),
+ ("# 1. Standard error of the mean of the 300 stays: standard deviation divided by the square root of n", "# 1. Erro padrão da média das 300 permanências: desvio padrão dividido pela raiz quadrada de n"),
+ ("Standard deviation:", "Desvio padrão:"),
+ ("days; standard error:", "dias; erro padrão:"),
+ ("# 2. The same standard deviation with 1,200 patients: the standard error halves, the standard deviation does not", "# 2. O mesmo desvio padrão com 1.200 pacientes: o erro padrão cai pela metade, o desvio padrão não"),
+ ("Standard error with 1,200 patients of the same spread:", "Erro padrão com 1.200 pacientes da mesma dispersão:"),
+ ("# 1. Approximate 95% confidence interval for the mean length of stay: mean plus or minus 1.96 standard errors", "# 1. Intervalo de confiança de 95% aproximado para a permanência média: média mais ou menos 1,96 erro padrão"),
+ ("# (1.96 is the value that leaves 2.5% in each tail of the normal distribution; Chapter 12 shows where it comes from)", "# (1,96 é o valor que deixa 2,5% em cada cauda da distribuição normal; o Capítulo 12 mostra de onde ele vem)"),
+ ("Mean length of stay:", "Permanência média:"),
+ ("days (95% CI", "dias (IC de 95%"),
+ ("# 1. Coefficient of variation: 100 times the standard deviation divided by the mean", "# 1. Coeficiente de variação: 100 vezes o desvio padrão dividido pela média"),
+ ("; standard deviation", "; desvio padrão"),
+ ("\": mean\"", "\": média\""),
  ("# 1. The route of the standard library: a dictionary collects the stays of each ward, and every value is converted from text to a whole number", "# 1. O caminho da biblioteca padrão: um dicionário reúne as permanências de cada enfermaria, e cada valor é convertido de texto para número inteiro"),
  ("# 2. A loop averages each list", "# 2. Um laço calcula a média de cada lista"),
  ("Ward", "Enfermaria"),
@@ -251,6 +289,63 @@ for name in ["los_days", "spo2_pct", "sbp_mmhg"]:
     print("Excess kurtosis of", name + ":", round(df[name].kurt(), 2))
 '''
 
+
+RANGE = '''# 1. Range of the 300 stays, and without the longest stay (62 days)
+stays = df["los_days"]
+print("Smallest:", stays.min(), "days; largest:", stays.max(), "days; range:", stays.max() - stays.min(), "days")
+print("Range without the 62-day stay:", stays.drop(stays.idxmax()).max() - stays.min(), "days")
+
+# 2. Interquartile range with and without that stay
+q = stays.quantile([0.25, 0.75])
+q_less = stays.drop(stays.idxmax()).quantile([0.25, 0.75])
+print("Interquartile range:", q[0.75] - q[0.25], "days; without the 62-day stay:", q_less[0.75] - q_less[0.25], "days")
+
+# 3. Mean absolute deviation of the first ten stays (hand calculation) and of the 300 stays
+ten = stays.head(10)
+print("Absolute deviations of the ten stays:", (ten - ten.mean()).abs().round(1).tolist())
+print("Mean absolute deviation of the ten stays:", round((ten - ten.mean()).abs().mean(), 1), "days; of the 300 stays:", round((stays - stays.mean()).abs().mean(), 2), "days")
+'''
+
+VARIANCE = '''# 1. Variance and standard deviation of the ten stays: sum of squared deviations divided by n - 1 (pandas divides by n - 1 by default)
+ten = df["los_days"].head(10)
+print("Sum of the squared deviations:", round(((ten - ten.mean()) ** 2).sum(), 1))
+print("Variance:", round(ten.var(), 2), "days squared; standard deviation:", round(ten.std(), 2), "days")
+
+# 2. The same for the 300 stays, and the effect of dividing by n instead of n - 1
+stays = df["los_days"]
+print("Variance of the 300 stays:", round(stays.var(), 2), "; standard deviation:", round(stays.std(), 2), "days")
+print("Variance of the ten stays dividing by n:", round(ten.var(ddof=0), 2), "; of the 300 stays:", round(stays.var(ddof=0), 2))
+
+# 3. Systolic pressure: share of patients within one and two standard deviations of the mean
+sbp = df["sbp_mmhg"]
+for k in [1, 2]:
+    low = sbp.mean() - k * sbp.std()
+    high = sbp.mean() + k * sbp.std()
+    print("Within", k, "SD:", round(low, 1), "to", round(high, 1), "mmHg;", round(100 * ((sbp >= low) & (sbp <= high)).mean()), "% of the patients")
+'''
+
+SEM = '''# 1. Standard error of the mean of the 300 stays: standard deviation divided by the square root of n
+stays = df["los_days"]
+n = len(stays)
+print("Standard deviation:", round(stays.std(), 2), "days; standard error:", round(stays.std() / n ** 0.5, 2), "days")
+
+# 2. The same standard deviation with 1,200 patients: the standard error halves, the standard deviation does not
+print("Standard error with 1,200 patients of the same spread:", round(stays.std() / 1200 ** 0.5, 2), "days")
+'''
+
+CI = '''# 1. Approximate 95% confidence interval for the mean length of stay: mean plus or minus 1.96 standard errors
+# (1.96 is the value that leaves 2.5% in each tail of the normal distribution; Chapter 12 shows where it comes from)
+stays = df["los_days"]
+mean = stays.mean()
+se = stays.std() / len(stays) ** 0.5
+print("Mean length of stay:", round(mean, 2), "days (95% CI", round(mean - 1.96 * se, 2), "to", round(mean + 1.96 * se, 2), ")")
+'''
+
+CVAR = '''# 1. Coefficient of variation: 100 times the standard deviation divided by the mean
+for name in ["sbp_mmhg", "los_days"]:
+    print(name + ": mean", round(df[name].mean(), 1), "; standard deviation", round(df[name].std(), 1), "; CV", round(100 * df[name].std() / df[name].mean(), 1), "%")
+'''
+
 TABLE1 = '''# 1. Non-missing values and summary of the numeric columns of Table 1
 cols = ["age_years", "sex", "severity", "comorbidities", "sbp_mmhg", "spo2_pct", "crp_mg_l"]
 print("Non-missing values of each column:", df[cols].count().tolist())
@@ -334,6 +429,16 @@ def cells(lang):
     cell(QUANT)
     sec("3.15", "Boxplot and outliers", "Boxplot e outliers", "Which stays are outliers?", "Quais permanências são outliers?")
     cell(BOX)
+    sec("3.16", "Range and mean absolute deviation", "Amplitude e desvio médio absoluto", "How far apart are the stays?", "Quão distantes estão as permanências?")
+    cell(RANGE)
+    sec("3.17", "Variance and standard deviation", "Variância e desvio padrão", "How are the deviations from the mean summarized in one number?", "Como os desvios em relação à média são resumidos em um número?")
+    cell(VARIANCE)
+    sec("3.18", "Standard error of the mean", "Erro padrão da média", "How much would the mean change in another sample of the same size?", "Quanto a média mudaria em outra amostra do mesmo tamanho?")
+    cell(SEM)
+    sec("3.19", "A 95% confidence interval for the mean", "Um intervalo de confiança de 95% para a média", "How is the uncertainty of the mean reported?", "Como a incerteza da média é informada?")
+    cell(CI)
+    sec("3.20", "Coefficient of variation", "Coeficiente de variação", "How can the spread of variables in different units be compared?", "Como comparar a dispersão de variáveis em unidades diferentes?")
+    cell(CVAR)
     sec("3.21", "Skewness", "Assimetria", "Is the distribution symmetric?", "A distribuição é simétrica?")
     cell(SKEW)
     sec("3.22", "Kurtosis", "Curtose", "How heavy are the tails?", "Quão pesadas são as caudas?")

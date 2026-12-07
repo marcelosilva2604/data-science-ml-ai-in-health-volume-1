@@ -4,6 +4,72 @@ the post-test probabilities are computed inline in loops). The book draws the fi
 code with the comments and printed text translated through the TR table (exact substrings, longest first)."""
 
 TR = [
+ ("# 1. The Youden index at every cutoff of the biomarker, and the cutoff that maximizes it", "# 1. O índice de Youden em cada ponto de corte do biomarcador, e o ponto de corte que o maximiza"),
+ ("Youden cutoff:", "Ponto de corte de Youden:"),
+ ("ng/mL; sensitivity:", "ng/mL; sensibilidade:"),
+ ("; specificity:", "; especificidade:"),
+ ("# 2. The cutoff that maximizes sensitivity minus w times (1 - specificity), with w = (1 - prevalence) / (prevalence times the cost ratio of a missed infection to a false alarm)", "# 2. O ponto de corte que maximiza a sensibilidade menos w vezes (1 - especificidade), com w = (1 - prevalência) / (prevalência vezes a razão entre o custo de uma infecção perdida e o de um alarme falso)"),
+ ("Missed infection costs", "Uma infecção perdida custa"),
+ ("\"times a false alarm: weight\"", "\"vezes um alarme falso: peso\""),
+ ("\"; cutoff\"", "\"; ponto de corte\""),
+ ("\"ng/mL; sensitivity\"", "\"ng/mL; sensibilidade\""),
+ ("\"; specificity\"", "\"; especificidade\""),
+ ("# 3. The cost ratio at which Youden's cutoff is the right one: the odds against the condition", "# 3. A razão de custos em que o ponto de corte de Youden é o certo: a chance contra a condição"),
+ ("Cost ratio for which w = 1:", "Razão de custos para a qual w = 1:"),
+ ("# 1. The two-gate study: 100 patients with a deep infection and 100 healthy volunteers, recruited separately", "# 1. O estudo de dois portões: 100 pacientes com infecção profunda e 100 voluntários saudáveis, recrutados separadamente"),
+ ("Two-gate sensitivity:", "Sensibilidade de dois portões:"),
+ ("Consecutive patients (Section 8.3): sensitivity", "Pacientes consecutivos (Seção 8.3): sensibilidade"),
+ ("# 2. Partial verification: the reference standard was applied to every test-positive patient and to a sample of the test-negative ones", "# 2. Verificação parcial: o padrão de referência foi aplicado a todo paciente com teste positivo e a uma amostra dos de teste negativo"),
+ ("Verified patients:", "Pacientes verificados:"),
+ ("; naive sensitivity:", "; sensibilidade ingênua:"),
+ ("; naive specificity:", "; especificidade ingênua:"),
+ ("# 3. Weighting each verified negative by the inverse of the fraction of negatives verified (Begg and Greenes)", "# 3. Ponderando cada negativo verificado pelo inverso da fração de negativos verificados (Begg e Greenes)"),
+ ("Weight:", "Peso:"),
+ ("; corrected sensitivity:", "; sensibilidade corrigida:"),
+ ("; corrected specificity:", "; especificidade corrigida:"),
+ ("# 4. An imperfect reference standard: wound assessor A in place of the verified infection", "# 4. Um padrão de referência imperfeito: o avaliador de feridas A no lugar da infecção verificada"),
+ ("Assessor A against the reference: sensitivity", "Avaliador A contra a referência: sensibilidade"),
+ ("The test against assessor A: sensitivity", "O teste contra o avaliador A: sensibilidade"),
+ ("# 1. Patients with the condition needed for a half-width of the 95% interval of the sensitivity, and visits to enroll at 7.8% prevalence", "# 1. Pacientes com a condição necessários para uma semi-amplitude do intervalo de 95% da sensibilidade, e consultas a incluir com prevalência de 7,8%"),
+ ("\"Sensitivity near\"", "\"Sensibilidade próxima de\""),
+ ("\"within\"", "\"com semi-amplitude de\""),
+ ("\": patients with the condition\"", "\": pacientes com a condição\""),
+ ("\"; visits\"", "\"; consultas\""),
+ ("# 2. Patients without the condition needed for a specificity near 0.83 within 0.03", "# 2. Pacientes sem a condição necessários para uma especificidade próxima de 0,83 com semi-amplitude de 0,03"),
+ ("Specificity near 0.83 within 0.03: patients without the condition", "Especificidade próxima de 0,83 com semi-amplitude de 0,03: pacientes sem a condição"),
+ ("# 1. The discharge sign alone: sensitivity and specificity against the reference standard", "# 1. O sinal de secreção sozinho: sensibilidade e especificidade contra o padrão de referência"),
+ ("Discharge sign: sensitivity", "Sinal de secreção: sensibilidade"),
+ ("# 2. Serial testing (both positive): the formula for independent tests and the observed values", "# 2. Testes em série (ambos positivos): a fórmula para testes independentes e os valores observados"),
+ ("Serial, independent tests: sensitivity", "Série, testes independentes: sensibilidade"),
+ ("Serial, observed: sensitivity", "Série, observado: sensibilidade"),
+ ("# 3. Parallel testing (either positive): the formula for independent tests and the observed values", "# 3. Testes em paralelo (qualquer um positivo): a fórmula para testes independentes e os valores observados"),
+ ("Parallel, independent tests: sensitivity", "Paralelo, testes independentes: sensibilidade"),
+ ("Parallel, observed: sensitivity", "Paralelo, observado: sensibilidade"),
+ ("# 1. The screening cohort: 10,000 women followed for 20 years; keep those with a tumor and mark the screen-detected ones", "# 1. A coorte de rastreamento: 10.000 mulheres acompanhadas por 20 anos; ficam as que tiveram tumor, e as detectadas pelo rastreamento são marcadas"),
+ ("Tumors:", "Tumores:"),
+ ("; screen-detected:", "; detectados pelo rastreamento:"),
+ ("; mean lead time:", "; antecipação média:"),
+ ("\"years\")", "\"anos\")"),
+ ("# 2. Five-year survival from diagnosis: without the program (diagnosis at the clinical date) and with it (diagnosis at the screen date when screened)", "# 2. Sobrevida em cinco anos desde o diagnóstico: sem o programa (diagnóstico na data clínica) e com ele (diagnóstico na data do rastreamento quando rastreado)"),
+ ("Survival without the program:", "Sobrevida sem o programa:"),
+ ("%; with the program:", "%; com o programa:"),
+ ("Among the screen-detected:", "Entre os detectados pelo rastreamento:"),
+ ("%; among those found clinically:", "%; entre os encontrados clinicamente:"),
+ ("# 3. The dates of death do not change; length-time bias: share screen-detected among slow and fast tumors", "# 3. As datas de óbito não mudam; viés de duração: parcela detectada pelo rastreamento entre tumores lentos e rápidos"),
+ ("Deaths within 20 years:", "Óbitos em 20 anos:"),
+ ("Screen-detected among slow tumors:", "Detectados pelo rastreamento entre os tumores lentos:"),
+ ("%; among fast tumors:", "%; entre os tumores rápidos:"),
+ ("# 4. The number needed to invite per death prevented, from 43 deaths prevented and 129 cancers overdiagnosed per 10,000 women invited (figures of the independent UK review)", "# 4. O número de mulheres convidadas por óbito evitado, a partir de 43 óbitos evitados e 129 cânceres sobrediagnosticados por 10.000 mulheres convidadas (números da revisão independente do Reino Unido)"),
+ ("Women invited per death prevented:", "Mulheres convidadas por óbito evitado:"),
+ ("; overdiagnosed cancers per death prevented:", "; cânceres sobrediagnosticados por óbito evitado:"),
+ ("# 1. The treatment threshold: treat when the probability q satisfies q * benefit > (1 - q) * harm, that is, q > harm / (harm + benefit)", "# 1. O limiar de tratamento: trata-se quando a probabilidade q satisfaz q * benefício > (1 - q) * dano, isto é, q > dano / (dano + benefício)"),
+ ("Treatment threshold:", "Limiar de tratamento:"),
+ ("# 2. The post-test probability of a follow-up patient (7.8%) after a positive and after a negative test", "# 2. A probabilidade pós-teste de um paciente do seguimento (7,8%) após um teste positivo e após um negativo"),
+ ("Post-test probability after a positive test:", "Probabilidade pós-teste após um teste positivo:"),
+ ("; after a negative test:", "; após um teste negativo:"),
+ ("# 3. The test threshold (odds times the positive likelihood ratio reach the treatment threshold) and the test-treatment threshold (odds times the negative one still exceed it)", "# 3. O limiar de teste (a chance vezes a razão de verossimilhança positiva alcança o limiar de tratamento) e o limiar de teste-tratamento (a chance vezes a negativa ainda o supera)"),
+ ("Test threshold:", "Limiar de teste:"),
+ ("; test-treatment threshold:", "; limiar de teste-tratamento:"),
  ("# 1. Read the accuracy cohort: 1,200 follow-up visits, with the rapid test (index test) and the true infection (reference standard)", "# 1. Ler a coorte de acurácia: 1.200 visitas de seguimento, com o teste rápido (teste índice) e a infecção verdadeira (padrão de referência)"),
  ("# 2. The four cells of the two-by-two table: a Boolean column summed is a count", "# 2. As quatro células da tabela dois por dois: uma coluna booleana somada é uma contagem"),
  ("True positives:", "Verdadeiros positivos:"),
@@ -229,6 +295,113 @@ se_auc = np.sqrt((auc * (1 - auc) + (n1 - 1) * (q1 - auc ** 2) + (n0 - 1) * (q2 
 print("Standard error of the area:", round(se_auc, 4), "; 95% interval:", round(auc - 1.96 * se_auc, 3), "to", round(auc + 1.96 * se_auc, 3))
 '''
 
+YOUDEN = '''# 1. The Youden index at every cutoff of the biomarker, and the cutoff that maximizes it
+fpr, tpr, thr = roc_curve(y, x)
+best = np.argmax(tpr - fpr)
+print("Youden cutoff:", round(thr[best], 1), "ng/mL; sensitivity:", round(tpr[best], 3), "; specificity:", round(1 - fpr[best], 3), "; J:", round(tpr[best] - fpr[best], 3))
+
+# 2. The cutoff that maximizes sensitivity minus w times (1 - specificity), with w = (1 - prevalence) / (prevalence times the cost ratio of a missed infection to a false alarm)
+prev = y.mean()
+for cost_ratio in [1, 3, 10]:
+    w = (1 - prev) / (prev * cost_ratio)
+    k = np.argmax(tpr - w * fpr)
+    print("Missed infection costs", cost_ratio, "times a false alarm: weight", round(w, 2), "; cutoff", round(thr[k], 1), "ng/mL; sensitivity", round(tpr[k], 3), "; specificity", round(1 - fpr[k], 3))
+
+# 3. The cost ratio at which Youden's cutoff is the right one: the odds against the condition
+print("Cost ratio for which w = 1:", round((1 - prev) / prev, 1))
+'''
+
+DESIGN = '''# 1. The two-gate study: 100 patients with a deep infection and 100 healthy volunteers, recruited separately
+tg = pd.read_csv("data/two_gate.csv")
+tg_inf = tg["ssi"] == "yes"
+tg_pos = tg["rapid_test"] == "positive"
+print("Two-gate sensitivity:", round(tg_pos[tg_inf].mean(), 3), "; specificity:", round((~tg_pos)[~tg_inf].mean(), 3))
+print("Consecutive patients (Section 8.3): sensitivity", round(se, 3), "; specificity", round(sp, 3))
+
+# 2. Partial verification: the reference standard was applied to every test-positive patient and to a sample of the test-negative ones
+ver = d["verified"] == "yes"
+se_naive = (pos & inf & ver).sum() / (inf & ver).sum()
+sp_naive = (~pos & ~inf & ver).sum() / (~inf & ver).sum()
+print("Verified patients:", ver.sum(), "; naive sensitivity:", round(se_naive, 3), "; naive specificity:", round(sp_naive, 3))
+
+# 3. Weighting each verified negative by the inverse of the fraction of negatives verified (Begg and Greenes)
+weight = (~pos).sum() / (~pos & ver).sum()
+tp_c = (pos & inf).sum()
+fp_c = (pos & ~inf).sum()
+fn_c = (~pos & inf & ver).sum() * weight
+tn_c = (~pos & ~inf & ver).sum() * weight
+print("Weight:", round(weight, 2), "; corrected sensitivity:", round(tp_c / (tp_c + fn_c), 3), "; corrected specificity:", round(tn_c / (tn_c + fp_c), 3))
+
+# 4. An imperfect reference standard: wound assessor A in place of the verified infection
+a = d["assessor_a"] == "yes"
+print("Assessor A against the reference: sensitivity", round((a & inf).sum() / inf.sum(), 3), "; specificity", round((~a & ~inf).sum() / (~inf).sum(), 3))
+print("The test against assessor A: sensitivity", round(pos[a].mean(), 3), "; specificity", round((~pos)[~a].mean(), 3))
+'''
+
+SAMPLE = '''# 1. Patients with the condition needed for a half-width of the 95% interval of the sensitivity, and visits to enroll at 7.8% prevalence
+z = 1.96
+for target, half_width in [(0.80, 0.07), (0.80, 0.05), (0.90, 0.05)]:
+    n_need = int(np.ceil(z ** 2 * target * (1 - target) / half_width ** 2))
+    print("Sensitivity near", target, "within", half_width, ": patients with the condition", n_need, "; visits", int(np.ceil(n_need / 0.078)))
+
+# 2. Patients without the condition needed for a specificity near 0.83 within 0.03
+print("Specificity near 0.83 within 0.03: patients without the condition", int(np.ceil(z ** 2 * 0.83 * 0.17 / 0.03 ** 2)))
+'''
+
+COMBINE = '''# 1. The discharge sign alone: sensitivity and specificity against the reference standard
+sign = d["discharge_sign"] == "yes"
+se_s = sign[inf].mean()
+sp_s = (~sign)[~inf].mean()
+print("Discharge sign: sensitivity", round(se_s, 3), "; specificity", round(sp_s, 3))
+
+# 2. Serial testing (both positive): the formula for independent tests and the observed values
+print("Serial, independent tests: sensitivity", round(se * se_s, 3), "; specificity", round(1 - (1 - sp) * (1 - sp_s), 3))
+print("Serial, observed: sensitivity", round((pos & sign)[inf].mean(), 3), "; specificity", round((~(pos & sign))[~inf].mean(), 3))
+
+# 3. Parallel testing (either positive): the formula for independent tests and the observed values
+print("Parallel, independent tests: sensitivity", round(1 - (1 - se) * (1 - se_s), 3), "; specificity", round(sp * sp_s, 3))
+print("Parallel, observed: sensitivity", round((pos | sign)[inf].mean(), 3), "; specificity", round((~(pos | sign))[~inf].mean(), 3))
+'''
+
+SCREEN = '''# 1. The screening cohort: 10,000 women followed for 20 years; keep those with a tumor and mark the screen-detected ones
+s = pd.read_csv("data/screening_cohort.csv")
+c = s[s["cancer"] == "yes"].copy()
+screened = c["t_screen_detected"].notna()
+lead = (c["t_clinical"] - c["t_screen_detected"])[screened]
+print("Tumors:", len(c), "; screen-detected:", screened.sum(), "; mean lead time:", round(lead.mean(), 1), "years")
+
+# 2. Five-year survival from diagnosis: without the program (diagnosis at the clinical date) and with it (diagnosis at the screen date when screened)
+c["t_dx_program"] = np.where(screened, c["t_screen_detected"], c["t_clinical"])
+alive5 = lambda t_dx: (c["t_death"] - t_dx) > 5
+print("Survival without the program:", round(100 * alive5(c["t_clinical"]).mean(), 1), "%; with the program:", round(100 * alive5(c["t_dx_program"]).mean(), 1), "%")
+print("Among the screen-detected:", round(100 * alive5(c["t_dx_program"])[screened].mean(), 1), "%; among those found clinically:", round(100 * alive5(c["t_dx_program"])[~screened].mean(), 1), "%")
+
+# 3. The dates of death do not change; length-time bias: share screen-detected among slow and fast tumors
+print("Deaths within 20 years:", int((c["t_death"] <= 20).sum()))
+print("Screen-detected among slow tumors:", round(100 * screened[c["tumor_type"] == "slow"].mean(), 1), "%; among fast tumors:", round(100 * screened[c["tumor_type"] == "fast"].mean(), 1), "%")
+
+# 4. The number needed to invite per death prevented, from 43 deaths prevented and 129 cancers overdiagnosed per 10,000 women invited (figures of the independent UK review)
+print("Women invited per death prevented:", round(10000 / 43), "; overdiagnosed cancers per death prevented:", round(129 / 43, 1))
+'''
+
+THRESH = '''# 1. The treatment threshold: treat when the probability q satisfies q * benefit > (1 - q) * harm, that is, q > harm / (harm + benefit)
+harm = 0.02
+benefit = 0.15
+treat_thr = harm / (harm + benefit)
+print("Treatment threshold:", round(treat_thr, 3))
+
+# 2. The post-test probability of a follow-up patient (7.8%) after a positive and after a negative test
+odds = 0.078 / (1 - 0.078)
+post_pos = odds * lr_pos / (1 + odds * lr_pos)
+post_neg = odds * lr_neg / (1 + odds * lr_neg)
+print("Post-test probability after a positive test:", round(post_pos, 3), "; after a negative test:", round(post_neg, 3))
+
+# 3. The test threshold (odds times the positive likelihood ratio reach the treatment threshold) and the test-treatment threshold (odds times the negative one still exceed it)
+test_thr = treat_thr / (treat_thr + (1 - treat_thr) * lr_pos)
+notest_thr = treat_thr / (treat_thr + (1 - treat_thr) * lr_neg)
+print("Test threshold:", round(test_thr, 3), "; test-treatment threshold:", round(notest_thr, 3))
+'''
+
 EX3 = '''# 1. Wilson 95% intervals for the dipstick: 204 of 240 and 312 of 400
 for k, n in [(204, 240), (312, 400)]:
     lo, hi = proportion_confint(k, n, alpha=0.05, method="wilson")
@@ -360,5 +533,17 @@ def cells(lang):
     cell(POST2)
     sec("8.7", "Choosing a cutoff: the ROC curve and the area under it", "Escolhendo um ponto de corte: a curva ROC e a área sob ela", "How does a continuous biomarker perform across cutoffs?", "Como um biomarcador contínuo se comporta ao longo dos pontos de corte?")
     cell(ROC)
+    sec("8.8", "The Youden index and the cost of the two errors", "O índice de Youden e o custo dos dois erros", "Which cutoff is best, and does it depend on the cost of the two errors?", "Qual ponto de corte é o melhor, e isso depende do custo dos dois erros?")
+    cell(YOUDEN)
+    sec("8.9", "The design of a diagnostic accuracy study", "O delineamento de um estudo de acurácia diagnóstica", "How should a diagnostic accuracy study be designed, and what distorts it?", "Como um estudo de acurácia diagnóstica deve ser delineado, e o que o distorce?")
+    cell(DESIGN)
+    sec("8.10", "Sample size for sensitivity and specificity", "Tamanho da amostra para sensibilidade e especificidade", "How many patients does a study of sensitivity and specificity need?", "Quantos pacientes um estudo de sensibilidade e especificidade precisa?")
+    cell(SAMPLE)
+    sec("8.11", "Combining tests: serial and parallel testing", "Combinando testes: testes em série e em paralelo", "What does combining two tests give?", "O que a combinação de dois testes oferece?")
+    cell(COMBINE)
+    sec("8.12", "Screening: lead-time bias, length-time bias, and overdiagnosis", "Rastreamento: viés de antecipação, viés de duração e sobrediagnóstico", "Does a rise in five-year survival among screen-detected cases show that screening saves lives?", "Um aumento da sobrevida em cinco anos entre os casos detectados pelo rastreamento mostra que ele salva vidas?")
+    cell(SCREEN)
+    sec("8.13", "Diagnostic reasoning at the bedside: test and treatment thresholds", "Raciocínio diagnóstico à beira do leito: limiares de teste e de tratamento", "When is it worth testing, and when treating?", "Quando vale testar, e quando tratar?")
+    cell(THRESH)
     exs = [(3, "", EX3), (4, "", EX4), (7, "", EX7), (8, "", EX8), (9, "", EX9), (11, "", EX11), (12, "", EX12A + "\n" + EX12B)]
     return S, [(k, title, code(block)) for k, title, block in exs]
